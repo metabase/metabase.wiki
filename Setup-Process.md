@@ -18,8 +18,9 @@ This download is a single jar that when run will
 
 ### We request:
 - Organization Name
-- Installer Name
-- Installer Email Address
+- Admin Name
+- Admin Email Address
+- Admin Password
 
 ### Metabase.com account:
 
