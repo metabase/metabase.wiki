@@ -27,8 +27,9 @@ This download is a single jar that when run will
 - We ask the user if they wish to create a metabase.com account as well
 - Benefits
   * Emailed reports without setting up an SMTP Server
+  * Notifications about new versions
+  * Immediate notification of any security issues discovered + resolutions
   * Personalized Documentation
-  * ???
 - If they accept we create a local account and submit an API call to metabase.com to create an account for them and get a token back
 - If not we only create a local account for them and prompt for an SMTP setup page
 
