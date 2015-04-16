@@ -34,7 +34,7 @@ Examples of everything the QP should be able to handle.
 
 ### filter
 ```clojure
-[]        ; empty clause
+nil       ; empty clause
 [nil nil] ; empty clause
 []        ; empty clause
 ["AND" & subclauses]
