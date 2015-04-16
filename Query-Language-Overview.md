@@ -1,0 +1,80 @@
+Examples of everything the QP should be able to handle.
+
+```clojure
+{:type "query"
+ :query { clauses ... }
+ :database database_id}
+```
+
+## Clauses
+
+### aggregation
+```clojure
+["rows"]
+["count"]
+["avg" field-id]
+["count" field-id]
+["distinct" field-id]
+["stddev" field-id]
+["sum" field-id]
+["cum_sum" field-id]
+```
+ 
+### breakout
+```clojure
+[]    ; empty clause
+[nil] ; empty clause
+[& field-ids]
+```
+
+### fields
+```clojure
+[& field-ids]
+```
+
+### filter
+```clojure
+[]        ; empty clause
+[nil nil] ; empty clause
+[]        ; empty clause
+["AND" & subclauses]
+["OR" & subclauses]
+[subclause]
+
+;; subclauses:
+["INSIDE" lat-field-id lon-field-id lat-max lon-min lat-min lon-max]
+["NOT_NULL" field-id]
+["IS_NULL" field-id]
+["BETWEEN" field-id min max]
+["=" field-id value]
+["!=" field-id value]
+["<" field-id value]
+[">" field-id value]
+["<=" field-id value]
+[">=" field-id value]
+```
+
+### limit
+```clojure
+10 
+```
+
+### order_by
+```clojure
+[& subclauses]
+
+;; subclauses look like:
+[field-id "ascending"]
+[field-id "descending"]
+```
+
+### page
+```clojure
+{:page 1
+ :items 20}
+```
+
+### source_table 
+```clojure
+table_id
+```
