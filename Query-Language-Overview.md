@@ -76,22 +76,21 @@ nil       ; empty clause
 [field-id "descending"]
 
 ;; or:
-["$$aggregation" "ascending"]
-["$$aggregation" "descending"]
+[["aggregation" aggregation-index] "ascending"]
+[["aggregation" aggregation-index] "descending"]
 ```
 
-`$$aggregation` means that we should order the results by the field from the `aggregation` clause.
+`["aggregation" aggregation-index]` means that we should order the results by the field from the corresponding `aggregation` clause. Currently, the QL only supports a single aggregation clause, so this should always be `["aggregation" 0]` for the time being. Down the road, `["aggregation" 1]` can be used to refer to the second aggregation clause, and so forth.
 
 e.g.
 ```clojure
 {:aggregation ["distinct" some-field-id]
  :breakout    [another-field-id]
- :order_by    [["$$aggregation" "descending"]]}
+ :order_by    [[["aggregation" 0] "descending"]]}
 ```
 means we should order by the distinct count of `some-field-id` (instead of ordering by the values of `another-field-id`, as we'd normally do in a breakout).
 
-Note ordering by an aggregate field really only makes sense if we're also doing a breakout.
-
+Note ordering by an aggregate field only makes sense if we have a valid breakout.
 
 
 ### page
