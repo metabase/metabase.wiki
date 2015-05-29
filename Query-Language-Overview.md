@@ -66,7 +66,25 @@ nil       ; empty clause
 ;; subclauses look like:
 [field-id "ascending"]
 [field-id "descending"]
+
+;; or:
+["$$aggregation" "ascending"]
+["$$aggregation" "descending"]
 ```
+
+`$$aggregation` means that we should order the results by the field from the `aggregation` clause.
+
+e.g.
+```
+{:aggregation ["distinct" some-field-id]
+ :breakout    [another-field-id]
+ :order_by    [["$$aggregation" "descending"]]}
+```
+means we should order by the distinct count of `some-field-id` (instead of ordering by the values of `another-field-id`, as we'd normally do in a breakout).
+
+Note ordering by an aggregate field really only makes sense if we're also doing a breakout.
+
+
 
 ### page
 ```clojure
