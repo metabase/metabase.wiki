@@ -1,5 +1,13 @@
 Examples of everything the QP should be able to handle.
 
+Either a *native* query:
+```clojure
+{:type     "native"
+ :native   {:query "SELECT COUNT(*) FORM main_guide;"}
+ :database database_id}
+```
+
+Or a *structured* one (discussed in more details below):
 ```clojure
 {:type "query"
  :query { clauses ... }
@@ -75,7 +83,7 @@ nil       ; empty clause
 `$$aggregation` means that we should order the results by the field from the `aggregation` clause.
 
 e.g.
-```
+```clojure
 {:aggregation ["distinct" some-field-id]
  :breakout    [another-field-id]
  :order_by    [["$$aggregation" "descending"]]}
