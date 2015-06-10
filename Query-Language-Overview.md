@@ -3,7 +3,7 @@ Examples of everything the QP should be able to handle.
 Either a *native* query:
 ```clojure
 {:type     "native"
- :native   {:query "SELECT COUNT(*) FORM main_guide;"}
+ :native   {:query "SELECT COUNT(*) FROM main_guide;"}
  :database database_id}
 ```
 
