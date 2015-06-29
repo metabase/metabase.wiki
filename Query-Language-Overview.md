@@ -14,6 +14,56 @@ Or a *structured* one (discussed in more details below):
  :database database_id}
 ```
 
+## Field IDs
+
+A `field-id`, as used in the clause definitions below, is one of the following:
+
+#### Integer Field ID
+
+The ID of a `Field` belonging to the source `Table`.
+
+```clojure
+100
+```
+
+#### Foreign Key Form
+
+A form which represents a `Field` belonging to some "external" `Table` (i.e., not the source `Table`).
+
+```clojure
+["fk->" fk-field-id dest-field-id]
+```
+*  The ID of an FK `Field` belonging to the source `Table`, pointing to some external `Table`, that we should use 
+   for joining to it
+*  The ID of a `Field` belonging to that external `Table`
+
+e.g. suppose we have the following Tables:
+* Table 1 - `messages`
+   * Field 100 - `id` (pk)
+   * Field 101 - `from_user_id` (FK to users.id)
+   * Field 102 - `to_user_id` (FK to users.id)
+* Table 2 - `users`
+   * Field 200 - `id` (pk)
+   * Field 201 - `name`
+
+We could write a query like this:
+```clojure
+;; join users on messages.from_user_id = users.id; order by users.name
+{...
+ :query {:source_table 1
+         :order_by [[["fk->" 101 201] "ascending"]]}}
+```
+
+#### Aggregate Field Back-Reference (`order_by` Only)
+
+In an `order_by` clause, you can refer back to an `aggregation` clause:
+
+```clojure
+["aggregation" 0] ; order by the first aggregate Field
+```
+
+See the `order_by` clause for more details.
+
 ## Clauses
 
 ### aggregation
@@ -30,8 +80,6 @@ Or a *structured* one (discussed in more details below):
  
 ### breakout
 ```clojure
-[]    ; empty clause
-[nil] ; empty clause
 [& field-ids]
 ```
 
@@ -42,9 +90,6 @@ Or a *structured* one (discussed in more details below):
 
 ### filter
 ```clojure
-nil       ; empty clause
-[nil nil] ; empty clause
-[]        ; empty clause
 ["AND" & subclauses]
 ["OR" & subclauses]
 [subclause]
