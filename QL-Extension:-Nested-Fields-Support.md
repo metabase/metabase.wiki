@@ -143,4 +143,4 @@ Store nested Field information as Fields. Add a new column to Field, `parent_id`
 
 ##### Disadvantages
 
-*  Not the *only* possible solution
+*  Meaning of a `Field` muddied somewhat
