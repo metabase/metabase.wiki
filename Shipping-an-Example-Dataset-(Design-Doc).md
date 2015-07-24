@@ -34,7 +34,7 @@ Metabase does not yet ship with any example datasets.
 
 # Possibilities
 
-## Shipping the Dataset
+### Shipping the Dataset
 
 *  Ship a SQL dump, loadable into ______?
    *  Hard to do this in a way that'd work with multiple DBs
@@ -53,7 +53,7 @@ Metabase does not yet ship with any example datasets.
    *  Fastest & Simplest solution
    *  Can have some dev script to automatically generate this H2 file from a source EDN (etc.) file
 
-## Example Cards & Dashboards
+### Example Cards & Dashboards
 
 *  Create one global set of example Cards & Dashboards upon setup
    *  When a user edits one, fork the global version somehow
@@ -61,7 +61,7 @@ Metabase does not yet ship with any example datasets.
 *  Proposed Solution: Add code to create new private Cards & Dashboards for each User when they are created
    *  Users can edit away without affecting others
 
-## Hiding
+### Hiding
 
 *  Add new `hidden` column for Cards & Dashboards. Add new API endpoint to hide/unhide all example Cards & Dashboards for the current user.
    *  Existing API code will need to be adjusted to respect `hidden`.
@@ -84,9 +84,19 @@ Metabase does not yet ship with any example datasets.
       *  I don't think this will really be a huge issue in practice
    *  This feels like a good compromised between overly simple and over-engineered
 
-## Blocking Deletion of Sample Data
+### Blocking Deletion of Sample Data
 
 *  Add new `undeletable` column to Database
    *  The example DB would be the only one where this is `true`
+   *  Would work for multiple example datasets
+*  Hide the Example Dataset from the Databases List in Admin
+   *  Potentially confusing; usefulness of example dataset somewhat diminished as users won't be able to poke around the admin pages
+      *  Maybe this is a good thing -- do we want to let admins do things like change dataset special types, etc?
+*  Proposed Solution: Treat Example Dataset as a Special Case
+   *  Just add a bit of code to check that a Database being deleted isn't the example dataset
+   *  Simple
 
 ## Versioning
+*  Implement some sort of complex versioning system for example datasets
+*  Proposed Solution: Give new versions of the dataset different DB filenames
+   *  That way, the old data would still be around for users upgrading
