@@ -82,7 +82,7 @@ Metabase does not yet ship with any example datasets.
    *  UI changes will still be needed  
    *  If a User changes their example Dashboards/Cards, "hides" (i.e. deletes) them, and "unhides" them (i.e. recreates), their changes will be lost
       *  I don't think this will really be a huge issue in practice
-   *  This feels like a good compromised between overly simple and over-engineered
+   *  This feels like a good compromise between overly simple and over-engineered
 
 ### Blocking Deletion of Sample Data
 
