@@ -102,16 +102,12 @@ See the `order_by` clause for more details.
 ["STARTS_WITH" field-id substring]
 ["ENDS_WITH" field-id substring]
 ["CONTAINS" field-id substring]
-["=" field-id value]
-["!=" field-id value]
+["=" field-id value & more-values...]
+["!=" field-id value & more-values..]
 ["<" field-id value]
 [">" field-id value]
 ["<=" field-id value]
 [">=" field-id value]
-
-;; Proposed:
-["IN" field-id & values...]
-["NOT_IN" field-id & values...]
 ```
 
 ### limit
