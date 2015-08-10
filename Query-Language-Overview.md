@@ -76,6 +76,10 @@ See the `order_by` clause for more details.
 ["stddev" field-id]
 ["sum" field-id]
 ["cum_sum" field-id]
+
+;; Proposed:
+["in" field-id & values...]
+["not_in" field-id & values...]
 ```
  
 ### breakout
