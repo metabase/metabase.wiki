@@ -102,8 +102,8 @@ See the `order_by` clause for more details.
 ["STARTS_WITH" field-id substring]
 ["ENDS_WITH" field-id substring]
 ["CONTAINS" field-id substring]
-["=" field-id value & more-values...]
-["!=" field-id value & more-values..]
+["=" field-id value & more-values...]  ; multiple values for != and = treated as OR
+["!=" field-id value & more-values...] ; they are not yet implemented but coming soon <3
 ["<" field-id value]
 [">" field-id value]
 ["<=" field-id value]
