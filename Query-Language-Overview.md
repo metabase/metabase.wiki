@@ -110,8 +110,8 @@ See the `order_by` clause for more details.
 [">=" field-id value]
 
 ;; Proposed:
-["in" field-id & values...]
-["not_in" field-id & values...]
+["IN" field-id & values...]
+["NOT_IN" field-id & values...]
 ```
 
 ### limit
