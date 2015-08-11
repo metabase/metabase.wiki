@@ -89,12 +89,12 @@ See the `order_by` clause for more details.
 ```
 
 ### filter
-```clojure
-["AND" & subclauses]
-["OR" & subclauses]
-[subclause]
 
-;; subclauses:
+`AND` and `OR` are compound filter clauses -- you nest other filter clauses inside them. `AND` and `OR` can be nested to any depth.
+
+```clojure
+["AND" & filter-clauses]
+["OR" & filter-clauses]
 ["INSIDE" lat-field-id lon-field-id lat-max lon-min lat-min lon-max]
 ["NOT_NULL" field-id]
 ["IS_NULL" field-id]
@@ -102,12 +102,31 @@ See the `order_by` clause for more details.
 ["STARTS_WITH" field-id substring]
 ["ENDS_WITH" field-id substring]
 ["CONTAINS" field-id substring]
-["=" field-id value & more-values...]  ; multiple values for != and = treated as OR
-["!=" field-id value & more-values...] ; they are not yet implemented but coming soon <3
 ["<" field-id value]
 [">" field-id value]
 ["<=" field-id value]
 [">=" field-id value]
+["=" field-id value & more-values...]  
+["!=" field-id value & more-values...]
+```
+
+A `=` clause with multiple values is translated into a compound `OR` clause; in other words, it behaves like a SQL `IN` operator. e.g.
+
+```clojure
+["=" field-id v1 v2 v3]
+;; is the same as
+["OR" ["=" field-id v1]
+      ["=" field-id v2]
+      ["=" field-id v3]]
+```
+
+A `!=` with multiple-values on the other hand is translated into an `AND` clause, like a SQL `NOT IN`.
+```clojure
+["!=" field-id v1 v2 v3]
+;; is the same as
+["AND" ["!=" field-id v1]
+       ["!=" field-id v2]
+       ["!=" field-id v3]]
 ```
 
 ### limit
