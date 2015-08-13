@@ -65,14 +65,14 @@ The following are some examples of `Q` followed by their expansion.
               < timestamp "2015-06-03"
    order timestamp+)
 
-(->> (data/with-temp-db [db (data/dataset-loader) dataset-definitions/sad-toucan-incidents]
+(->> (data/with-temp-db [_ dataset-definitions/sad-toucan-incidents]
        (driver/process-query
         {:type     "query"
-         :database (:id db)
+         :database (data/db-id)
          :query    {:source_table &incidents:id
-                    :filter       ["AND" [">" &incidents.timestamp:id "2015-06-01"]
-                                         ["<" &incidents.timestamp:id "2015-06-03"]]
-                    :order_by     [[&incidents.timestamp:id "ascending"]]}}))
+                    :filter       ["AND" [">" (data/id :incidents :timestamp) "2015-06-01"]
+                                         ["<" (data/id :incidents :timestamp) "2015-06-03"]]
+                    :order_by     [[(data/id :incidents :timestamp) "ascending"]]}}))
      rows
      count)
 
@@ -84,13 +84,13 @@ The following are some examples of `Q` followed by their expansion.
    order ag.0-
    limit 10)
 
-(->> (data/with-temp-db [db (data/dataset-loader) dataset-definitions/tupac-sightings]
+(->> (data/with-temp-db [_ dataset-definitions/tupac-sightings]
        (driver/process-query
         {:type     "query"
-         :database (:id db)
+         :database (data/db-id)
          :query    {:source_table &sightings:id
                     :aggregation  ["count"]
-                    :breakout     [["fk->" &sightings.city_id:id &cities.name:id]]
+                    :breakout     [["fk->" (data/id :sightings :city_id) (data/id :cities :name)]]
                     :order_by     [[["aggregation" 0] "descending"]]
                     :limit        10}}))
      rows)
@@ -103,13 +103,13 @@ The following are some examples of `Q` followed by their expansion.
    limit 10)
 
 (datasets/with-dataset :mongo
-  (data/with-temp-db [db (data/dataset-loader) dataset-definitions/geographical-tips]
+  (data/with-temp-db [_ dataset-definitions/geographical-tips]
     (driver/process-query
      {:type     "query"
-      :database (:id db)
+      :database (data/db-id)
       :query    {:aggregation  ["rows"]
                  :source_table &tips:id
-                 :filter       ["=" &tips.venue.name:id "Kyle's Low-Carb Grill"]
-                 :order_by     [[&tips.id:id "ascending"]]
+                 :filter       ["=" (data/id :tips :venue :name) "Kyle's Low-Carb Grill"]
+                 :order_by     [[(data/id :tips :id) "ascending"]]
                  :limit        10}})))
 ```
