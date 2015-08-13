@@ -41,24 +41,41 @@ relative-months 1      ["relative_date" "months" 1]
 
 # Examples
 
+The following are some examples of `Q` followed by their expansion.
+
 ```clojure
-(Q aggregate count of checkins
-   filter > date "2015-01-01")
-
-(Q aggregate sum id of venues
-   breakout price
-   order sum-)
-
 (Q return :data of venues
    aggregate avg category_id
    breakout price
    order ag.0+)
+
+(->> (driver/process-query
+      {:type     "query"
+       :database (data/db-id)
+       :query    {:source_table (data/id :venues)
+                  :aggregation  ["avg" (data/id :venues :category_id)]
+                  :breakout     [(data/id :venues :price)]
+                  :order_by     [[["aggregation" 0] "ascending"]]}})
+     :data)
+
 
 (Q dataset sad-toucan-incidents
    return rows count of incidents
    filter and > timestamp "2015-06-01"
               < timestamp "2015-06-03"
    order timestamp+)
+
+(->> (data/with-temp-db [db (data/dataset-loader) dataset-definitions/sad-toucan-incidents]
+       (driver/process-query
+        {:type     "query"
+         :database (:id db)
+         :query    {:source_table &incidents:id
+                    :filter       ["AND" [">" &incidents.timestamp:id "2015-06-01"]
+                                         ["<" &incidents.timestamp:id "2015-06-03"]]
+                    :order_by     [[&incidents.timestamp:id "ascending"]]}}))
+     rows
+     count)
+
 
 (Q dataset tupac-sightings
    return rows of sightings
@@ -67,9 +84,32 @@ relative-months 1      ["relative_date" "months" 1]
    order ag.0-
    limit 10)
 
+(->> (data/with-temp-db [db (data/dataset-loader) dataset-definitions/tupac-sightings]
+       (driver/process-query
+        {:type     "query"
+         :database (:id db)
+         :query    {:source_table &sightings:id
+                    :aggregation  ["count"]
+                    :breakout     [["fk->" &sightings.city_id:id &cities.name:id]]
+                    :order_by     [[["aggregation" 0] "descending"]]
+                    :limit        10}}))
+     rows)
+
+
 (Q dataset geographical-tips use mongo
    aggregate rows of tips
    filter = venue...name "Kyle's Low-Carb Grill"
    order id
    limit 10)
+
+(datasets/with-dataset :mongo
+  (data/with-temp-db [db (data/dataset-loader) dataset-definitions/geographical-tips]
+    (driver/process-query
+     {:type     "query"
+      :database (:id db)
+      :query    {:aggregation  ["rows"]
+                 :source_table &tips:id
+                 :filter       ["=" &tips.venue.name:id "Kyle's Low-Carb Grill"]
+                 :order_by     [[&tips.id:id "ascending"]]
+                 :limit        10}})))
 ```
