@@ -80,7 +80,7 @@
        ["datetime" "current" "day"] <-> ["datetime" 0 "day"]
      #+END_SRC
 
-     Hopefully there aren't an other 0-days inside Metabase.
+     Hopefully there aren't any other 0-days inside Metabase.
 
 ** Datetime Fields
 
