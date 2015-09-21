@@ -54,6 +54,34 @@ We could write a query like this:
          :order_by [[["fk->" 101 201] "ascending"]]}}
 ```
 
+
+#### DateFields & DateTimeFields
+
+Fields that represent a specific point in time are often stored in the database as timestamps with second or millisecond resolution. When filtering or grouping by the values of these fields, it is often desirable to generate queries that apply such operations to the values of the field at a lower resolution (commonly referred to as _truncation_ or _casting_). For example, one might wish to see a total count of sales by day or week, or even a more generalized _extraction_ such as month of the year. We'll use the term _bucketing_ to refer to apply either type of operation.
+
+Older versions of the Query Processor always assumed a bucketing of `day`, meaning all date values would always be floored to the nearest day. This was desirable in most cases, as it allowed easy and usually useful aggregation against date columns. For backwards compatibility, if you refer to a `DateField` or `DateTimeField` using just its ID, `day` bucketing will be assumed.
+
+The new `datetime_field` form lets you specify which bucketing to use for a date field:
+
+```clojure
+["datetime_field" 100 "as" "default "]        ; apply no bucketing - use native resolution of field
+["datetime_field" 100 "as" "minute"]          ; Saturday March 25, 1989 22:30:05
+["datetime_field" 100 "as" "minute-of-hour"]  ; 05
+["datetime_field" 100 "as" "hour "]           ; Saturday March 25, 1989 22
+["datetime_field" 100 "as" "hour-of-day"]     ; 22
+["datetime_field" 100 "as" "day"]             ; Saturday March 25, 1989
+["datetime_field" 100 "as" "day-of-week"]     ; 7 (days of week are 1 (Sunday) - 7 (Saturday))
+["datetime_field" 100 "as" "day-of-month"]    ; 25
+["datetime_field" 100 "as" "day-of-year"]     ; 84
+["datetime_field" 100 "as" "week "]           ; Sunday March 19, 1989
+["datetime_field" 100 "as" "week-of-year"]    ; 12
+["datetime_field" 100 "as" "month"]           ; March 1, 1989
+["datetime_field" 100 "as" "month-of-year"]   ; 3
+["datetime_field" 100 "as" "quarter"]         ; January 1, 1989
+["datetime_field" 100 "as" "quarter-of-year"] ; 1
+["datetime_field" 100 "as" "year"]            ; 1989
+```
+
 #### Aggregate Field Back-Reference (`order_by` Only)
 
 In an `order_by` clause, you can refer back to an `aggregation` clause:
