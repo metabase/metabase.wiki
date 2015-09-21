@@ -112,6 +112,8 @@ Values may also be expressed as points relative to the current point in time usi
 ["relative_datetime" 1 "year"]     ; 1 year ago
 ```
 
+The _bucketing_ applied to these values is inferred from their corresponding `Field`.
+
 ## Clauses
 
 ### aggregation
@@ -156,6 +158,26 @@ Values may also be expressed as points relative to the current point in time usi
 [">=" field-id value]
 ["=" field-id value & more-values...]  
 ["!=" field-id value & more-values...]
+
+;;; TIME_INTERVAL - date fields only
+;; n is "current", "last", "next", or an integer
+;; unit is "minute", "hour", "day", "week",  "month", "quarter", or "year"
+["TIME_INTERVAL" field-id n unit] 
+```
+
+A `TIME_INTERVAL` clause is translated into an `=` or `BETWEEN` clause:
+
+```
+;;; Values of Field 100 during the current month
+["TIME_INTERVAL" 100 "current" "month"] 
+;; is the same as:
+["=" ["datetime_field" 100 "as" "month"] ["relative_datetime" "current"]]
+
+;;; Values of Field 100 in the last 30 days (excluding the current day)
+;; i.e. values between -31 and -1 days ago
+["TIME_INTERVAL 100 -30 "day"] 
+;; is the same as:
+["BETWEEN" ["datetime_field" 100 "as "day"] ["relative_datetime" -31 "day"] ["relative_datetime" -1 "day"]]
 ```
 
 A `=` clause with multiple values is translated into a compound `OR` clause; in other words, it behaves like a SQL `IN` operator. e.g.
