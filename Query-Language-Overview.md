@@ -92,6 +92,26 @@ In an `order_by` clause, you can refer back to an `aggregation` clause:
 
 See the `order_by` clause for more details.
 
+## Values
+
+A value (as used below in the `filter` clause) is a raw string, boolean, or numerical value. To specify a point in time, you should use an [RFC 3339](https://tools.ietf.org/html/rfc3339) date string, e.g. as `"2015-09-21"` or `"2015-09-20T19:31:36Z"`. RFC 3339 is basically a subset of [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601).
+
+### Relative Datetimes
+
+Values may also be expressed as points relative to the current point in time using the `relative_datetime` form. Use one of these forms anywhere you'd otherwise be able to put a value:
+
+```clojure
+["relative_datetime" "current"] ; current point in time
+
+["relative_datetime" -30 "minute"] ; 30 minutes ago
+["relative_datetime" 1 "hour"]     ; 1 hour from now
+["relative_datetime" 2 "day"]      ; 2 days from now
+["relative_datetime" -2 "week"]    ; 2 weeks ago (14 days ago)
+["relative_datetime" -1 "month"]   ; 1 month ago
+["relative_datetime" 1 "quarter"]  ; 1 quarter ago (3 months ago)
+["relative_datetime" 1 "year"]     ; 1 year ago
+```
+
 ## Clauses
 
 ### aggregation
