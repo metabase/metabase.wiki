@@ -148,7 +148,7 @@ The _bucketing_ applied to these values is inferred from their corresponding `Fi
 ["INSIDE" lat-field-id lon-field-id lat-max lon-min lat-min lon-max]
 ["NOT_NULL" field-id]
 ["IS_NULL" field-id]
-["BETWEEN" field-id min max]       ; BETWEEN is inclusive
+["BETWEEN" field-id min max] ; inclusive
 ["STARTS_WITH" field-id substring]
 ["ENDS_WITH" field-id substring]
 ["CONTAINS" field-id substring]
