@@ -89,4 +89,4 @@ If those tests pass, you get a gold star :star2:, and I will seriously consider 
 
 ### When You Get Stuck :sob:
 
-Feel free to ask me ([@camsaul](https://github.com/camsaul)) for help writing your driver. :speak_no_evil: :sos: 
+Feel free to ask me ([Cam Saül](https://github.com/camsaul)) for help writing your driver. :speak_no_evil: :sos: 
