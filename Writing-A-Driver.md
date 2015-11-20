@@ -97,3 +97,7 @@ If those tests pass, you get a gold star :star2:, and I will seriously consider 
 ### When You Get Stuck :sob:
 
 Feel free to ask me ([Cam Saül](https://github.com/camsaul)) for help writing your driver or getting the tests set up. :speak_no_evil: :sos: 
+
+### Other Ways to Help
+
+You don't have to write a Metabase driver yourself to help one get delivered. If you can help us find a good Java/Clojure library as a starting point (JDBC for SQL drivers) and help us figure out how to test against the DB on Circle, you've saved us a few hours of research. :+1: 
