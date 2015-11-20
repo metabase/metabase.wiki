@@ -4,7 +4,7 @@ Follow this guide and you'll have a driver for [Visual FoxPro '98](https://en.wi
 
 *  Add dependencies needed by your driver to [`project.clj`](https://github.com/metabase/metabase/blob/master/project.clj)
    *  If you plan on submitting a PR for you driver, make sure these dependencies are [aGPL](https://github.com/metabase/metabase/blob/master/LICENSE.txt)-compatible
-*  Each Metabase driver is a record type that implements:
+*  Each Metabase driver is a [record type](http://clojure.org/datatypes) that implements:
    *  [`getName` from `clojure.lang.Named`](https://github.com/clojure/clojure/blob/master/src/jvm/clojure/lang/Named.java)
    *  The [`IDriver` protocol](https://github.com/metabase/metabase/blob/master/src/metabase/driver.clj). 
 *  Default implementations for many methods in `IDriver` live in `metabase.driver/IDriverDefaultsMixin`.
