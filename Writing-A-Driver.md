@@ -1,0 +1,92 @@
+Follow this guide and you'll have a driver for FoxPro '98 in no time. :yum: 
+
+### The Basics :heart_eyes_cat:   
+
+*  Each Metabase driver is a record type that implements:
+   *  [`getName` from `clojure.lang.Named`](https://github.com/clojure/clojure/blob/master/src/jvm/clojure/lang/Named.java)
+   *  The [`IDriver` protocol](https://github.com/metabase/metabase/blob/master/src/metabase/driver.clj). 
+*  Default implementations for many methods in `IDriver` live in `metabase.driver/IDriverDefaultsMixin`.
+*  Drivers are referred to in many contexts by a keyword name such as `:mysql`. 
+*  Drivers are expected to live in a namespace that matches the form 
+
+   ```clojure
+   metabase.driver.<driver-name>
+   ```
+
+   e.g. `metabase.driver.mysql`. 
+*  Once you create your driver, you register it with a call to `register-driver!`:
+
+   ```clojure
+   (metabase.driver/register-driver! :foxpro98 (FoxPro98Driver.))
+   ```
+
+##### A Quick Example :fast_forward: 
+
+```clojure
+(ns metabase.driver.foxpro98
+  (:require [metabase.driver :as driver]))
+
+(defrecord FoxPro98Driver []
+  clojure.lang.Named
+  (getName [_] "FoxPro 98"))
+
+(extend FoxPro98Driver
+   (merge driver/IDriverDefaultsMixin
+          { ... (method implementations go here) ... }))
+
+(driver/register-driver! :foxpro98 (FoxPro98Driver.))
+```
+
+That's it. Take a look at the [MongoDB Driver](https://github.com/metabase/metabase/blob/master/src/metabase/driver/mongo.clj) for a real-world example. :+1: 
+
+### SQL Drivers :car: 
+
+Since SQL drivers are largely similar, a "superclass" of sorts exists for SQL drivers. Drivers that implement the [`ISQLDriver` protocol](https://github.com/metabase/metabase/blob/master/src/metabase/driver/generic_sql.clj) can use the `IDriverSQLDefaultsMixin`, which provides implementations for most of the methods in `IDriver`.
+
+They say a picture :camera: is a 100 words, so take a look these at real-world :earth_asia: examples, and use those as guides:
+
+*  [H2](https://github.com/metabase/metabase/blob/master/src/metabase/driver/h2.clj)
+*  [MySQL](https://github.com/metabase/metabase/blob/master/src/metabase/driver/mysql.clj)
+*  [Postgres](https://github.com/metabase/metabase/blob/master/src/metabase/driver/postgres.clj)
+*  [SQLite](https://github.com/metabase/metabase/blob/master/src/metabase/driver/sqlite.clj)
+*  [SQL Server](https://github.com/metabase/metabase/blob/master/src/metabase/driver/sqlserver.clj)
+
+## *So You Want to Submit A PR* :unamused: 
+
+Wow! Who knew that old FoxPro '98 DB was such a treasure-trove of useful data? What if every Metabase user could comb through such untold riches? :moneybag:
+
+Slow down, cowboy. :horse_racing::boot: You need to make sure your driver is well-tested first. :astonished: 
+
+### Driver Test Basics :fire: 
+
+*  Our tests automatically create and destroy a medley of databases and will test against your driver automatically. 
+*  Your driver needs to extend the [`IDataset`](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/datasets.clj) and [`IDatasetLoader` protocols](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/interface.clj) to define how to create and destroy databases, and add data to them.
+*  These extensions should go in a namespace of the form:
+
+   ```clojure
+   metabase.test.data.<driver-name>
+   ```
+
+   e.g. `metabase.test.data.mysql`.
+*  Add a little bit of code to [`metabase.test.data.datasets`](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/datasets.clj) to tell Metabase your driver is available for testing.
+*  By default, Metabase tests only run against `h2`. Here's how to tell Metabase to test against your driver as well:
+
+   ```bash
+   ENGINES=h2,foxpro98 lein test
+   ```
+
+If those tests pass, you get a gold star :star2:, and I will seriously consider your pull request.
+
+##### Examples :facepunch: 
+
+*  [MongoDB](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/mongo.clj)
+*  **SQL Drivers** As above, a mixin exists that implements most of the methods for you. SQL drivers that implement the [`IGenericSQLDatasetLoader` protocol](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/generic_sql.clj) can use the `metabase.test.data.generic-sql/IDatasetLoaderMixin`. :microphone: 
+   *  [H2](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/h2.clj)
+   *  [MySQL](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/mysql.clj)
+   *  [Postgres](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/postgres.clj)
+   *  [SQLite](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/sqlite.clj)
+   *  [SQL Server](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/sqlserver.clj)
+
+### When You Get Stuck :sob:
+
+Feel free to ask me ([@camsaul](https://github.com/camsaul)) for help writing your driver. :speak_no_evil: :sos: 
