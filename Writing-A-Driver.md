@@ -43,7 +43,7 @@ That's it. Take a look at the [MongoDB Driver](https://github.com/metabase/metab
 
 ### SQL Drivers :car: 
 
-Since SQL DB are *fairly* similar, a "superclass" of sorts exists for SQL drivers. Drivers that implement the [`ISQLDriver` protocol](https://github.com/metabase/metabase/blob/master/src/metabase/driver/generic_sql.clj) can use the `IDriverSQLDefaultsMixin`, which provides implementations for most of the methods in `IDriver`.
+Since SQL DBs are *fairly* similar, a "superclass" of sorts exists for SQL drivers. Drivers that implement the [`ISQLDriver` protocol](https://github.com/metabase/metabase/blob/master/src/metabase/driver/generic_sql.clj) can use the `IDriverSQLDefaultsMixin`, which provides implementations for most of the methods in `IDriver`.
 
 They say a picture :camera: is a 100 words, so take a look these at real-world :earth_asia: examples, and use those as guides:
 
