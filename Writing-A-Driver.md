@@ -79,7 +79,7 @@ Slow down, cowboy. :horse_racing::boot: You need to make sure your driver is wel
 *  We run our tests on [CircleCI](https://circleci.com/), which runs them on Ubuntu. 
    * If the DB can be installed on Ubuntu, add commands for installing the DB to [circle.yaml](https://github.com/metabase/metabase/blob/master/circle.yml). 
    *  For DBs not available on Linux, such as SQL Server, we connect to external instances on services such as [RDS](https://aws.amazon.com/rds/) and pass connection details as environment variables. 
-   *  If your DB requires such sorcery in order to test it :ghost:, please tell us what steps it's going to take. Even if your FoxPro '98 driver works perfectly and passes all the tests on your [circa-1999 eMachines iMac knockoff](https://en.wikipedia.org/wiki/EOne), we'll have to pass on accepting the PR if *we* can't test it.
+   *  If your DB requires such sorcery in order to test it :ghost:, please tell us what steps it's going to take. Even if your FoxPro '98 driver works perfectly and passes all the tests on your [circa-1999 eMachines iMac knockoff](https://en.wikipedia.org/wiki/EOne), we'll have to pass on your PR if *we* can't test it.
 
  
 If those tests pass, you get a gold star :star2:, and I will seriously consider your pull request.
