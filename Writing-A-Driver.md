@@ -5,8 +5,8 @@ Follow this guide and you'll have a driver for [Visual FoxPro '98](https://en.wi
 *  Add dependencies needed by your driver to [`project.clj`](https://github.com/metabase/metabase/blob/master/project.clj)
    *  If you plan on submitting a PR for you driver, make sure these dependencies are [aGPL](https://github.com/metabase/metabase/blob/master/LICENSE.txt)-compatible
 *  Each Metabase driver is a [record type](http://clojure.org/datatypes) that implements:
-   *  [`getName` from `clojure.lang.Named`](https://github.com/clojure/clojure/blob/master/src/jvm/clojure/lang/Named.java)
-   *  The [`IDriver` protocol](https://github.com/metabase/metabase/blob/master/src/metabase/driver.clj). 
+   *  [`getName` from `clojure.lang.Named`](https://github.com/clojure/clojure/blob/master/src/jvm/clojure/lang/Named.java#L18)
+   *  The [`IDriver` protocol](https://github.com/metabase/metabase/blob/master/src/metabase/driver.clj#L36). 
 *  Default implementations for many methods in `IDriver` live in `metabase.driver/IDriverDefaultsMixin`.
 *  Drivers are referred to in many contexts by a keyword name such as `:mysql`. 
 *  Drivers are expected to live in a namespace that matches the form 
@@ -43,13 +43,14 @@ That's it. Take a look at the [MongoDB Driver](https://github.com/metabase/metab
 
 ### SQL Drivers :car: 
 
-Since SQL DBs are *fairly* similar, a "superclass" of sorts exists for SQL drivers. Drivers that implement the [`ISQLDriver` protocol](https://github.com/metabase/metabase/blob/master/src/metabase/driver/generic_sql.clj) can use the `IDriverSQLDefaultsMixin`, which provides implementations for most of the methods in `IDriver`.
+Since SQL DBs are *fairly* similar, a "superclass" of sorts exists for SQL drivers. Drivers that implement the [`ISQLDriver` protocol](https://github.com/metabase/metabase/blob/master/src/metabase/driver/generic_sql.clj#L13) can use the `IDriverSQLDefaultsMixin`, which provides implementations for most of the methods in `IDriver`.
 
 They say a picture :camera: is a 100 words, so take a look these at real-world :earth_asia: examples, and use those as guides:
 
 *  [H2](https://github.com/metabase/metabase/blob/master/src/metabase/driver/h2.clj)
 *  [MySQL](https://github.com/metabase/metabase/blob/master/src/metabase/driver/mysql.clj)
 *  [Postgres](https://github.com/metabase/metabase/blob/master/src/metabase/driver/postgres.clj)
+*  [Redshift](https://github.com/metabase/metabase/blob/master/src/metabase/driver/redshift.clj)
 *  [SQLite](https://github.com/metabase/metabase/blob/master/src/metabase/driver/sqlite.clj)
 *  [SQL Server](https://github.com/metabase/metabase/blob/master/src/metabase/driver/sqlserver.clj)
 
@@ -62,7 +63,7 @@ Slow down, cowboy. :horse_racing::boot: You need to make sure your driver is wel
 ### Driver Test Basics :fire: 
 
 *  Our tests automatically create and destroy a medley of databases and will test against your driver automatically. 
-*  Your driver needs to extend the [`IDataset`](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/datasets.clj) and [`IDatasetLoader` protocols](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/interface.clj) to define how to create and destroy databases, and add data to them.
+*  Your driver needs to extend the [`IDataset`](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/datasets.clj#L38) and [`IDatasetLoader` protocols](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/interface.clj#L62) to define how to create and destroy databases, and add data to them.
 *  These extensions should go in a namespace of the form:
 
    ```clojure
@@ -91,6 +92,7 @@ If those tests pass, you get a gold star :star2:, and I will seriously consider 
    *  [H2](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/h2.clj)
    *  [MySQL](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/mysql.clj)
    *  [Postgres](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/postgres.clj)
+   *  [Redshift](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/redshift.clj)
    *  [SQLite](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/sqlite.clj)
    *  [SQL Server](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/sqlserver.clj)
 
