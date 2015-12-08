@@ -63,7 +63,7 @@ Slow down, cowboy. :horse_racing::boot: You need to make sure your driver is wel
 ### Driver Test Basics :fire: 
 
 *  Our tests automatically create and destroy a medley of databases and will test against your driver automatically. 
-*  Your driver needs to extend the [`IDataset`](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/datasets.clj#L38) and [`IDatasetLoader` protocols](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/interface.clj#L62) to define how to create and destroy databases, and add data to them.
+*  Your driver needs to extend the [`IDatasetLoader` protocol](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/interface.clj#L62) to define how to create and destroy databases, and add data to them.
 *  These extensions should go in a namespace of the form:
 
    ```clojure
@@ -71,7 +71,6 @@ Slow down, cowboy. :horse_racing::boot: You need to make sure your driver is wel
    ```
 
    e.g. `metabase.test.data.mysql`.
-*  Add a little bit of code to [`metabase.test.data.datasets`](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/datasets.clj) to tell Metabase your driver is available for testing.
 *  By default, Metabase tests only run against `h2`. Here's how to tell Metabase to test against your driver as well:
 
    ```bash
