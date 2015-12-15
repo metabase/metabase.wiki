@@ -114,6 +114,23 @@ Values may also be expressed as points relative to the current point in time usi
 
 The _bucketing_ applied to these values is inferred from their corresponding `Field`.
 
+## Macros
+
+Starting in version 0.14.0 with the introduction of `Segments` and `Metrics` we added the notion of macros into the QL which are forms which simply get replaced as the first step in query processing and are substituted for combinations of the other non-macro forms.  Macros are used within the other clauses defined below.
+
+#### Segments
+
+```clojure
+["SEGMENT" segment-id]
+```
+
+#### Metrics
+
+```clojure
+["METRIC" metric-id]
+```
+
+
 ## Clauses
 
 ### aggregation
@@ -126,6 +143,7 @@ The _bucketing_ applied to these values is inferred from their corresponding `Fi
 ["stddev" field-id]
 ["sum" field-id]
 ["cum_sum" field-id]
+["METRIC" metric-id] (macro)
 ```
  
 ### breakout
@@ -158,6 +176,7 @@ The _bucketing_ applied to these values is inferred from their corresponding `Fi
 [">=" field-id value]
 ["=" field-id value & more-values...]  
 ["!=" field-id value & more-values...]
+["SEGMENT" segment-id] (macro)
 
 ;;; TIME_INTERVAL - date fields only
 ;; n is "current", "last", "next", or an integer
