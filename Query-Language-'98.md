@@ -3,16 +3,15 @@ MBQL '98 represents the a major leap forward in the Metabase Query Language (MBQ
 See below for detailed explanations.
 
 *  [`aggregation`](https://github.com/metabase/metabase/wiki/Query-Language-'98#aggregation)
-   *  [`avg`](https://github.com/metabase/metabase/wiki/Query-Language-'98#avg-aggregation)
-   *  [`count`](https://github.com/metabase/metabase/wiki/Query-Language-'98#count-aggregation)
-   *  [`cumulative-sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#cumulative-sum-aggregation)
-   *  [`distinct`](https://github.com/metabase/metabase/wiki/Query-Language-'98#distinct-aggregation)
-   *  [`stddev`](https://github.com/metabase/metabase/wiki/Query-Language-'98#stddev-aggregation)
-   *  [`sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#sum-aggregation)
-*  [`breakout`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout)
-   *  A sequence of one or more [concrete field reference rvalues](https://github.com/metabase/metabase/wiki/Query-Language-'98#concrete-field-reference-rvalue)
-*  [`fields`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout)
-   *  A sequence of one or more [field reference rvalues](https://github.com/metabase/metabase/wiki/Query-Language-'98#field-reference-rvalue)
+   *  [[`avg`](https://github.com/metabase/metabase/wiki/Query-Language-'98#avg-aggregation) [`concrete field reference rvalue`](https://github.com/metabase/metabase/wiki/Query-Language-'98#concrete-field-reference-rvalue)]
+   *  [[`count`](https://github.com/metabase/metabase/wiki/Query-Language-'98#count-aggregation)]
+   *  [[`count`](https://github.com/metabase/metabase/wiki/Query-Language-'98#count-aggregation) [`concrete field reference rvalue`](https://github.com/metabase/metabase/wiki/Query-Language-'98#concrete-field-reference-rvalue)]
+   *  [[`cumulative-sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#cumulative-sum-aggregation) [`concrete field reference rvalue`](https://github.com/metabase/metabase/wiki/Query-Language-'98#concrete-field-reference-rvalue)]
+   *  [[`distinct`](https://github.com/metabase/metabase/wiki/Query-Language-'98#distinct-aggregation) [`concrete field reference rvalue`](https://github.com/metabase/metabase/wiki/Query-Language-'98#concrete-field-reference-rvalue)]
+   *  [[`stddev`](https://github.com/metabase/metabase/wiki/Query-Language-'98#stddev-aggregation) [`concrete field reference rvalue`](https://github.com/metabase/metabase/wiki/Query-Language-'98#concrete-field-reference-rvalue)]
+   *  [[`sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#sum-aggregation) [`concrete field reference rvalue`](https://github.com/metabase/metabase/wiki/Query-Language-'98#concrete-field-reference-rvalue)]
+*  [`breakout`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout) `&` [`concrete field reference rvalues`](https://github.com/metabase/metabase/wiki/Query-Language-'98#concrete-field-reference-rvalue)
+*  [`fields`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout) `&` [`field reference rvalues`](https://github.com/metabase/metabase/wiki/Query-Language-'98#field-reference-rvalue)
 *  [`filter`](https://github.com/metabase/metabase/wiki/Query-Language-'98#filter)
    * `and`
    * `or`
