@@ -21,10 +21,10 @@ MBQL '98 represents the a major leap forward in the Metabase Query Language (MBQ
      *  [`or` & `filter-clause`]
      *  [`=` `concrete-field` `concrete-field`|`value` `&` `concrete-field`|`value`]
      *  [`!=` `concrete-field` `concrete-field`|`value` `&` `concrete-field`|`value`]
-     *  [`<` `concrete-field` [`concrete-field`](#concrete-field)|`orderable-value`]
-     *  [`>` `concrete-field` `concrete-field`|`orderable-value`]
-     *  [`<=` `concrete-field` `concrete-field`|`orderable-value`]
-     *  [`>=` `concrete-field` `concrete-field`|`orderable-value`]
+     *  [`<` `concrete-field` [`concrete-field`](#concrete-field)|[`orderable-value`](#orderable-value)]
+     *  [`>` `concrete-field` [`concrete-field`](#concrete-field)|[`orderable-value`](#orderable-value)]
+     *  [`<=` `concrete-field` [`concrete-field`](#concrete-field)|[`orderable-value`](#orderable-value)]
+     *  [`>=` `concrete-field` [`concrete-field`](#concrete-field)|[`orderable-value`](#orderable-value)]
      *  [`between` `concrete-field` *min* `concrete-field`|`orderable-value` *max* `concrete-field`|`orderable-value`]
      *  [`inside` *lat* `concrete-field` *lon* `concrete-field` *lat-max* `concrete-field`|`numeric-literal` *lon-min* `concrete-field`|`numeric-literal` *lat-min* `concrete-field`|`numeric-literal` *lon-max* `concrete-field`|`numeric-literal`]
      *  [`starts-with` `concrete-field` `concrete-field|string-literal`]
@@ -54,7 +54,7 @@ MBQL '98 represents the a major leap forward in the Metabase Query Language (MBQ
    *  `nil`
    *  boolean literal
    *  string literal
-   *  orderable value
+   *  <a name="orderable-value" />orderable value
       *  numeric literal
          *  integer literal
          *  floating-point literal
