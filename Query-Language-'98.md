@@ -1,6 +1,8 @@
 MBQL '98 represents the a major leap forward in the Metabase Query Language (MBQL). Compared to [MBQL '95](https://github.com/metabase/metabase/wiki/Query-Language-Overview), MBQL '98 is more consistent, significantly more flexible and powerful, and offering better error messages and interactive development tooling.
 
-See below for detailed explanations.
+## Grammar
+
+### Top-level clauses:
 
 *  [`aggregation`](https://github.com/metabase/metabase/wiki/Query-Language-'98#aggregation)
    *  [[`avg`](https://github.com/metabase/metabase/wiki/Query-Language-'98#avg-aggregation) [`concrete-field`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
@@ -32,9 +34,31 @@ See below for detailed explanations.
 *  [`page`](https://github.com/metabase/metabase/wiki/Query-Language-'98#page)
 *  [`source-table`](https://github.com/metabase/metabase/wiki/Query-Language-'98#source-table)
 
-# Concepts
+### Rvalues:
 
-### tokens
+*  field
+   *  abstract field reference
+      *  aggregate field reference
+   *  concrete field
+      *  datetime field 
+      *  concrete field reference
+         *  local field reference
+         *  foreign field reference
+*  value
+   *  `nil`
+   *  boolean literal
+   *  string literal
+   *  orderable value
+      *  numeric literal
+         *  integer literal
+         *  floating-point literal
+      *  datetime literal
+         * ISO-8601 datetime string literal
+         * `relative-date` form
+
+## Conceptual
+
+### Tokens
 
 Tokens in the query language are case-insensitive, lisp-case/snake_case insensitive, and string/keyword insensitive. For example, these two query fragments are understood to be the same thing:
 
@@ -59,56 +83,13 @@ It may be helpful to think of MBQL as a square-bracketed LISP; indeed, this is h
 (= (field-id 100) "COOL")
 ```
 
-### Rvalues
+## Rvalues
 
-The parameters to these square-bracked fncalls are [rvalues (in the C++ sense)](https://msdn.microsoft.com/en-us/library/f90831hc.aspx):
+The parameters to MBQL's square-bracked funcalls are [rvalues](https://msdn.microsoft.com/en-us/library/f90831hc.aspx) in the C++ sense:
 
 > An rvalue is a temporary value that does not persist beyond the expression that uses it.
 
-Rvalues can be categorized as follows:
-*  field
-   *  abstract field reference
-      *  aggregate field reference
-   *  concrete field
-      *  datetime field 
-      *  concrete field reference
-         *  local field reference
-         *  foreign field reference
-*  value
-   *  `nil`
-   *  boolean literal
-   *  string literal
-   *  orderable value
-      *  numeric literal
-         *  integer literal
-         *  floating-point literal
-      *  datetime literal
-         * ISO-8601 datetime string literal
-         * `relative-date` form
-
-## MBQL '98 Grammar
-#### top-level keys
-
-All of the following keys except `source-table` are **optional**.
-
-*  [`aggregation`](https://github.com/metabase/metabase/wiki/Query-Language-'98#aggregation)
-*  [`breakout`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout)
-*  [`fields`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout)
-*  [`filter`](https://github.com/metabase/metabase/wiki/Query-Language-'98#filter)
-*  [`limit`](https://github.com/metabase/metabase/wiki/Query-Language-'98#limit)
-*  [`order-by`](https://github.com/metabase/metabase/wiki/Query-Language-'98#order-by)
-*  [`page`](https://github.com/metabase/metabase/wiki/Query-Language-'98#page)
-*  [`source-table`](https://github.com/metabase/metabase/wiki/Query-Language-'98#source-table)
-
-
-ex:
-
-```clojure
-{:source-table 10
- :aggregation  [:count]
- :breakout     [[:field-id 100] [:field-id 101]]
- :order-by     [[:asc [:field-id 100]]]}
-```
+## Clauses
 
 #### aggregation
 
