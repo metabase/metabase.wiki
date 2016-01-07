@@ -2,33 +2,35 @@ MBQL '98 represents the a major leap forward in the Metabase Query Language (MBQ
 
 ## Grammar
 
-### Top-level clauses:
+### Clauses:
 
-*  [`aggregation`](https://github.com/metabase/metabase/wiki/Query-Language-'98#aggregation)
-   *  [[`avg`](https://github.com/metabase/metabase/wiki/Query-Language-'98#avg-aggregation) [`concrete-field`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
-   *  [[`count`](https://github.com/metabase/metabase/wiki/Query-Language-'98#count-aggregation)]
-   *  [[`count`](https://github.com/metabase/metabase/wiki/Query-Language-'98#count-aggregation) [`concrete-field`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
-   *  [[`cumulative-sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#cumulative-sum-aggregation) [`concrete-field`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
-   *  [[`distinct`](https://github.com/metabase/metabase/wiki/Query-Language-'98#distinct-aggregation) [`concrete-field`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
-   *  [[`stddev`](https://github.com/metabase/metabase/wiki/Query-Language-'98#stddev-aggregation) [`concrete-field`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
-   *  [[`sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#sum-aggregation) [`concrete-field`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
+*  [`aggregation`](https://github.com/metabase/metabase/wiki/Query-Language-'98#aggregation) `aggregation-clause`
+   *  `aggregation-clause:`
+      *  [[`avg`](https://github.com/metabase/metabase/wiki/Query-Language-'98#avg-aggregation) [`concrete-field`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
+      *  [[`count`](https://github.com/metabase/metabase/wiki/Query-Language-'98#count-aggregation)]
+      *  [[`count`](https://github.com/metabase/metabase/wiki/Query-Language-'98#count-aggregation) [`concrete-field`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
+      *  [[`cumulative-sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#cumulative-sum-aggregation) [`concrete-field`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
+      *  [[`distinct`](https://github.com/metabase/metabase/wiki/Query-Language-'98#distinct-aggregation) [`concrete-field`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
+      *  [[`stddev`](https://github.com/metabase/metabase/wiki/Query-Language-'98#stddev-aggregation) [`concrete-field`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
+      *  [[`sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#sum-aggregation) [`concrete-field`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
 *  [`breakout`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout) `&` [`concrete-fields`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)
 *  [`fields`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout) `&` [`fields`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)
-*  [`filter`](https://github.com/metabase/metabase/wiki/Query-Language-'98#filter)
-   *  [`and` & `filter-subclauses`]
-   *  [`or` & `filter-subclauses`]
-   *  [`=` `concrete-field` `concrete-field`|`value` `&` `concrete-field`|`value`]
-   *  [`!=` `concrete-field` `concrete-field`|`value` `&` `concrete-field`|`value`]
-   *  [`<` `concrete-field` `concrete-field`|`orderable-value`]
-   *  [`>` `concrete-field` `concrete-field`|`orderable-value`]
-   *  [`<=` `concrete-field` `concrete-field`|`orderable-value`]
-   *  [`>=` `concrete-field` `concrete-field`|`orderable-value`]
-   *  [`between` `concrete-field` *min* `concrete-field`|`orderable-value` *max* `concrete-field`|`orderable-value`]
-   *  [`inside` *lat* `concrete-field` *lon* `concrete-field` *lat-max* `concrete-field`|`numeric-literal` *lon-min* `concrete-field`|`numeric-literal` *lat-min* `concrete-field`|`numeric-literal` *lon-max* `concrete-field`|`numeric-literal`]
-   *  [`starts-with` `concrete-field` `concrete-field|string-literal`]
-   *  [`contains` `concrete-field` `concrete-field|string-literal`]
-   *  [`ends-with` `concrete-field` `concrete-field|string-literal`]
-   *  `time-interval`
+*  [`filter`](https://github.com/metabase/metabase/wiki/Query-Language-'98#filter) `filter-clause`
+   *  `filter-clause`:
+     *  [`and` & `filter-clause`]
+     *  [`or` & `filter-clause`]
+     *  [`=` `concrete-field` `concrete-field`|`value` `&` `concrete-field`|`value`]
+     *  [`!=` `concrete-field` `concrete-field`|`value` `&` `concrete-field`|`value`]
+     *  [`<` `concrete-field` `concrete-field`|`orderable-value`]
+     *  [`>` `concrete-field` `concrete-field`|`orderable-value`]
+     *  [`<=` `concrete-field` `concrete-field`|`orderable-value`]
+     *  [`>=` `concrete-field` `concrete-field`|`orderable-value`]
+     *  [`between` `concrete-field` *min* `concrete-field`|`orderable-value` *max* `concrete-field`|`orderable-value`]
+     *  [`inside` *lat* `concrete-field` *lon* `concrete-field` *lat-max* `concrete-field`|`numeric-literal` *lon-min* `concrete-field`|`numeric-literal` *lat-min* `concrete-field`|`numeric-literal` *lon-max* `concrete-field`|`numeric-literal`]
+     *  [`starts-with` `concrete-field` `concrete-field|string-literal`]
+     *  [`contains` `concrete-field` `concrete-field|string-literal`]
+     *  [`ends-with` `concrete-field` `concrete-field|string-literal`]
+     *  [`time-interval` `concrete-field` `:current`|`:last`|`:next`|`integer-literal` `datetime-field-unit`]
 *  [`limit`](https://github.com/metabase/metabase/wiki/Query-Language-'98#limit) `integer-literal`
 *  [`order-by`](https://github.com/metabase/metabase/wiki/Query-Language-'98#order-by)
 *  [`page`](https://github.com/metabase/metabase/wiki/Query-Language-'98#page)
@@ -36,14 +38,18 @@ MBQL '98 represents the a major leap forward in the Metabase Query Language (MBQ
 
 ### Rvalues:
 
-*  field
-   *  abstract field reference
-      *  aggregate field reference
+*  [[field|field|]]
+   *  aggregate field reference
+      *  [`:aggregation` `integer-literal`]
    *  concrete field
       *  datetime field 
+         *  [`datetime-field` `concrete-field-reference` `datetime-field-unit`]
       *  concrete field reference
-         *  local field reference
+         *  field ID
+            *  [`field-id` `integer-literal`]
+            *  `integer-literal` *(deprecated)*
          *  foreign field reference
+            *  [`fk->` *fk-field-id* `field-id` *dest-field-id* `field-id`]
 *  value
    *  `nil`
    *  boolean literal
@@ -55,6 +61,9 @@ MBQL '98 represents the a major leap forward in the Metabase Query Language (MBQ
       *  datetime literal
          * ISO-8601 datetime string literal
          * `relative-date` form
+
+
+### Datetime Units
 
 ## Conceptual
 
@@ -88,6 +97,12 @@ It may be helpful to think of MBQL as a square-bracketed LISP; indeed, this is h
 The parameters to MBQL's square-bracked funcalls are [rvalues](https://msdn.microsoft.com/en-us/library/f90831hc.aspx) in the C++ sense:
 
 > An rvalue is a temporary value that does not persist beyond the expression that uses it.
+
+## Datetime Bucketing
+
+### Datetime Field Units
+
+### Datetime Value Units
 
 ## Clauses
 
