@@ -13,20 +13,21 @@ See below for detailed explanations.
 *  [`breakout`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout) `&` [`concrete-fields`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)
 *  [`fields`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout) `&` [`fields`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)
 *  [`filter`](https://github.com/metabase/metabase/wiki/Query-Language-'98#filter)
-   * `and`
-   * `or`
-   * `=`
-   * `!=`
-   * `<`
-   * `>`
-   * `<=`
-   * `>=`
-   * `between`
-   * `inside`
-   * `starts-with`
-   * `contains`
-   * `ends-with`
-*  [`limit`](https://github.com/metabase/metabase/wiki/Query-Language-'98#limit)
+   *  [`and` & `filter-subclauses`]
+   *  [`or` & `filter-subclauses`]
+   *  [`=` `concrete-field` `concrete-field`|`value` `&` `concrete-field`|`value`]
+   *  [`!=` `concrete-field` `concrete-field`|`value` `&` `concrete-field`|`value`]
+   *  [`<` `concrete-field` `concrete-field`|`orderable-value`]
+   *  [`>` `concrete-field` `concrete-field`|`orderable-value`]
+   *  [`<=` `concrete-field` `concrete-field`|`orderable-value`]
+   *  [`>=` `concrete-field` `concrete-field`|`orderable-value`]
+   *  [`between` `concrete-field` *min* `concrete-field`|`orderable-value` *max* `concrete-field`|`orderable-value`]
+   *  [`inside` *lat* `concrete-field` *lon* `concrete-field` *lat-max* `concrete-field`|`numeric-literal` *lon-min* `concrete-field`|`numeric-literal` *lat-min* `concrete-field`|`numeric-literal` *lon-max* `concrete-field`|`numeric-literal`]
+   *  [`starts-with` `concrete-field` `concrete-field|string-literal`]
+   *  [`contains` `concrete-field` `concrete-field|string-literal`]
+   *  [`ends-with` `concrete-field` `concrete-field|string-literal`]
+   *  `time-interval`
+*  [`limit`](https://github.com/metabase/metabase/wiki/Query-Language-'98#limit) `integer-literal`
 *  [`order-by`](https://github.com/metabase/metabase/wiki/Query-Language-'98#order-by)
 *  [`page`](https://github.com/metabase/metabase/wiki/Query-Language-'98#page)
 *  [`source-table`](https://github.com/metabase/metabase/wiki/Query-Language-'98#source-table)
