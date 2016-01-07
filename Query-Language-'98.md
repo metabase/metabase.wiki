@@ -34,14 +34,14 @@ It may be helpful to think of MBQL as a square-bracketed LISP; indeed, this is h
 
 All of the following keys except `source-table` are **optional**.
 
-*  `aggregation`
-*  `breakout`
-*  `fields`
-*  `filter`
-*  `limit`
-*  `order-by`
-*  `page`
-*  `source-table`
+*  [`aggregation`](https://github.com/metabase/metabase/wiki/Query-Language-'98#aggregation)
+*  [`breakout`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout)
+*  [`fields`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout)
+*  [`filter`](https://github.com/metabase/metabase/wiki/Query-Language-'98#filter)
+*  [`limit`](https://github.com/metabase/metabase/wiki/Query-Language-'98#limit)
+*  [`order-by`](https://github.com/metabase/metabase/wiki/Query-Language-'98#order-by)
+*  [`page`](https://github.com/metabase/metabase/wiki/Query-Language-'98#page)
+*  [`source-table`](https://github.com/metabase/metabase/wiki/Query-Language-'98#source-table)
 
 
 ex:
@@ -52,4 +52,12 @@ ex:
  :breakout     [[:field-id 100] [:field-id 101]]
  :order-by     [[:asc [:field-id 100]]]}
 ```
-#### aggregation clause
+
+#### aggregation
+#### breakout
+#### fields
+#### filter
+#### limit
+#### order-by
+#### page
+#### source-table
