@@ -4,18 +4,18 @@ MBQL '98 represents the a major leap forward in the Metabase Query Language (MBQ
 
 ### Clauses:
 
-*  [`aggregation`](https://github.com/metabase/metabase/wiki/Query-Language-'98#aggregation) `aggregation-clause`
+*  [`aggregation`](#aggregation) `aggregation-clause`
    *  `aggregation-clause:`
-      *  [[`avg`](https://github.com/metabase/metabase/wiki/Query-Language-'98#avg-aggregation) [`concrete-field`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
-      *  [[`count`](https://github.com/metabase/metabase/wiki/Query-Language-'98#count-aggregation)]
-      *  [[`count`](https://github.com/metabase/metabase/wiki/Query-Language-'98#count-aggregation) [`concrete-field`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
-      *  [[`cumulative-sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#cumulative-sum-aggregation) [`concrete-field`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
-      *  [[`distinct`](https://github.com/metabase/metabase/wiki/Query-Language-'98#distinct-aggregation) [`concrete-field`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
-      *  [[`stddev`](https://github.com/metabase/metabase/wiki/Query-Language-'98#stddev-aggregation) [`concrete-field`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
-      *  [[`sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#sum-aggregation) [`concrete-field`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
-*  [`breakout`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout) `&` [`concrete-fields`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)
-*  [`fields`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout) `&` [`fields`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)
-*  [`filter`](https://github.com/metabase/metabase/wiki/Query-Language-'98#filter) `filter-clause`
+      *  [[`avg`](#avg-aggregation) [`concrete-field`](#rvalues)]
+      *  [[`count`](#count-aggregation)]
+      *  [[`count`](#count-aggregation) [`concrete-field`](rvalues)]
+      *  [[`cumulative-sum`](#cumulative-sum-aggregation) [`concrete-field`](#rvalues)]
+      *  [[`distinct`](#distinct-aggregation) [`concrete-field`](#rvalues)]
+      *  [[`stddev`](#stddev-aggregation) [`concrete-field`](#rvalues)]
+      *  [[`sum`](#sum-aggregation) [`concrete-field`](#rvalues)]
+*  [`breakout`](#breakout) `&` [`concrete-fields`](#rvalues)
+*  [`fields`](#breakout) `&` [`fields`](#rvalues)
+*  [`filter`](#filter) `filter-clause`
    *  `filter-clause`:
      *  [`and` & `filter-clause`]
      *  [`or` & `filter-clause`]
@@ -31,17 +31,17 @@ MBQL '98 represents the a major leap forward in the Metabase Query Language (MBQ
      *  [`contains` `concrete-field` `concrete-field|string-literal`]
      *  [`ends-with` `concrete-field` `concrete-field|string-literal`]
      *  [`time-interval` `concrete-field` `:current`|`:last`|`:next`|`integer-literal` `datetime-field-unit`]
-*  [`limit`](https://github.com/metabase/metabase/wiki/Query-Language-'98#limit) `integer-literal`
-*  [`order-by`](https://github.com/metabase/metabase/wiki/Query-Language-'98#order-by)
-*  [`page`](https://github.com/metabase/metabase/wiki/Query-Language-'98#page)
-*  [`source-table`](https://github.com/metabase/metabase/wiki/Query-Language-'98#source-table)
+*  [`limit`](#limit) `integer-literal`
+*  [`order-by`](#order-by)
+*  [`page`](#page)
+*  [`source-table`](#source-table)
 
 ### Rvalues:
 
-*  <a name="field"></a>field
+*  <a name="field" />field
    *  aggregate field reference
       *  [`:aggregation` `integer-literal`]
-   *  concrete field
+   *  <a name="concrete-field" />concrete field
       *  datetime field 
          *  [`datetime-field` `concrete-field-reference` `datetime-field-unit`]
       *  concrete field reference
@@ -118,12 +118,12 @@ In future iterations of the QL (probably `MBQL '98SE` or `MBQL ME`), *multiple* 
 
 The following are valid aggregation types:
 
-*  [`avg`](https://github.com/metabase/metabase/wiki/Query-Language-'98#avg-aggregation)
-*  [`count`](https://github.com/metabase/metabase/wiki/Query-Language-'98#count-aggregation)
-*  [`cumulative-sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#cumulative-sum-aggregation)
-*  [`distinct`](https://github.com/metabase/metabase/wiki/Query-Language-'98#distinct-aggregation)
-*  [`stddev`](https://github.com/metabase/metabase/wiki/Query-Language-'98#stddev-aggregation)
-*  [`sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#sum-aggregation)
+*  [`avg`](#avg-aggregation)
+*  [`count`](#count-aggregation)
+*  [`cumulative-sum`](#cumulative-sum-aggregation)
+*  [`distinct`](#distinct-aggregation)
+*  [`stddev`](#stddev-aggregation)
+*  [`sum`](#sum-aggregation)
 
 Older versions of MBQL supported an additional aggregation type, `rows`. In MBQL '95, this was made the default behavior, and was ignored by the Query Processor; in MBQL '98, it is considered deprecated, and the QP will issue a warning when it is encountered.
 
@@ -138,7 +138,7 @@ Older versions of MBQL supported an additional aggregation type, `rows`. In MBQL
 
 #### fields
 
-Conceptually similar to a SQL `SELECT` statement; specifies which `Fields` the query should return. When specified, `fields` is a sequence of one or more [field reference rvalues](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues):
+Conceptually similar to a SQL `SELECT` statement; specifies which `Fields` the query should return. When specified, `fields` is a sequence of one or more [field reference rvalues](#rvalues):
 
 ```clojure
 {:fields [[:field-id 100] [:field-id 200]]}
