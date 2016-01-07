@@ -65,12 +65,12 @@ In future iterations of the QL (probably `MBQL '98SE` or `MBQL ME`), *multiple* 
 
 The following are valid aggregation types:
 
-*  `avg`
-*  `count`
-*  `cumulative-sum`
-*  `distinct`
-*  `stddev`
-*  `sum`
+*  [`avg`](https://github.com/metabase/metabase/wiki/Query-Language-'98#avg-aggregation)
+*  [`count`](https://github.com/metabase/metabase/wiki/Query-Language-'98#count-aggregation)
+*  [`cumulative-sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#cumulative-sum-aggregation)
+*  [`distinct`](https://github.com/metabase/metabase/wiki/Query-Language-'98#distinct-aggregation)
+*  [`stddev`](https://github.com/metabase/metabase/wiki/Query-Language-'98#stddev-aggregation)
+*  [`sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#sum-aggregation)
 
 ##### avg aggregation
 ##### count aggregation
