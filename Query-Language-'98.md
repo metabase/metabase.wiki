@@ -3,15 +3,15 @@ MBQL '98 represents the a major leap forward in the Metabase Query Language (MBQ
 See below for detailed explanations.
 
 *  [`aggregation`](https://github.com/metabase/metabase/wiki/Query-Language-'98#aggregation)
-   *  [[`avg`](https://github.com/metabase/metabase/wiki/Query-Language-'98#avg-aggregation) [`concrete field reference rvalue`](https://github.com/metabase/metabase/wiki/Query-Language-'98#concrete-field-reference-rvalue)]
+   *  [[`avg`](https://github.com/metabase/metabase/wiki/Query-Language-'98#avg-aggregation) [`concrete field reference rvalue`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
    *  [[`count`](https://github.com/metabase/metabase/wiki/Query-Language-'98#count-aggregation)]
-   *  [[`count`](https://github.com/metabase/metabase/wiki/Query-Language-'98#count-aggregation) [`concrete field reference rvalue`](https://github.com/metabase/metabase/wiki/Query-Language-'98#concrete-field-reference-rvalue)]
-   *  [[`cumulative-sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#cumulative-sum-aggregation) [`concrete field reference rvalue`](https://github.com/metabase/metabase/wiki/Query-Language-'98#concrete-field-reference-rvalue)]
-   *  [[`distinct`](https://github.com/metabase/metabase/wiki/Query-Language-'98#distinct-aggregation) [`concrete field reference rvalue`](https://github.com/metabase/metabase/wiki/Query-Language-'98#concrete-field-reference-rvalue)]
-   *  [[`stddev`](https://github.com/metabase/metabase/wiki/Query-Language-'98#stddev-aggregation) [`concrete field reference rvalue`](https://github.com/metabase/metabase/wiki/Query-Language-'98#concrete-field-reference-rvalue)]
-   *  [[`sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#sum-aggregation) [`concrete field reference rvalue`](https://github.com/metabase/metabase/wiki/Query-Language-'98#concrete-field-reference-rvalue)]
-*  [`breakout`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout) `&` [`concrete field reference rvalues`](https://github.com/metabase/metabase/wiki/Query-Language-'98#concrete-field-reference-rvalue)
-*  [`fields`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout) `&` [`field reference rvalues`](https://github.com/metabase/metabase/wiki/Query-Language-'98#field-reference-rvalue)
+   *  [[`count`](https://github.com/metabase/metabase/wiki/Query-Language-'98#count-aggregation) [`concrete field reference rvalue`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
+   *  [[`cumulative-sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#cumulative-sum-aggregation) [`concrete field reference rvalue`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
+   *  [[`distinct`](https://github.com/metabase/metabase/wiki/Query-Language-'98#distinct-aggregation) [`concrete field reference rvalue`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
+   *  [[`stddev`](https://github.com/metabase/metabase/wiki/Query-Language-'98#stddev-aggregation) [`concrete field reference rvalue`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
+   *  [[`sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#sum-aggregation) [`concrete field reference rvalue`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)]
+*  [`breakout`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout) `&` [`concrete field reference rvalues`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)
+*  [`fields`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout) `&` [`field reference rvalues`](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues)
 *  [`filter`](https://github.com/metabase/metabase/wiki/Query-Language-'98#filter)
    * `and`
    * `or`
@@ -64,39 +64,24 @@ The parameters to these square-bracked fncalls are [rvalues (in the C++ sense)](
 
 > An rvalue is a temporary value that does not persist beyond the expression that uses it.
 
-An MBQL rvalue is one of:
-*  [field reference](https://github.com/metabase/metabase/wiki/Query-Language-'98#field-reference-value)
-*  [literal value](https://github.com/metabase/metabase/wiki/Query-Language-'98#literal-value-rvalue)
-
-#### field reference rvalue
-
-One of:
-*  [concrete field reference](https://github.com/metabase/metabase/wiki/Query-Language-'98#concrete-field-reference-rvalue)
-*  [aggregate field reference](https://github.com/metabase/metabase/wiki/Query-Language-'98#aggregate-field-reference-rvalue)
-
-##### concrete field reference rvalue
-
-One of:
-
-*  [local field reference](https://github.com/metabase/metabase/wiki/Query-Language-'98#local-field-reference-rvalue)
-*  [foreign field reference](https://github.com/metabase/metabase/wiki/Query-Language-'98#foreign-field-reference-rvalue)
-
-###### local field reference rvalue
-
-###### foreign field reference rvalue
-
-##### aggregate field reference rvalue
-
-##### literal value rvalue
-
-*  string literal
-*  boolean literal
-*  `nil`
-*  numeric literal
-*  datetime literal
-   *  ISO-8601 datetime string literal
-   *  `relative-datetime` form
-
+Rvalues can be categorized as follows:
+*  field
+   *  abstract field reference
+      *  aggregate field reference
+   *  concrete field
+      *  datetime field 
+      *  concrete field reference
+         *  local field reference
+         *  foreign field reference
+*  value
+   *  `nil`
+   *  boolean literal
+   *  string literal
+   *  orderable value
+      *  numeric literal
+      *  datetime literal
+         * ISO-8601 datetime string literal
+         * `relative-date` form
 
 ## MBQL '98 Grammar
 #### top-level keys
@@ -154,7 +139,7 @@ Older versions of MBQL supported an additional aggregation type, `rows`. In MBQL
 
 #### fields
 
-Conceptually similar to a SQL `SELECT` statement; specifies which `Fields` the query should return. When specified, `fields` is a sequence of one or more [field reference rvalues](https://github.com/metabase/metabase/wiki/Query-Language-'98#field-reference-rvalue):
+Conceptually similar to a SQL `SELECT` statement; specifies which `Fields` the query should return. When specified, `fields` is a sequence of one or more [field reference rvalues](https://github.com/metabase/metabase/wiki/Query-Language-'98#rvalues):
 
 ```clojure
 {:fields [[:field-id 100] [:field-id 200]]}
