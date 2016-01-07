@@ -1,10 +1,40 @@
-## Intro
-
 MBQL '98 represents the a major leap forward in the Metabase Query Language (MBQL). Compared to [MBQL '95](https://github.com/metabase/metabase/wiki/Query-Language-Overview), MBQL '98 is more consistent, significantly more flexible and powerful, and offering better error messages and interactive development tooling.
 
-## Concepts
+See below for detailed explanations.
 
-#### tokens
+*  [`aggregation`](https://github.com/metabase/metabase/wiki/Query-Language-'98#aggregation)
+   *  [`avg`](https://github.com/metabase/metabase/wiki/Query-Language-'98#avg-aggregation)
+   *  [`count`](https://github.com/metabase/metabase/wiki/Query-Language-'98#count-aggregation)
+   *  [`cumulative-sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#cumulative-sum-aggregation)
+   *  [`distinct`](https://github.com/metabase/metabase/wiki/Query-Language-'98#distinct-aggregation)
+   *  [`stddev`](https://github.com/metabase/metabase/wiki/Query-Language-'98#stddev-aggregation)
+   *  [`sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#sum-aggregation)
+*  [`breakout`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout)
+   *  A sequence of one or more [field reference rvalues](https://github.com/metabase/metabase/wiki/Query-Language-'98#field-reference-value)
+*  [`fields`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout)
+   *  A sequence of one or more [field reference rvalues](https://github.com/metabase/metabase/wiki/Query-Language-'98#field-reference-value)
+*  [`filter`](https://github.com/metabase/metabase/wiki/Query-Language-'98#filter)
+   * `and`
+   * `or`
+   * `=`
+   * `!=`
+   * `<`
+   * `>`
+   * `<=`
+   * `>=`
+   * `between`
+   * `inside`
+   * `starts-with`
+   * `contains`
+   * `ends-with`
+*  [`limit`](https://github.com/metabase/metabase/wiki/Query-Language-'98#limit)
+*  [`order-by`](https://github.com/metabase/metabase/wiki/Query-Language-'98#order-by)
+*  [`page`](https://github.com/metabase/metabase/wiki/Query-Language-'98#page)
+*  [`source-table`](https://github.com/metabase/metabase/wiki/Query-Language-'98#source-table)
+
+# Concepts
+
+### tokens
 
 Tokens in the query language are case-insensitive, lisp-case/snake_case insensitive, and string/keyword insensitive. For example, these two query fragments are understood to be the same thing:
 
@@ -15,7 +45,7 @@ Tokens in the query language are case-insensitive, lisp-case/snake_case insensit
 {"SOURCE_TABLE" 100}
 ```
 
-#### MBQL as a Square-Bracketed Lisp
+### MBQL as a Square-Bracketed Lisp
 
 Most of the forms in MBQL '98 look something like: 
 
@@ -29,15 +59,34 @@ It may be helpful to think of MBQL as a square-bracketed LISP; indeed, this is h
 (= (field-id 100) "COOL")
 ```
 
-#### Rvalues
+### Rvalues
 
 The parameters to these square-bracked fncalls are [rvalues (in the C++ sense)](https://msdn.microsoft.com/en-us/library/f90831hc.aspx):
 
 > An rvalue is a temporary value that does not persist beyond the expression that uses it.
 
-An MBQL rvalue can be either a [field reference](https://github.com/metabase/metabase/wiki/Query-Language-'98#field-reference-value) or a [literal value]((https://github.com/metabase/metabase/wiki/Query-Language-'98#literal-value-rvalue).
+An MBQL rvalue is one of:
+*  [field reference](https://github.com/metabase/metabase/wiki/Query-Language-'98#field-reference-value)
+*  [literal value](https://github.com/metabase/metabase/wiki/Query-Language-'98#literal-value-rvalue)
 
-##### field reference rvalue
+#### field reference rvalue
+
+One of:
+*  [concrete field reference](https://github.com/metabase/metabase/wiki/Query-Language-'98#concrete-field-reference-rvalue)
+*  [aggregate field reference](https://github.com/metabase/metabase/wiki/Query-Language-'98#aggregate-field-reference-rvalue)
+
+##### concrete field reference rvalue
+
+One of:
+
+*  [local field reference](https://github.com/metabase/metabase/wiki/Query-Language-'98#local-field-reference-rvalue)
+*  [foreign field reference](https://github.com/metabase/metabase/wiki/Query-Language-'98#foreign-field-reference-rvalue)
+
+###### local field reference rvalue
+
+###### foreign field reference rvalue
+
+##### aggregate field reference rvalue
 
 ##### literal value rvalue
 
