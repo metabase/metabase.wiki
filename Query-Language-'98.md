@@ -1,4 +1,4 @@
-MBQL '98 represents the a major leap forward in the Metabase Query Language (MBQL). Compared to [MBQL '95](https://github.com/metabase/metabase/wiki/Query-Language-Overview), MBQL '98 is more consistent, significantly more flexible and powerful, and offering better error messages and interactive development tooling.
+MBQL '98 represents the a major leap forward in the Metabase Query Language (MBQL). Compared to [MBQL '95](https://github.com/metabase/metabase/wiki/Query-Language-'95), MBQL '98 is more consistent, significantly more flexible and powerful, and offering better error messages and interactive development tooling.
 
 ## Grammar
 
