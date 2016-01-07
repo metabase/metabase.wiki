@@ -54,6 +54,31 @@ ex:
 ```
 
 #### aggregation
+
+`aggregation` is conceptually similar to a SQL `GROUP BY` statement. When specified, it consists of a single clause, e.g.
+
+```clojure
+{:aggregation [:sum [:field-id 100]]}
+```
+
+In future iterations of the QL (probably `MBQL '98SE` or `MBQL ME`), *multiple* aggregation clauses will also be allowed, but for now, only a single aggregation can be specified.
+
+The following are valid aggregation types:
+
+*  `avg`
+*  `count`
+*  `cumulative-sum`
+*  `distinct`
+*  `stddev`
+*  `sum`
+
+##### avg aggregation
+##### count aggregation
+##### cumulative-sum aggregation
+##### distinct aggregation
+##### stddev aggregation
+##### sum aggregation
+
 #### breakout
 #### fields
 #### filter
