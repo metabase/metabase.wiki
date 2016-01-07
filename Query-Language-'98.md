@@ -80,6 +80,8 @@ Rvalues can be categorized as follows:
    *  string literal
    *  orderable value
       *  numeric literal
+         *  integer literal
+         *  floating-point literal
       *  datetime literal
          * ISO-8601 datetime string literal
          * `relative-date` form
