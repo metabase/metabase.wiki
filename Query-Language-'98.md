@@ -4,8 +4,8 @@ MBQL '98 represents the a major leap forward in the Metabase Query Language (MBQ
 
 ### Clauses:
 
-*  [`aggregation`](#aggregation) `aggregation-clause`
-   *  `aggregation-clause:`
+*  [`aggregation`](#aggregation) [`aggregation-clause`](#aggregation-clause)
+   *  <a name="aggregation-clause" />`aggregation-clause:`
       *  [[`avg`](#avg-aggregation) [`concrete-field`](#rvalues)]
       *  [[`count`](#count-aggregation)]
       *  [[`count`](#count-aggregation) [`concrete-field`](rvalues)]
@@ -15,48 +15,57 @@ MBQL '98 represents the a major leap forward in the Metabase Query Language (MBQ
       *  [[`sum`](#sum-aggregation) [`concrete-field`](#rvalues)]
 *  [`breakout`](#breakout) `&` [`concrete-fields`](#rvalues)
 *  [`fields`](#breakout) `&` [`fields`](#rvalues)
-*  [`filter`](#filter) `filter-clause`
-   *  `filter-clause`:
-     *  [`and` & `filter-clause`]
-     *  [`or` & `filter-clause`]
-     *  [`=` `concrete-field` `concrete-field`|`value` `&` `concrete-field`|`value`]
-     *  [`!=` `concrete-field` `concrete-field`|`value` `&` `concrete-field`|`value`]
-     *  [`<` `concrete-field` [`concrete-field`](#concrete-field)|[`orderable-value`](#orderable-value)]
-     *  [`>` `concrete-field` [`concrete-field`](#concrete-field)|[`orderable-value`](#orderable-value)]
-     *  [`<=` `concrete-field` [`concrete-field`](#concrete-field)|[`orderable-value`](#orderable-value)]
-     *  [`>=` `concrete-field` [`concrete-field`](#concrete-field)|[`orderable-value`](#orderable-value)]
-     *  [`between` `concrete-field` *min* `concrete-field`|`orderable-value` *max* `concrete-field`|`orderable-value`]
-     *  [`inside` *lat* `concrete-field` *lon* `concrete-field` *lat-max* `concrete-field`|`numeric-literal` *lon-min* `concrete-field`|`numeric-literal` *lat-min* `concrete-field`|`numeric-literal` *lon-max* `concrete-field`|`numeric-literal`]
-     *  [`starts-with` `concrete-field` `concrete-field|string-literal`]
-     *  [`contains` `concrete-field` `concrete-field|string-literal`]
-     *  [`ends-with` `concrete-field` `concrete-field|string-literal`]
-     *  [`time-interval` `concrete-field` `:current`|`:last`|`:next`|`integer-literal` `datetime-field-unit`]
-*  [`limit`](#limit) `integer-literal`
+*  [`filter`](#filter) [`filter-clause`](#filter-clause)
+   *  <a name="filter-clause" />`filter-clause`:
+     *  [[`and`](#and-filter) & [`filter-clause`](#filter-clause)]
+     *  [[`or`](#or-filter) & [`filter-clause`](#filter-clause)]
+     *  [[`=` [`concrete-field`](#concrete-field) [`concrete-field`](#concrete-field)|[`value`](#value) `&` [`concrete-field`](#concrete-field)|[`value`](#value)]
+     *  [[`!=`](#=-filter) [`concrete-field`](#concrete-field) [`concrete-field`](#concrete-field)|[`value`](#value) `&` [`concrete-field`](#concrete-field)|[`value`](#value)]
+     *  [[`<` [`concrete-field`](#concrete-field) [`concrete-field`](#concrete-field)|[`orderable-value`](#orderable-value)]
+     *  [[`>` [`concrete-field`](#concrete-field) [`concrete-field`](#concrete-field)|[`orderable-value`](#orderable-value)]
+     *  [[`<=`](#<=-filter) [`concrete-field`](#concrete-field) [`concrete-field`](#concrete-field)|[`orderable-value`](#orderable-value)]
+     *  [[`>=`](#>=-filter) [`concrete-field`](#concrete-field) [`concrete-field`](#concrete-field)|[`orderable-value`](#orderable-value)]
+     *  [[`between`](#between-filter)
+         [`concrete-field`](#concrete-field)
+         *min* [`concrete-field`](#concrete-field)|[`orderable-value`](#orderable-value)
+         *max* [`concrete-field`](#concrete-field)|[`orderable-value`](#orderable-value)]
+     *  [[`inside`](#inside-filter)
+          *lat* [`concrete-field`](#concrete-field)
+          *lon* [`concrete-field`](#concrete-field)
+          *lat-max* [`concrete-field`](#concrete-field)|[`numeric-literal`](#numeric-literal)
+          *lon-min* [`concrete-field`](#concrete-field)|[`numeric-literal`](#numeric-literal)
+          *lat-min* [`concrete-field`](#concrete-field)|[`numeric-literal`](#numeric-literal)
+          *lon-max* [`concrete-field`](#concrete-field)|[`numeric-literal`](#numeric-literal)]
+     *  [[`starts-with`](#starts-with-filter) [`concrete-field`](#concrete-field) [`concrete-field`](#concrete-field)|[`string-literal`](#string-literal)]
+     *  [[`contains`](#contains-filter) [`concrete-field`](#concrete-field) [`concrete-field`](#concrete-field)|[`string-literal`](#string-literal)]
+     *  [[`ends-with`](#ends-with-filter) [`concrete-field`](#concrete-field) [`concrete-field`](#concrete-field)|[`string-literal`](#string-literal)]
+     *  [[`time-interval`](#time-interval-filter) [`concrete-field`](#concrete-field) `:current`|`:last`|`:next`|[`integer-literal`](#integer-literal) `datetime-field-unit`]
+*  [`limit`](#limit) [`integer-literal`](#integer-literal)
 *  [`order-by`](#order-by)
 *  [`page`](#page)
-*  [`source-table`](#source-table)
+*  [`source-table`](#source-table) [`integer-literal`](#integer-literal)
 
 ### Rvalues:
 
 *  <a name="field" />field
    *  aggregate field reference
-      *  [`:aggregation` `integer-literal`]
+      *  [`:aggregation` [`integer-literal`](#integer-literal)]
    *  <a name="concrete-field" />concrete field
-      *  datetime field 
-         *  [`datetime-field` `concrete-field-reference` `datetime-field-unit`]
+      *  datetime field
+         *  [`:datetime-field` `concrete-field-reference` `datetime-field-unit`]
       *  concrete field reference
          *  field ID
-            *  [`field-id` `integer-literal`]
-            *  `integer-literal` *(deprecated)*
+            *  [`:field-id` [`integer-literal`](#integer-literal)]
+            *  [`integer-literal`](#integer-literal) *(deprecated)*
          *  foreign field reference
-            *  [`fk->` *fk-field-id* `field-id` *dest-field-id* `field-id`]
-*  value
+            *  [`:fk->` *fk-field-id* `field-id` *dest-field-id* `field-id`]
+*  <a name="value" />value
    *  `nil`
    *  boolean literal
-   *  string literal
+   *  <a name="string-literal" />string literal
    *  <a name="orderable-value" />orderable value
-      *  numeric literal
-         *  integer literal
+      *  <a name="numeric-literal" />numeric literal
+         *  <a name="integer-literal" />integer literal
          *  floating-point literal
       *  datetime literal
          * ISO-8601 datetime string literal
@@ -80,7 +89,7 @@ Tokens in the query language are case-insensitive, lisp-case/snake_case insensit
 
 ### MBQL as a Square-Bracketed Lisp
 
-Most of the forms in MBQL '98 look something like: 
+Most of the forms in MBQL '98 look something like:
 
 ```clojure
 [:= [:field-id 100] "COOL"]
@@ -145,6 +154,22 @@ Conceptually similar to a SQL `SELECT` statement; specifies which `Fields` the q
 ```
 
 #### filter
+
+##### and filter
+##### or filter
+##### = filter
+##### != filter
+##### < filter
+##### > filter
+##### <= filter
+##### >= filter
+##### between filter
+##### inside filter
+##### starts-with filter
+##### contains filter
+##### ends-with filter
+##### time-interval filter
+
 
 #### limit
 
