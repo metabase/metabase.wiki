@@ -21,7 +21,7 @@ MBQL '98 represents the a major leap forward in the Metabase Query Language (MBQ
      *  [`or` & `filter-clause`]
      *  [`=` `concrete-field` `concrete-field`|`value` `&` `concrete-field`|`value`]
      *  [`!=` `concrete-field` `concrete-field`|`value` `&` `concrete-field`|`value`]
-     *  [`<` `concrete-field` `concrete-field`|`orderable-value`]
+     *  [`<` `concrete-field` [`concrete-field`](#concrete-field)|`orderable-value`]
      *  [`>` `concrete-field` `concrete-field`|`orderable-value`]
      *  [`<=` `concrete-field` `concrete-field`|`orderable-value`]
      *  [`>=` `concrete-field` `concrete-field`|`orderable-value`]
