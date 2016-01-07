@@ -1,3 +1,8 @@
+###### NOTE
+
+**This reference refers to an out-of-date version of MBQL and is kept solely for historical reference. For the version of MBQL that currently ships with Metabase, please
+refer to [MBQL '98](https://github.com/metabase/metabase/wiki/Query-Language-'98).**
+
 Examples of everything the QP should be able to handle.
 
 Either a *native* query:
@@ -33,7 +38,7 @@ A form which represents a `Field` belonging to some "external" `Table` (i.e., no
 ```clojure
 ["fk->" fk-field-id dest-field-id]
 ```
-*  The ID of an FK `Field` belonging to the source `Table`, pointing to some external `Table`, that we should use 
+*  The ID of an FK `Field` belonging to the source `Table`, pointing to some external `Table`, that we should use
    for joining to it
 *  The ID of a `Field` belonging to that external `Table`
 
@@ -145,7 +150,7 @@ Starting in version 0.14.0 with the introduction of `Segments` and `Metrics` we 
 ["cum_sum" field-id]
 ["METRIC" metric-id] (macro)
 ```
- 
+
 ### breakout
 ```clojure
 [& field-ids]
@@ -174,27 +179,27 @@ Starting in version 0.14.0 with the introduction of `Segments` and `Metrics` we 
 [">" field-id value]
 ["<=" field-id value]
 [">=" field-id value]
-["=" field-id value & more-values...]  
+["=" field-id value & more-values...]
 ["!=" field-id value & more-values...]
 ["SEGMENT" segment-id] (macro)
 
 ;;; TIME_INTERVAL - date fields only
 ;; n is "current", "last", "next", or an integer
 ;; unit is "minute", "hour", "day", "week",  "month", "quarter", or "year"
-["TIME_INTERVAL" field-id n unit] 
+["TIME_INTERVAL" field-id n unit]
 ```
 
 A `TIME_INTERVAL` clause is translated into an `=` or `BETWEEN` clause:
 
 ```
 ;;; Values of Field 100 during the current month
-["TIME_INTERVAL" 100 "current" "month"] 
+["TIME_INTERVAL" 100 "current" "month"]
 ;; is the same as:
 ["=" ["datetime_field" 100 "as" "month"] ["relative_datetime" "current"]]
 
 ;;; Values of Field 100 in the last 30 days (excluding the current day)
 ;; i.e. values between -31 and -1 days ago
-["TIME_INTERVAL 100 -30 "day"] 
+["TIME_INTERVAL 100 -30 "day"]
 ;; is the same as:
 ["BETWEEN" ["datetime_field" 100 "as "day"] ["relative_datetime" -31 "day"] ["relative_datetime" -1 "day"]]
 ```
@@ -220,7 +225,7 @@ A `!=` with multiple-values on the other hand is translated into an `AND` clause
 
 ### limit
 ```clojure
-10 
+10
 ```
 
 ### order_by
@@ -255,7 +260,7 @@ Note ordering by an aggregate field only makes sense if we have a valid breakout
  :items 20}
 ```
 
-### source_table 
+### source_table
 ```clojure
 table_id
 ```

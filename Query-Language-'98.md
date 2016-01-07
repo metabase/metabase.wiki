@@ -1,93 +1,115 @@
-MBQL '98 represents the a major leap forward in the Metabase Query Language (MBQL). Compared to [MBQL '95](https://github.com/metabase/metabase/wiki/Query-Language-'95), MBQL '98 is more consistent, significantly more flexible and powerful, and offering better error messages and interactive development tooling.
+###### Intro
 
-## Grammar
+MBQL '98 represents the a major leap forward in the Metabase Query Language (MBQL).
+Compared to [MBQL '95](https://github.com/metabase/metabase/wiki/Query-Language-'95), MBQL '98 is more consistent, significantly more flexible and powerful,
+and offers better error messages and interactive development tooling, but is fully backwards-compatible.
 
-### Clauses:
+###### Table of Contents
 
-*  [`aggregation`](#aggregation) [`aggregation-clause`](#aggregation-clause)
+The following TOC is provided at the beginning of this document for quick reference. If you're new to MBQL or this document, please familiarize yourself
+with [MBQL's core concepts](#conceptual), specifically the [conventions](#conventions) used in the MBQL grammar and examples.
+
+*  {[`:aggregation`](#aggregation) [`aggregation-clause`](#aggregation-clause)}
    *  <a name="aggregation-clause" />`aggregation-clause:`
-      *  [[`avg`](#avg-aggregation) [`concrete-field`](#rvalues)]
-      *  [[`count`](#count-aggregation)]
-      *  [[`count`](#count-aggregation) [`concrete-field`](rvalues)]
-      *  [[`cumulative-sum`](#cumulative-sum-aggregation) [`concrete-field`](#rvalues)]
-      *  [[`distinct`](#distinct-aggregation) [`concrete-field`](#rvalues)]
-      *  [[`stddev`](#stddev-aggregation) [`concrete-field`](#rvalues)]
-      *  [[`sum`](#sum-aggregation) [`concrete-field`](#rvalues)]
-*  [`breakout`](#breakout) `&` [`concrete-fields`](#rvalues)
-*  [`fields`](#breakout) `&` [`fields`](#rvalues)
-*  [`filter`](#filter) [`filter-clause`](#filter-clause)
-   *  <a name="filter-clause" />`filter-clause`:
-     *  [[`and`](#and-filter) & [`filter-clause`](#filter-clause)]
-     *  [[`or`](#or-filter) & [`filter-clause`](#filter-clause)]
-     *  [[`=` [`concrete-field`](#concrete-field) [`concrete-field`](#concrete-field)|[`value`](#value) `&` [`concrete-field`](#concrete-field)|[`value`](#value)]
-     *  [[`!=`](#=-filter) [`concrete-field`](#concrete-field) [`concrete-field`](#concrete-field)|[`value`](#value) `&` [`concrete-field`](#concrete-field)|[`value`](#value)]
-     *  [[`<` [`concrete-field`](#concrete-field) [`concrete-field`](#concrete-field)|[`orderable-value`](#orderable-value)]
-     *  [[`>` [`concrete-field`](#concrete-field) [`concrete-field`](#concrete-field)|[`orderable-value`](#orderable-value)]
-     *  [[`<=`](#<=-filter) [`concrete-field`](#concrete-field) [`concrete-field`](#concrete-field)|[`orderable-value`](#orderable-value)]
-     *  [[`>=`](#>=-filter) [`concrete-field`](#concrete-field) [`concrete-field`](#concrete-field)|[`orderable-value`](#orderable-value)]
-     *  [[`between`](#between-filter)
+      *  [[`:avg`](#avg-aggregation) [`concrete-field`](#concrete-field)]
+      *  [[`:count`](#count-aggregation)]
+      *  [[`:count`](#count-aggregation) [`concrete-field`](#concrete-field)]
+      *  [[`:cumulative-sum`](#cumulative-sum-aggregation) [`concrete-field`](#concrete-field)]
+      *  [[`:distinct`](#distinct-aggregation) [`concrete-field`](#concrete-field)]
+      *  [[`:stddev`](#stddev-aggregation) [`concrete-field`](#concrete-field)]
+      *  [[`:sum`](#sum-aggregation) [`concrete-field`](#concrete-field)]
+*  {[`:breakout`](#breakout) [& [`concrete-field`](#rvalues)]}
+*  {[`:fields`](#fields) [& [`field`](#field)]}
+*  {[`:filter`](#filter) [`filter-clause`](#filter-clause)}
+   *  `filter-clause`:
+     *  [[`:and`](#and-filter) & [`filter-clause`](#filter-clause)]
+     *  [[`:or`](#or-filter) & [`filter-clause`](#filter-clause)]
+     *  [[`:=`](#equals-filter) [`concrete-field`](#concrete-field) [`value`](#value) & [`value`](#value)]
+     *  [[`:!=`](#not-equals-filter) [`concrete-field`](#concrete-field) [`value`](#value) & [`value`](#value)]
+     *  [[`:<`](#less-than-filter) [`concrete-field`](#concrete-field) [`orderable-value`](#orderable-value)]
+     *  [[`:>`](#greater-than-filter) [`concrete-field`](#concrete-field) [`orderable-value`](#orderable-value)]
+     *  [[`:<=`](#less-than-equals-filter) [`concrete-field`](#concrete-field) [`orderable-value`](#orderable-value)]
+     *  [[`:>=`](#greater-than-equals-filter) [`concrete-field`](#concrete-field) [`orderable-value`](#orderable-value)]
+     *  [[`:is-null`](#is-null-filter) [`concrete-field`](#concrete-field)]
+     *  [[`:not-null`](#not-null-filter) [`concrete-field`](#concrete-field)]
+     *  [[`:between`](#between-filter)
          [`concrete-field`](#concrete-field)
-         *min* [`concrete-field`](#concrete-field)|[`orderable-value`](#orderable-value)
-         *max* [`concrete-field`](#concrete-field)|[`orderable-value`](#orderable-value)]
-     *  [[`inside`](#inside-filter)
+         *min* [`orderable-value`](#orderable-value)
+         *max* [`orderable-value`](#orderable-value)]
+     *  [[`:inside`](#inside-filter)
           *lat* [`concrete-field`](#concrete-field)
           *lon* [`concrete-field`](#concrete-field)
-          *lat-max* [`concrete-field`](#concrete-field)|[`numeric-literal`](#numeric-literal)
-          *lon-min* [`concrete-field`](#concrete-field)|[`numeric-literal`](#numeric-literal)
-          *lat-min* [`concrete-field`](#concrete-field)|[`numeric-literal`](#numeric-literal)
-          *lon-max* [`concrete-field`](#concrete-field)|[`numeric-literal`](#numeric-literal)]
-     *  [[`starts-with`](#starts-with-filter) [`concrete-field`](#concrete-field) [`concrete-field`](#concrete-field)|[`string-literal`](#string-literal)]
-     *  [[`contains`](#contains-filter) [`concrete-field`](#concrete-field) [`concrete-field`](#concrete-field)|[`string-literal`](#string-literal)]
-     *  [[`ends-with`](#ends-with-filter) [`concrete-field`](#concrete-field) [`concrete-field`](#concrete-field)|[`string-literal`](#string-literal)]
-     *  [[`time-interval`](#time-interval-filter) [`concrete-field`](#concrete-field) `:current`|`:last`|`:next`|[`integer-literal`](#integer-literal) `datetime-field-unit`]
-*  [`limit`](#limit) [`integer-literal`](#integer-literal)
-*  [`order-by`](#order-by)
-*  [`page`](#page)
-*  [`source-table`](#source-table) [`integer-literal`](#integer-literal)
+          *lat-max* [`numeric-literal`](#numeric-literal)
+          *lon-min* [`numeric-literal`](#numeric-literal)
+          *lat-min* [`numeric-literal`](#numeric-literal)
+          *lon-max* [`numeric-literal`](#numeric-literal)]
+     *  [[`:starts-with`](#starts-with-filter) [`concrete-field`](#concrete-field) [`string-literal`](#string-literal)]
+     *  [[`:contains`](#contains-filter) [`concrete-field`](#concrete-field) [`string-literal`](#string-literal)]
+     *  [[`:ends-with`](#ends-with-filter) [`concrete-field`](#concrete-field) [`string-literal`](#string-literal)]
+     *  [[`:time-interval`](#time-interval-filter) *field* [`concrete-field`](#concrete-field) *n* `:current`|`:last`|`:next`|[`integer-literal`](#integer-literal) *unit* [`relative-datetime-unit`](#relative-datetime-unit)]
+*  {[`:limit`](#limit) [`integer-literal`](#integer-literal)}
+*  {[`:order-by`](#order-by) [& [`order-by-clause`](#order-by-clause)]}
+   *  `order-by-clause`:
+      *  [*direction* `:asc`|`:desc` *field* [`field`](#field)]
+*  {[`:page`](#page) {`:page` [`integer-literal`](#integer-literal), `:items` [`integer-literal`](#integer-literal)}}
+*  {[`:source-table`](#source-table) [`integer-literal`](#integer-literal)}
 
-### Rvalues:
+# <a name="conceptual" />Conceptual
 
-*  <a name="field" />field
-   *  aggregate field reference
-      *  [`:aggregation` [`integer-literal`](#integer-literal)]
-   *  <a name="concrete-field" />concrete field
-      *  datetime field
-         *  [`:datetime-field` `concrete-field-reference` `datetime-field-unit`]
-      *  concrete field reference
-         *  field ID
-            *  [`:field-id` [`integer-literal`](#integer-literal)]
-            *  [`integer-literal`](#integer-literal) *(deprecated)*
-         *  foreign field reference
-            *  [`:fk->` *fk-field-id* `field-id` *dest-field-id* `field-id`]
-*  <a name="value" />value
-   *  `nil`
-   *  boolean literal
-   *  <a name="string-literal" />string literal
-   *  <a name="orderable-value" />orderable value
-      *  <a name="numeric-literal" />numeric literal
-         *  <a name="integer-literal" />integer literal
-         *  floating-point literal
-      *  datetime literal
-         * ISO-8601 datetime string literal
-         * `relative-date` form
+## <a name="conventions" />Conventions
 
+For the most part, this document uses Clojure in the examples and its terminology and syntax.
 
-### Datetime Units
+*  Literal `:tokens` are written in monospaced font with a preceding `:`. In queries, you may pass these tokens as either strings or Lisp keywords.
+   See the [conceptual explanation of tokens](#tokens) for more information.
+*  *parameter-names* are used in certain cases for clarification.
+*  optional varargs are written as in a Clojure binding, using `&`
+*  [Maps/dictionaries/hashes/associative arrays](https://en.wikipedia.org/wiki/Associative_array) are written in Clojure syntax, e.g. `{:key "value"}`
 
-## Conceptual
+For example, a grammar like this:
 
-### Tokens
+*  [[`:=`](#equals-filter) *field* [`concrete-field`](#concrete-field) *value* [`value`](#value) & *additional-values* [`value`](#value)]
 
-Tokens in the query language are case-insensitive, lisp-case/snake_case insensitive, and string/keyword insensitive. For example, these two query fragments are understood to be the same thing:
+Could correspond to one of these clauses in real life:
+
+```clojure
+[:= [:field-id 5] 100]
+["=" ["field-id" 5] 100 200]
+```
+
+In examples, `->` is used to denote the output of a query or expression, especially in cases where an expression is automatically translated to another form.
+`<angle-brackets>` are used for clarity to represent arguments to expressions instead of giving literal values like in the previous example:
+
+```clojure
+[:= <field> <v1> <v2>]
+
+  -> [:or [:= <field> <v1>]
+          [:= <field> <v2>]]
+```
+
+## <a name="tokens" />Tokens
+
+Tokens are literal keywords (in the Lisp/Ruby sense) or strings in MBQL and have special meaning, much like keywords in a programming language. You'll usually see them at
+the beginning of a bracketed expression:
+
+```clojure
+[:= <field> <value>] ; := is a token
+```
+
+When writing a query, you may use either Clojure keywords or strings for tokens. Tokens are also case-insensitive and `lisp-case`/`snake_case` insensitive.
+For example, these query fragments are all understood to be the same thing:
 
 ```clojure
 {:source_table 100}
-```
-```clojure
+{:source-table 100}
 {"SOURCE_TABLE" 100}
+{"source_table" 100}
 ```
 
-### MBQL as a Square-Bracketed Lisp
+In the examples in this document, tokens are written in a monospaced font with a preceding colon, like `:lisp-keywords`. For consistency, all tokens are written in (lower-case)
+`lisp-case`.
+
+### <a name="square-bracked-lisp" />MBQL as a Square-Bracketed Lisp
 
 Most of the forms in MBQL '98 look something like:
 
@@ -95,37 +117,362 @@ Most of the forms in MBQL '98 look something like:
 [:= [:field-id 100] "COOL"]
 ```
 
-It may be helpful to think of MBQL as a square-bracketed LISP; indeed, this is how such expressions are internally implemented. The expression above becomes a function call like:
+It may be helpful to think of MBQL as a square-bracketed LISP; indeed, this is how such expressions are
+[internally implemented](https://github.com/metabase/metabase/blob/master/src/metabase/driver/query_processor/expand.clj).
+The expression above becomes a function call like:
 
 ```clojure
 (= (field-id 100) "COOL")
 ```
 
-## Rvalues
+## <a name="rvalue" />Rvalues
 
 The parameters to MBQL's square-bracked funcalls are [rvalues](https://msdn.microsoft.com/en-us/library/f90831hc.aspx) in the C++ sense:
 
 > An rvalue is a temporary value that does not persist beyond the expression that uses it.
 
-## Datetime Bucketing
+An rvalue is either a [`field reference`](#field) or a [`literal value`](#value).
 
-### Datetime Field Units
+### <a name="field" />Field References
 
-### Datetime Value Units
+A *field reference rvalue* is either a [concrete reference](#concrete-field) to a `metabase.models.field/Field` (such as its `ID`)
+or an [aggregate field reference](#aggregate-field) to one of the fields produced by the query's aggregation being performed, such as `:count`.
 
-## Clauses
+#### <a name="concrete-field" />Concrete Field References
 
-#### aggregation
+A *concrete Field reference* refers to a column represented internally by a [`metabase.models.field/Field`](https://github.com/metabase/metabase/blob/master/src/metabase/models/field.clj).
+All columns in a database are mapped to `Fields` on the backend, so a
+concrete Field reference effectively means any existing column in the database (as opposed to one generated as the result of a query, such as a `count` column
+returned when doing an [`aggregation`](#aggregation)). You can think of a concrete column as any column that would come back when doing a SQL `SELECT(*)` query.
 
-`aggregation` is conceptually similar to a SQL `GROUP BY` statement. When specified, it consists of a single clause, e.g.
+A field reference may be either [`local`](#local-concrete-field) or [`foreign`](#foreign-field-reference), optionally wrapped by a [`datetime-field` form](#datetime-field).
+
+##### <a name="local-concrete-field" />Local Concrete Field References
+
+*Local field references* are the most common type of field references. *Local* simply means that the `Field` being referenced belongs to a query's [source table](#source-table)
+(as opposed to a different Table in the Database).
+
+Local field references look like:
+
+*  [`:field-id` [`integer-literal`](#integer-literal)]
+
+e.g.
+```clojure
+[:field-id 100] ; the metabase.models.Field whose ID is 100
+```
+
+###### Notes
+
+In older versions of MBQL, raw integer literals were [used for local field references](https://github.com/metabase/metabase/wiki/Query-Language-'95#integer-field-id). This caused
+ambiguity with [integer literals](#integer-literal) in certain clauses, so each clause assumed certain argument positions were always field references, while others were always assumed
+to be [values](#values). As such, in older versions of MBQL it was impossible to include multiple Fields in a single filter clause:
+
+```clojure
+;; MBQL '98
+{:filter [[:= [:field-id 10] [:field-id 11]]]} ; return rows where Field 10 == Field 11
+
+;; MBQL '95
+{"filter" [["=" 10 11]] ; Oops! Return rows where Field 10 == 11
+```
+
+MBQL '98 eliminates this ambiguity in order to relax the restrictions on where Fields can be used in filter clauses.
+
+##### <a name="foreign-field-reference" />Foreign Concrete Field References
+
+*Foreign field references* are just like [local references](#local-concrete-field), but are used to refer to `Fields` belonging to a `Table` other than
+the [source table](#source-table). Access to these Fields requires [`JOINS`](http://www.w3schools.com/sql/sql_join.asp) to their parent Table. To avoid ambiguity when
+performing the join, you must specify a Field belonging to the source Table that is a [foreign key](http://www.w3schools.com/sql/sql_foreignkey.asp) to use to perform the join.
+
+Foreign field references look like:
+
+*  [`:fk->` *fk-field-id* [`integer-literal`](#integer-literal), *dest-field-id* [`integer-literal`](#integer-literal)]
+
+ex.
+
+```clojure
+;; Order by Field 20, which belongs to a different Table. Join to its Table via Field 10, which belongs to the source Table.
+{:order-by [[:asc [:fk-> 10 20]]}
+```
+
+It may be helpful to think of the form as suggesting you access *dest-field-id* **through** *fk-field-id*.
+
+The Field with *fk-field-id* must have a corresponding `metabase.models.ForeignKey` instance, which should be created automatically during the sync process. For obvious reasons,
+databases that don't support joins cannot use foreign field references; drivers that *do* support them declare the feature `:foreign-keys`.
+
+##### <a name="datetime-field" />Datetime Fields
+
+*  [`:datetime-field` [`local-field-reference`](#local-concrete-field)|[`foreign-field-reference`](#foreign-field-reference) [`datetime-unit`](#datetime-unit)]
+
+`Datetime Fields` wrap a datetime field and specify how its values should be [*bucketed*](#datetime-unit). Datetime fields used without being wrapped in a `datetime-field`
+form automatically assume `:day` bucketing, primarily for historical reasons.
+
+`datetime-field` forms can be used anywhere you can otherwise use a `local` or `foreign` field reference.
+
+```clojure
+;; Row count broken out by Field 20, grouped by day (the default)
+{:aggregation [:count]
+ :breakout    [[:field-id 20]]}
+
+;; Row count broken out by Field 20, grouped by year
+{:aggregation [:count]
+ :breakout    [[:datetime-field [:field-id 20] :year]]}
+```
+
+###### Note
+
+Older versions of MBQL [required an `AS` in the `datetime-field` form](https://github.com/metabase/metabase/wiki/Query-Language-'95#datefields--datetimefields) in a misguided
+attempt to improve readability, e.g.:
+
+```clojure
+;; MBQL '95
+["datetime_field" 100 "as" "week-of-year"]
+```
+
+This parameter should be considered deprecated now that [MBQL has been re-envisioned as a square-bracketed Lisp](#square-bracked-lisp). MBQL '98 will currently accept the older
+syntax, albeit begrudgingly.
+
+#### <a name="aggregate-field" />Aggregate Field References
+
+An *aggregate field reference* refers to one of the fields produced by the query's aggregation, such as `:count`. It has the form:
+
+*  [`:aggregation` *index* [`integer-literal`](#integer-literal)]
+
+*index* is the index of the [`aggregation`](#aggregation) in question. Since MBQL current only supports a single aggregation clause, *index* currently must always be zero.
+
+`aggregate-field` clauses are primarily used for [ordering results](#order-by):
+
+```clojure
+{:aggregation [:sum [:field-id 10]]
+ :breakout    [[:field-id 20]]
+ :order-by    [[:desc [:aggregation 0]]} ; order by sum, descending
+```
+
+### <a name="value" />Values
+
+A *value* can be `nil`, a boolean (`true` or `false`), a [`string literal`](#string-literal), a [`numeric literal`](#numeric-literal), or a [`datetime literal`](#datetime-literal).
+
+Values are used in [`filter clauses`](#filter) to restrict the results returned by a query. Some filter clauses, like [`=`](#equals-filter), can accept any type of
+value; others are more restrictive, and only accept certain types of values. Several filters such as [`<`](#less-than-filter) only accept values that are considered
+[*orderable*](#orderable-value), i.e. numbers and datetimes.
+
+#### <a name="string-literal" />String Literals
+
+A (presumably UTF-8 encoded) string literal. Implemented internally as a [`java.lang.String`](http://docs.oracle.com/javase/8/docs/api/java/lang/String.html).
+
+```clojure
+"I'm a string literal!😋"
+```
+
+#### <a name="orderable-value" />Orderable Values
+
+An *orderable value* is something that makes sense in comparisons like [`<`](#less-than-filter) -- either a [`numeric literal`](#numeric-literal)
+or a [`datetime literal`](#datetime-literal).
+
+```clojure
+[:= <field> true] ; makes sense
+[:< <field> true] ; doesn't make sense -- values of a field cannot be "less than" true
+[:< <field> 100]  ; makes sense, values of a field can be less than 100
+```
+
+##### <a name="numeric-literal" />Numeric Literals
+
+Either [`integer literals`](#integer-literal) or [`floating-point literals`](#floating-point-literal).
+
+###### <a name="integer-literal" />Integer Literals
+
+A integer. Internally, these are represented [`java.lang.Integer`](http://docs.oracle.com/javase/7/docs/api/java/lang/Integer.html), which is 32-bit; thus MBQL integers cannot be
+less than <tt>-2<sup>31</sup></tt> or greater than <tt>2<sup>31</sup>-1</tt>.
+
+###### <a name="floating-point-literal" />Floating-Point Literals
+
+A double-precision floating point number. Internally, these are represented by [`java.lang.Double`](http://docs.oracle.com/javase/8/docs/api/java/lang/Double.html).
+
+##### <a name="datetime-literal" />Datetime Literals
+
+A *datetime literal* represents a moment in time, either absolute or relative to the moment the query is ran.
+
+*  To represent an absolute moment in time, use an [ISO-8601 formatted string](#iso-8601-string). In Clojure, you may also use a
+   [`java.sql.Date`](http://docs.oracle.com/javase/8/docs/api/java/sql/Date.html) or one of its subclasses, such as [`java.sql.Timestamp`](http://docs.oracle.com/javase/8/docs/api/java/sql/Timestamp.html).
+*  To represent a moment in time relative to when the query is ran, use a [`relative-datetime form`](#relative-datetime).
+
+###### <a name="iso-8601-string" />ISO-8601 Datetime Literals
+
+[*ISO-8601 formatted strings*](https://en.wikipedia.org/wiki/ISO_8601) are used to represent an absolute moment in time.
+
+Some examples of valid ISO-8601 strings:
+```clojure
+"2014"
+"2014-09"
+"2014-09-21"
+"2015-09-20T19:31"
+"2015-09-20T19:31:36"
+"2015-09-20T19:31:36Z"
+"2015-09-20T19:31:36.000"
+"2015-09-20T19:31:36.000Z"
+"2015-09-20T19:31:36.000+00:00"
+```
+
+###### Note
+
+Some QP code actually parses datetime strings according to [RFC 3339](https://tools.ietf.org/html/rfc3339), which is basically a subset of ISO 8601. You probably won't need to
+worry about the differences between the two; almost every string valid in format is valid in the other. ISO-8601 is a much more widely-known standard than RFC 3339; for the sake of
+familiarity the rest of this document only specifically mentions the former.
+
+##### <a name="relative-datetime" />Relative Datetime Forms
+
+*Relative datetimes* represent a point in time relative to each moment the query is ran, such as *today* or *1 year ago*. A relative datetime is expressed as one of the
+following forms:
+
+*  [`:relative-datetime` `:current`]
+*  [`:relative-datetime` *n* [`integer-literal`](#integer-literal) *units* [`relative-datetime-unit`](#relative-datetime-unit)]
+
+The first form represents the moment in time a query is ran. It is analogous to the SQL [NOW()](http://www.w3schools.com/sql/sql_func_now.asp) function.
+
+The second form represents a moment in time `n` `units` from the moment the query is ran. For example, you could express 31 days ago as follows:
+
+```clojure
+[:relative-datetime -31 :day]
+```
+
+###### <a name="relative-datetime-unit" />Relative Datetime units
+
+Valid units for a relative datetime form are:
+
+*  `:minute`
+*  `:hour`
+*  `:day`
+*  `:week`
+*  `:month`
+*  `:quarter`
+*  `:year`
+
+Subtraction and addition of units are done simply; in other words, `-2 :day` is the same as `-48 :hour` or `-2880 :minute`.
+
+## <a name="datetime-unit" />Datetime Units
+
+These units are used to specify the desired *bucketing* of [fields](#concrete-field) with the [`datetime-field` form](#datetime-field). Bucketing, as used in this document,
+refers collectively to both datetime *truncation* and *extraction* operations. Truncation operations are *flooring* operations that convert values to a lower resolution (such as
+the start of the current day or of the current month); extraction operations extract some element of a date (such as the month) without regard to other elements.
+
+Truncation is analogous to [`date_trunc`](http://www.postgresql.org/docs/8.1/static/functions-datetime.html) in Postgres, while extraction is analogous to
+[`extract`](http://www.postgresql.org/docs/8.1/static/functions-datetime.html).
+
+<table>
+    <tr>
+        <th>Token</th>
+        <th>Operation</th>
+        <th>Example</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td><tt>default</tt></td>
+        <td><i>N/A</i></td>
+        <td><tt>2016-02-01 21:59:20</tt></td>
+        <td>No bucketing should take place -- use the default resolution of the column in question, such as seconds or milliseconds.</td>
+    </tr>
+    <tr>
+        <td><tt>minute</tt></td>
+        <td><i>truncation</i></td>
+        <td><tt>2016-02-01 21:59</tt></td>
+        <td>Truncate to the beginning of the current minute.</td>
+    </tr>
+    <tr>
+        <td><tt>minute-of-hour</tt></td>
+        <td><i>extraction</i></td>
+        <td><tt>59</tt></td>
+        <td>The minute of the the current hour. Ranges from <tt>0 - 59</tt>.</td>
+    </tr>
+    <tr>
+        <td><tt>hour</tt></td>
+        <td><i>truncation</i></td>
+        <td><tt>2016-02-01 21:00</tt></td>
+        <td>Truncate to beginning of the current hour.</td>
+    </tr>
+    <tr>
+        <td><tt>hour-of-day</tt></td>
+        <td><i>extraction</i></td>
+        <td><tt>21</tt></td>
+        <td>Extract the current hour. Ranges from <tt>0 - 23</tt>.</td>
+    </tr>
+    <tr>
+        <td><tt>day</tt></td>
+        <td><i>truncation</i></td>
+        <td><tt>2016-01-01</tt></td>
+        <td>Truncate to the beginning of the current day.</td>
+    </tr>
+    <tr>
+        <td><tt>day-of-week</tt></td>
+        <td><i>extraction</i></td>
+        <td><tt>2 [Monday]</tt></td>
+        <td>Day of week, with Sunday as the first day of the week (<tt>1</tt>) to Saturday(<tt>6</tt>)</td>
+    </tr>
+    <tr>
+        <td><tt>day-of-month</tt></td>
+        <td><i>extraction</i></td>
+        <td><tt>1</tt></td>
+        <td>The calendar date.</td>
+    </tr>
+    <tr>
+        <td><tt>day-of-year</tt></td>
+        <td><i>extraction</i></td>
+        <td><tt>32</tt></td>
+        <td>Day of the year, with January 1st the first day (<tt>1</tt>).</td>
+    </tr>
+    <tr>
+        <td><tt>week</tt></td>
+        <td><i>truncation</i></td>
+        <td><tt>2016-01-31</tt></td>
+        <td>Truncate to the beginning of the week (Sunday).</td>
+    </tr>
+    <tr>
+        <td><tt>week-of-year</tt></td>
+        <td><i>extraction</i></td>
+        <td><tt>6</tt></td>
+        <td>Week of the year with the week containing January 1st as week 1.</td>
+    </tr>
+    <tr>
+        <td><tt>month</tt></td>
+        <td><i>truncation</i></td>
+        <td><tt>2016-02</tt></td>
+        <td>Truncate to the first day of the month.</td>
+    </tr>
+    <tr>
+        <td><tt>month-of-year</tt></td>
+        <td><i>extraction</i></td>
+        <td><tt>2 [Feb]</tt></td>
+        <td>Extract the month of the year as you'd see on a calendar (e.g. January is <tt>01</tt>).</td>
+    </tr>
+    <tr>
+        <td><tt>quarter</tt></td>
+        <td><i>truncation</i></td>
+        <td><tt>2016-01-01</tt></td>
+        <td>Truncate to the beginning of the quarter. Quarters start on Jan 1st, April 1st, July 1st, and October 1st of each year.</td>
+    </tr>
+    <tr>
+        <td><tt>quarter-of-year</tt></td>
+        <td><i>extraction</i></td>
+        <td><tt>1</tt></td>
+        <td>The number of the current quarter (<tt>1-4</tt>), with the quarter beginning Jan 1st as <tt>1</tt>.</td>
+    </tr>
+    <tr>
+        <td><tt>year</tt></td>
+        <td><i>extraction</i></td>
+        <td><tt>2016</tt></td>
+        <td>Extract the current year.</td>
+    </tr>
+</table>
+
+# Clauses
+
+## <a name="aggregation" />Aggregations
+
+An `aggregation` is analogous to SQL aggregation functions like `COUNT()` or `SUM()`. When specified, it consists of a single clause, e.g.
 
 ```clojure
 {:aggregation [:sum [:field-id 100]]}
 ```
 
-In future iterations of the QL (probably `MBQL '98SE` or `MBQL ME`), *multiple* aggregation clauses will also be allowed, but for now, only a single aggregation can be specified.
-
-The following are valid aggregation types:
+The following are valid aggregation clauses:
 
 *  [`avg`](#avg-aggregation)
 *  [`count`](#count-aggregation)
@@ -134,47 +481,379 @@ The following are valid aggregation types:
 *  [`stddev`](#stddev-aggregation)
 *  [`sum`](#sum-aggregation)
 
-Older versions of MBQL supported an additional aggregation type, `rows`. In MBQL '95, this was made the default behavior, and was ignored by the Query Processor; in MBQL '98, it is considered deprecated, and the QP will issue a warning when it is encountered.
+Aggregations are often used in combination with [`breakouts`](#breakout), but this is not required. When an aggregation is used without a [`breakout`](#breakout), the query will
+return a single row with a single value. When one or more `breakout` fields is specified, it will return a row for each distinct value.
 
-##### avg aggregation
-##### count aggregation
-##### cumulative-sum aggregation
-##### distinct aggregation
-##### stddev aggregation
-##### sum aggregation
+Suppose we have a table of venues, with a `price` column representing the number of `$$$` we'd see on a Yelp-like app.
+A `count` aggregation with no breakout returns the total number of rows, while breaking out by `price` returns the count of venues for each given price:
 
-#### breakout
+```clojure
+{:aggregation [:count]}
 
-#### fields
+  -> [[100]]
 
-Conceptually similar to a SQL `SELECT` statement; specifies which `Fields` the query should return. When specified, `fields` is a sequence of one or more [field reference rvalues](#rvalues):
+{:aggregation [:count], :breakout [<price>]}
+
+  -> [[1 22]
+      [2 59]
+      [3 13]
+      [4  6]]
+```
+
+###### Notes
+
+In future iterations of the QL (probably `MBQL '98SE` or `MBQL ME`), *multiple* aggregation clauses will also be allowed, but for now, only a single aggregation can be specified.
+
+Older versions of MBQL supported an additional aggregation type, `rows`. In MBQL '95, this was made the default behavior, and was ignored by the Query Processor;
+in MBQL '98, it is considered deprecated, and the QP will issue a warning when it is encountered.
+
+### <a name="avg-aggregation" />Average Aggregation: `avg`
+
+Return the average value of a numeric field.
+
+*  [`:avg` [`concrete-field`](#concrete-field)]
+
+### <a name="count-aggregation" />Count Aggregation: `count`
+
+Return the count of rows in the [`source-table`](#source-table). This takes a single optional arg, a [field](#concrete-field):
+
+*  [`:count`]
+*  [`:count` [`concrete-field`](#concrete-field)]
+
+If *field* is specified, the query retuns the count of rows where *field* has a non-`nil` value.
+
+`count` is analogous to [SQL's `COUNT`](http://www.w3schools.com/sql/sql_func_count.asp). With no args, it behaves like `COUNT(*)`; with *field*,
+it is analogous to `COUNT(column_name)`.
+
+### <a name="cumulative-sum-aggregation" />Cumulative Sum Aggregation: `cum-sum`
+
+Return the cumulative sum of a numeric field.
+
+*  [`:cum-sum` [`concrete-field`](#concrete-field)]
+
+This aggregation is implemented entirely by middleware on the backend, so individual drivers don't need to worry about handling it. Note that it doesn't make particular sense
+to use this aggregation without any breakout columns; in that case, `cum-sum` will be treated the same as [`sum`](#sum).
+
+### <a name="distinct-aggregation" />Distinct Aggregation: `distinct`
+
+Return the number of distinct values of a field.
+
+*  [`:distinct` [`concrete-field`](#concrete-field)]
+
+This is analogous to [`COUNT(DISTINCT column)`](http://www.w3schools.com/sql/sql_func_count.asp) in SQL.
+
+### <a name="stddev-aggregation" />Standard Deviation Aggregation: `stddev`
+
+Return the [standard deviation](https://en.wikipedia.org/wiki/Standard_deviation) of values of a numeric field.
+
+*  [`:stddev` [`concrete-field`](#concrete-field)]
+
+This is not supported by all drivers; drivers that support it declare the feature `standard-deviation-aggregations`.
+
+### <a name="sum-aggregation" />Sum Aggregation: `sum`
+
+Return the sum of all values of a numeric field. This is analogous to [SQL `SUM(column)`](http://www.w3schools.com/sql/sql_func_sum.asp).
+
+*  [`:sum` [`concrete-field`](#concrete-field)]
+
+Depending on the database and underlying column type, the results will either by an integer or a floating-point.
+
+### <a name="breakout" />`breakout`
+
+*  {`:breakout` [& [`concrete-field`](#rvalues)]}
+
+Breakouts group a query by the distinct values of one or more columns. When used in conjunction with an [aggregation](#aggregation), they are
+analogous to [`GROUP BY` statements in SQL](http://www.w3schools.com/sql/sql_groupby.asp). Unlike SQL, however, breakout clauses can be used
+without aggregate functions; in this case, they return the distinct values of a field, analogous to SQL's [`SELECT DISTINCT`](http://www.w3schools.com/sql/sql_distinct.asp).
+
+```clojure
+;; Get distinct values of Field 10
+;; Equivalent SQL: SELECT DISTINCT field_10
+{:breakout [[:field-id 10]]}
+
+;; Count of all rows broken out by (i.e., grouped by) distinct values of Field 10
+;; Equivalent SQL: SELECT COUNT(*) GROUP BY field_10
+{:aggregation [:count]
+ :breakout [[:field-id 10]]}
+```
+
+
+## <a name="fields" />Specifying Which Columns Should Be Returned with `fields`
+
+*  {`:fields` [& [`field`](#field)]}
+
+Conceptually similar to a SQL `SELECT` statement; specifies which `Fields` the query should return. When specified, `fields` is a sequence of one or
+more [field references](#rvalues):
 
 ```clojure
 {:fields [[:field-id 100] [:field-id 200]]}
 ```
 
-#### filter
 
-##### and filter
-##### or filter
-##### = filter
-##### != filter
-##### < filter
-##### > filter
-##### <= filter
-##### >= filter
-##### between filter
-##### inside filter
-##### starts-with filter
-##### contains filter
-##### ends-with filter
-##### time-interval filter
+## <a name="filter" />Filtering Results with `filter`
+
+*  {`:filter` [`filter-clause`](#filter-clause)}
+
+`filter` is used to "filter" the the rows returned by a query, and is analogous to the SQL [`WHERE` clause](http://www.w3schools.com/sql/sql_where.asp).
+
+### <a name="filter-clause" />Filter Clauses
+
+A *filter clause* is one of the following:
+
+*  [`and`](#and-filter)
+*  [`or`](#or-filter)
+*  [`=`](#equals-filter)
+*  [`!=`](#not-equals-filter)
+*  [`<`](#less-than-filter)
+*  [`>`](#greater-than-filter)
+*  [`<=`](#less-than-equals-filter)
+*  [`>=`](#greater-than-equals-filter)
+*  [`is-null`](#is-null-filter)
+*  [`not-null`](#not-null-filter)
+*  [`between`](#between-filter)
+*  [`inside`](#inside-filter)
+*  [`starts-with`](#starts-with-filter)
+*  [`contains`](#contains-filter)
+*  [`ends-with`](#ends-with-filter)
+*  [`time-interval`](#time-interval-filter)
 
 
-#### limit
+#### <a name="and-filter" />`and` Filter
 
-#### order-by
+*  [`:and` & *clauses* [`filter-clause`](#filter-clause)]
 
-#### page
+Compound filter clause: return rows that satisfy all *clauses*. *clauses* can be any valid [filter clause](#filter-clause),
+including nested compound [`:and`](#and-filter) or [`:or`](#or-filter) clauses.
 
-#### source-table
+If only a single clause is passed, it is treated as if there were no surrounding `:and` clause:
+
+```clojure
+[:and [:= <field> <value>]] -> [:= <field> <value>]
+```
+
+#### <a name="or-filter" />`or` Filter
+
+*  [`:and` & *clauses* [`filter-clause`](#filter-clause)]
+
+Compound filter clause: return rows that satisfy one or more *clauses*. *clauses* can be any valid [filter clause](#filter-clause),
+including nested compound [`:and`](#and-filter) or [`:or`](#or-filter) clauses.
+
+If only a single clause is passed, it is treated as if there were no surrounding `:or` clause:
+
+```clojure
+[:or [:= <field> <value>]] -> [:= <field> <value>]
+```
+
+#### <a name="equals-filter" />Equals Filter: `=`
+
+*  [`:=` [`concrete-field`](#concrete-field) [`value`](#value) & [`value`](#value)]
+
+With a single `value`, return rows where the values of *field* match *value*. With multiple values, this behaves like a
+[SQL `IN` operator](http://www.w3schools.com/sql/sql_in.asp), and returns rows that match *any* of the values.
+
+```clojure
+[:= <field> 100]     ; return rows where <field> == 100
+[:= <field> 100 200] ; return rows where <field> == 100 *or* field == 200
+```
+
+Internally, `=` filters with multiple values are translated to compound statements, e.g.:
+
+```clojure
+[:= <field> 100 200]
+
+  -> [:or [:= <field> 100]
+          [:= <field> 200]]
+```
+
+#### <a name="not-equals-filter" />Not Equals Filter: `!=`
+
+*  [`:!=` [`concrete-field`](#concrete-field) [`value`](#value) & [`value`](#value)]
+
+With a single `value`, return rows where the values of *field* are not equal to *value*. With multiple values, this behaves like a
+[SQL `NOT IN` operator](http://www.w3schools.com/sql/sql_in.asp), and returns rows that match *none* of the values.
+
+```clojure
+[:!= <field> 100]     ; return rows where <field> != 100
+[:!= <field> 100 200] ; return rows where <field> != 100 *and* field != 200
+```
+
+Internally, `!=` filters with multiple values are translated to compound statements, e.g.:
+
+```clojure
+[:!= <field> 100 200]
+
+  -> [:and [:!= <field> 100]
+           [:!= <field> 200]]
+```
+
+#### <a name="less-than-filter" />Less Than Filter: `<`
+
+*  [`:<` *field* [`concrete-field`](#concrete-field) *value* [`orderable-value`](#orderable-value)]
+
+Return results where *field* is less than *value*. *field* and *value* must be [orderable](#orderable-value), i.e. [numbers](#numeric-literal) or a [datetimes](#datetime-literal).
+
+#### <a name="greater-than-filter" />Greater Than Filter: `>`
+
+*  [`:>` *field* [`concrete-field`](#concrete-field) *value* [`orderable-value`](#orderable-value)]
+
+Return results where *field* is greater than *value*. *field* and *value* must be [orderable](#orderable-value), i.e. [numbers](#numeric-literal) or a [datetimes](#datetime-literal).
+
+#### <a name="less-than-equals-filter" />Less Than or Equal Filter: `<=`
+
+*  [`:<=` *field* [`concrete-field`](#concrete-field) *value* [`orderable-value`](#orderable-value)]
+
+Return results where *field* is less than or equal to *value*. *field* and *value* must be [orderable](#orderable-value), i.e. [numbers](#numeric-literal) or a
+[datetimes](#datetime-literal).
+
+#### <a name="greater-than-equals-filter" />Greater Than or Equal Filter: `>=`
+
+*  [`:>=` *field* [`concrete-field`](#concrete-field) *value* [`orderable-value`](#orderable-value)]
+
+Return results where *field* is greater than or equal to *value*. *field* and *value* must be [orderable](#orderable-value), i.e. [numbers](#numeric-literal) or a
+[datetimes](#datetime-literal).
+
+#### <a name="is-null-filter" />`is-null` Filter
+
+*  [`:is-null` *field* [`concrete-field`](#concrete-field)]
+
+Return results where *field* is `nil`. Convenience for `[:= <field> nil]`. This filter isn't particularly useful in my opinion and may be deprecated in the future; prefer using [`=`](#equals-filter) instead.
+
+#### <a name="not-null-filter" />`not-null` Filter
+
+*  [`:not-null` *field* [`concrete-field`](#concrete-field)]
+
+Return results where *field* is non-`nil`. Convenience for `[:!= <field> nil]`. This filter isn't particularly useful in my opinion and may be deprecated in the future; prefer using [`!=`](#not-equals-filter) instead.
+
+#### <a name="between-filter" />`between` Filter: Values in a Certain Range
+
+*  [`:between` *field* [`concrete-field`](#concrete-field) *min* [`orderable-value`](#orderable-value) *max* [`orderable-value`](#orderable-value)]
+
+Analogous to the [SQL `BETWEEN` operator](http://www.w3schools.com/sql/sql_between.asp).
+Return results where *field* is between *min* and *max*, inclusive. *field*, *min*, and *max* must be [`orderable`](#orderable-value), i.e. [numbers](#numeric-literal)
+or [datetimes](#datetime-literal).
+
+`between` is conceptually similar to
+
+```clojure
+[:and [:>= <field> <min>]
+      [:<= <field> <max>]]
+```
+
+and can be implemented by drivers with no corresponding native concept as such.
+
+#### <a name="inside-filter" />`inside` Filter: Values in a Geo Bounding Box
+
+`inside` is used for doing geo bounding boxes:
+
+*  [[`:inside`](#inside-filter)
+    *lat* [`concrete-field`](#concrete-field)
+    *lon* [`concrete-field`](#concrete-field)
+    *lat-max* [`numeric-literal`](#numeric-literal)
+    *lon-min* [`numeric-literal`](#numeric-literal)
+    *lat-min* [`numeric-literal`](#numeric-literal)
+    *lon-max* [`numeric-literal`](#numeric-literal)]
+
+Drivers don't need to specifically handle `inside` filters. Internally, they're automatically translated to to a pair of [`between`](#between-filter) clauses:
+
+```clojure
+[:inside <lat> <lon> <lat-max> <lon-min> <lat-min> <lon-max>]
+
+  -> [:and [:between <lat-field> <lat-min> <lat-max>]
+           [:between <lon-field> <lon-min> <lon-max>]]
+```
+
+#### <a name="starts-with-filter" />`starts-with` Filter: Values That Start With a Substring
+
+*  [`:starts-with` *field* [`concrete-field`](#concrete-field) *value* [`string-literal`](#string-literal)]
+
+The *starts-with* filter restricts results to those where values of string *field* start with the substring *value*. Analogous to SQL `<field> LIKE '<value>%'`.
+
+#### <a name="contains-filter" />`contains` Filter: Values That Contain a Substring
+
+*  [`:contains` *field* [`concrete-field`](#concrete-field) *value* [`string-literal`](#string-literal)]
+
+The *contains* filter restricts results to those where values of string *field* contain the substring *value*. Analogous to SQL `<field> LIKE '%<value>%'`.
+
+#### <a name="ends-with-filter" />`ends-with` Filter: Values That End With a Substring
+
+*  [`:ends-with` *field* [`concrete-field`](#concrete-field) *value* [`string-literal`](#string-literal)]
+
+The *ends-with* filter restricts results to those where values of string *field* end with the substring *value*. Analogous to SQL `<field> LIKE '%<value>'`.
+
+#### <a name="time-interval-filter" />`time-interval` Filter: Values in a Certain Datetime Range
+
+*  [`:time-interval` *field* [`concrete-field`](#concrete-field) *n* `:current`|`:last`|`:next`|[`integer-literal`](#integer-literal) *unit* [`relative-datetime-unit`](#relative-datetime-unit)]
+
+`time-interval` is syntactic sugar for restricting results to ones where datetime *field* matches a certain datetime or range of datetimes.
+
+```clojure
+;; Assuming today is Feb 8th, 2016...
+
+;; return results where <field> is any time on Feb 8th 2016
+[:time-interval <field> :current :day]
+
+;; return results where <field> is during the previous month (any date in Jan 2016)
+[:time-interval <field> :last :month]
+
+;; Return results in the last 30 days, excluding the current day (Jan 8th <-> Feb 7th)
+[:time-interval <field> -30 :day]
+```
+
+`:current`, `:last`, and `:next` are allowed as values on *n* for readability purposes and have the same effect as as the integers `0`, `-1`, and `1`, respectively.
+
+`time-interval` is translated into a [`=`](#equals-filter) or [`between`](#between-filter) filter, depending on the value of *n*.
+
+**TODO** Examples of translation to `=`/`between` clauses
+
+## <a name="limit" />Limiting Results with `limit`
+
+*  {`:limit` *n* [`integer-literal`](#integer-literal)}
+
+`limit` specifies the maximum number of rows that should be returned by the query. It is analogous to [a SQL `LIMIT` clause (or `SELECT TOP` in MS SQL)](http://www.w3schools.com/sql/sql_top.asp).
+
+ex.
+
+```clojure
+{:source-table 20
+ :limit        10} ; return the first 10 rows of Table 20
+```
+
+*n* must be greater than zero.
+
+## <a name="order-by" />Ordering Results with `order-by`
+
+*  {`:order-by` [& [`order-by-clause`](#order-by-clause)]}
+
+You can specify how results should be sorted with `order-by`. When specified, it consists of one or more [order by clauses](#order-by-clause), each of which specify a [`field`](#field)
+and sort direction (ascending or descending).
+
+`order-by` is analogous to [SQL's `ORDER BY`](http://www.w3schools.com/SQL/sql_orderby.asp). Like SQL, you can specify multiple columns to sort by; sorting is done by the first column,
+then by the second in the case of duplicate values for the first, and so forth.
+
+Ex.
+
+```clojure
+;; Sort by values of Field 10 in ascending order
+{:order-by    [[:asc [:field-id 10]]]}
+
+;; Sort by :count in descending order
+{:aggregation [:count]
+ :breakout    [[:field-id 10]]
+ :order-by    [[:desc [:aggregate-field 0]]]}
+```
+
+### <a name="order-by-clause" />Order By Clauses
+
+*  [*direction* `:asc`|`:desc` *field* [`field`](#field)]
+
+
+## <a name="source-table" />Source Table Clause
+
+*  {`:source-table` [`integer-literal`](#integer-literal)}
+
+The source table clause specifies the ID of the [Metabase Table](https://github.com/metabase/metabase/blob/master/src/metabase/models/table.clj) that should
+be queried. A *Metabase Table* is the internal object used to represent a physical table/collection/datasource/etc and store metadata about it.
+
+This clause is roughly equivalent in purpose to a simple SQL `FROM` clause (i.e., on with no joins or sub-selects).
+[*Local Field References*](#local-concrete-field) are references to Metabase Fields that belong to this Table. To include data from other Tables (and perform the equivalent of a SQL `JOIN`) you
+can include [*Foreign Field References*](#foreign-field-reference) somewhere in your query.
