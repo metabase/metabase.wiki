@@ -29,6 +29,27 @@ It may be helpful to think of MBQL as a square-bracketed LISP; indeed, this is h
 (= (field-id 100) "COOL")
 ```
 
+#### Rvalues
+
+The parameters to these square-bracked fncalls are [rvalues (in the C++ sense)](https://msdn.microsoft.com/en-us/library/f90831hc.aspx):
+
+> An rvalue is a temporary value that does not persist beyond the expression that uses it.
+
+An MBQL rvalue can be either a [field reference](https://github.com/metabase/metabase/wiki/Query-Language-'98#field-reference-value) or a [literal value]((https://github.com/metabase/metabase/wiki/Query-Language-'98#literal-value-rvalue).
+
+##### field reference rvalue
+
+##### literal value rvalue
+
+*  string literal
+*  boolean literal
+*  `nil`
+*  numeric literal
+*  datetime literal
+   *  ISO-8601 datetime string literal
+   *  `relative-datetime` form
+
+
 ## MBQL '98 Grammar
 #### top-level keys
 
@@ -72,6 +93,8 @@ The following are valid aggregation types:
 *  [`stddev`](https://github.com/metabase/metabase/wiki/Query-Language-'98#stddev-aggregation)
 *  [`sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#sum-aggregation)
 
+Older versions of MBQL supported an additional aggregation type, `rows`. In MBQL '95, this was made the default behavior, and was ignored by the Query Processor; in MBQL '98, it is considered deprecated, and the QP will issue a warning when it is encountered.
+
 ##### avg aggregation
 ##### count aggregation
 ##### cumulative-sum aggregation
@@ -80,9 +103,21 @@ The following are valid aggregation types:
 ##### sum aggregation
 
 #### breakout
+
 #### fields
+
+Conceptually similar to a SQL `SELECT` statement; specifies which `Fields` the query should return. When specified, `fields` is a sequence of one or more [field reference rvalues](https://github.com/metabase/metabase/wiki/Query-Language-'98#field-reference-value):
+
+```clojure
+{:fields [[:field-id 100] [:field-id 200]]}
+```
+
 #### filter
+
 #### limit
+
 #### order-by
+
 #### page
+
 #### source-table
