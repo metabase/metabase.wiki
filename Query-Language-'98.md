@@ -10,9 +10,9 @@ See below for detailed explanations.
    *  [`stddev`](https://github.com/metabase/metabase/wiki/Query-Language-'98#stddev-aggregation)
    *  [`sum`](https://github.com/metabase/metabase/wiki/Query-Language-'98#sum-aggregation)
 *  [`breakout`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout)
-   *  A sequence of one or more [field reference rvalues](https://github.com/metabase/metabase/wiki/Query-Language-'98#field-reference-value)
+   *  A sequence of one or more [concrete field reference rvalues](https://github.com/metabase/metabase/wiki/Query-Language-'98#concrete-field-reference-rvalue)
 *  [`fields`](https://github.com/metabase/metabase/wiki/Query-Language-'98#breakout)
-   *  A sequence of one or more [field reference rvalues](https://github.com/metabase/metabase/wiki/Query-Language-'98#field-reference-value)
+   *  A sequence of one or more [field reference rvalues](https://github.com/metabase/metabase/wiki/Query-Language-'98#field-reference-rvalue)
 *  [`filter`](https://github.com/metabase/metabase/wiki/Query-Language-'98#filter)
    * `and`
    * `or`
@@ -155,7 +155,7 @@ Older versions of MBQL supported an additional aggregation type, `rows`. In MBQL
 
 #### fields
 
-Conceptually similar to a SQL `SELECT` statement; specifies which `Fields` the query should return. When specified, `fields` is a sequence of one or more [field reference rvalues](https://github.com/metabase/metabase/wiki/Query-Language-'98#field-reference-value):
+Conceptually similar to a SQL `SELECT` statement; specifies which `Fields` the query should return. When specified, `fields` is a sequence of one or more [field reference rvalues](https://github.com/metabase/metabase/wiki/Query-Language-'98#field-reference-rvalue):
 
 ```clojure
 {:fields [[:field-id 100] [:field-id 200]]}
