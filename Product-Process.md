@@ -1,55 +1,37 @@
-
-
 ## Working with Issues:
 
 Issues should be named (or re-named) to reflect the top level feature or bug they tackle. A github issue is the primary place to store information about the context, and current thoughts regarding a feature or bug. All conversation regarding issues should happen in the issue or referenced wiki pages.
 
 Sensitive issues that should not be discussed in public (read: security issues) should be discussed via email or slack with the maintainers.
 
+General questions and conversation about Metabase should take place on the user forums at (http://discourse.metabase.com/) so that Github Issues can be focused on product development tasks.
+
 
 ### Bugs
 
-All bugs should have a priority *P1*, *P2*, *P3*
+Bugs are verified product defects where the actual behavior of the product is not in line with the intended behavior.  When new issues are reported the Metabase engineering team will evaluate them and determine if the issue is a Bug or if it deserves a separate classification.
 
-*P1* should be used sparingly and should signify an extremely important bug that affects a significant 
-number of users. *P2* is a significant bug that impacts user functionality for a significant number of users. *P3* bugs are bugs that can linger without damaging the product, and will be fixed as time allows
+In most cases once a bug is verified it will be assigned to be fixed in the next standard release of Metabase.  However, sometimes the Metabase team will decide that a bug is critical and must be fixed immediately instead of waiting for the next standard release, these releases are called Hotfix or Patch releases. 
 
-It’s expected that ~10% of bugs will be P1 and 30-40% will be P2.
 
-P1 bugs should be scheduled immediately if technically feasible. A P1 bug that is fixable with moderate work today should be scheduled immediately by definition. If it’s not important enough to be scheduled in the current or next milestones, it must not actually be P1 and should be marked P2. 
+### Features / Enhancements
 
-In very rare cases (eg. critical security issues or showstopper bugs), a bug can be marked *Hotfix* indicating it should go out immediately.
+A Feature is a new capability of the product which never existed previously.  An Enhancement is an upgrade to an existing part of the product to increase it's capabilities.
 
-### Features
+Features and enhancements will require a dedicated design (product, interaction, visual and/or technical) depending on the complexity of the feature and it's impact on other portions of the application.  All conversation regarding the feature should occur in the issue.
 
-A feature issue is either assigned to a near-term milestone or is effectively in a backlog. Any feature dependencies should be explicitly spelled out in the issues.
+In the case of both features and enhancements they represent blocks of work that have been scoped and designed to a large enough degree that they are ready to be assigned to a release and worked on.  In specific, they are not proposals (discussed below).
 
-Any feature on a milestone further out than the current one or the next one should be considered tentatively scheduled
 
-Feature issues should be tagged as Improvements, Features or Feature Concepts by a maintainer. 
-Improvements are fully self contained and described in an issue and are expected to be implemented directly. 
+### Proposals
 
-#### Features 
+Proposals are any idea about an addition to the product.  They have not been scoped or defined in detail yet nor have they gone through any form of rigorous design.  All conversations about proposals should take place on the issue.
 
-Features are improvements that will require a dedicated design (product, interaction visual and/or technical design). All conversation regarding the feature should occur in the issue. Depending on the complexity of the feature and it's impact on other portions of the application, a design doc might be required.
-
-#### Feature Concepts
-
-Feature Concepts are complicated partially fleshed out improvements
-They may spawn other features or improvements as either pre-requesites or side effects
-They almost certainly require a design doc or in-depth conversation on the issue
-Any significant decisions should be signed off on by a maintainer. A working PR is no guarantee they will be merged, especially for complicated Feature Concepts that have significant impact on other areas of the product.
-
+It is expected that as a proposal is discussed and analyzed that eventually enough is defined that it becomes a clear feature or enhancement.
 
 
 ## Milestone Principles:
 
-Milestones should be done 3 in the future and should encompass approximately 1 month of work. 
+All work on Metabase is done in a best effort basis and no guarantees are made.  The presence of an issue in a milestone is an intention to work on the feature/bug not a promise to complete it in that time frame.
 
-Features or P1 bugs should not be removed from the current or next milestone without consultation with anyone informed the bug/feature was “on deck” including the reporter or any stakeholders. It may need to be bumped to the next minor milestone if not finished in time.
-
-The presence of a feature in a milestone is an intention to work on the feature/bug not a promise to fix it in that time frame.
-
-
-## Prioritization Framework:
-TBD
+The Metabase team currently aims to have something to release on roughly a monthly basis, but that is subject to change.
