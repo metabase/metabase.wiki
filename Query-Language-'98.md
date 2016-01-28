@@ -657,9 +657,9 @@ The `not` filter returns results that **do not** match its argument (i.e., it [l
 In most cases `not` automatically translates its argument to a simpler, logically equivalent form:
 
 ```clojure
-(not (and x y)) -> (or (not x) (not y))
-(not (not x))   -> x
-(not (= x y)    -> (!= x y)
+(not (and <x> <y>)) -> (or (not <x>) (not <y>))
+(not (not <x>))     -> <x>
+(not (= <x> <y>)    -> (!= <x> <y>)
 ```
 
 The negation of some filters (like [`starts-with`](#starts-with)) have no logical equivalent in MBQL, so drivers still need to know how to handle `not`.
