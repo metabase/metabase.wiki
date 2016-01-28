@@ -803,7 +803,11 @@ The *does not contain* filter restricts results to those where values of string 
 This filter is just syntactic sugar for wrapping a [`contains` filter](#contains-filter) in a [`not`](#not-filter) form, and is implemented as such on the backend (i.e., individual drivers don't need to worry about handling this clause directly). 
 
 ```clojure
-[:does-not-contain [:field-id 10] "BBQ"] -> [:not [:contains [:field-id 10] "BBQ"]]
+[:does-not-contain <field> <string>] -> [:not [:contains <field> <string>]]
+
+e.g.
+[:does-not-contain [:field-id 10] "BBQ"] 
+  -> [:not [:contains [:field-id 10] "BBQ"]]
 ```
 Prefer using the equivalent `not`/`contains` form instead whenever possible; this form will likely be deprecated at some point in the future. It is provided for the time being solely as a convenience to the Metabase frontend until support for [`not`](#not-filter) is implemented.
 
