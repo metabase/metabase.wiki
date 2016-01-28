@@ -794,6 +794,11 @@ The *starts-with* filter restricts results to those where values of string *fiel
 
 The *contains* filter restricts results to those where values of string *field* contain the substring *value*. Analogous to SQL `<field> LIKE '%<value>%'`.
 
+e.g.
+```clojure
+;; return results where values of string Field 10 contain the substring "BBQ"
+{:filter [:contains [:field-id 10] "BBQ"]}
+```
 #### <a name="does-not-contain-filter" />`does-not-contain` Filter: Values That **Do Not** Contain a Substring
 
 *  [`:does-not-contain` *field* [`concrete-field`](#concrete-field) *value* [`string-literal`](#string-literal)]
