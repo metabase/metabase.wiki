@@ -24,6 +24,7 @@ with [MBQL's core concepts](#conceptual), specifically the [conventions](#conven
    *  `filter-clause`:
      *  [[`:and`](#and-filter) & [`filter-clause`](#filter-clause)]
      *  [[`:or`](#or-filter) & [`filter-clause`](#filter-clause)]
+     *  [[`:not`](#not-filter)[`filter-clause`](#filter-clause)]
      *  [[`:=`](#equals-filter) [`concrete-field`](#concrete-field) [`value`](#value) & [`value`](#value)]
      *  [[`:!=`](#not-equals-filter) [`concrete-field`](#concrete-field) [`value`](#value) & [`value`](#value)]
      *  [[`:<`](#less-than-filter) [`concrete-field`](#concrete-field) [`orderable-value`](#orderable-value)]
@@ -45,6 +46,7 @@ with [MBQL's core concepts](#conceptual), specifically the [conventions](#conven
           *lon-max* [`numeric-literal`](#numeric-literal)]
      *  [[`:starts-with`](#starts-with-filter) [`concrete-field`](#concrete-field) [`string-literal`](#string-literal)]
      *  [[`:contains`](#contains-filter) [`concrete-field`](#concrete-field) [`string-literal`](#string-literal)]
+     *  [[`:does-not-contain`](#does-not-contain-filter) [`concrete-field`](#concrete-field) [`string-literal`](#string-literal)]
      *  [[`:ends-with`](#ends-with-filter) [`concrete-field`](#concrete-field) [`string-literal`](#string-literal)]
      *  [[`:time-interval`](#time-interval-filter) *field* [`concrete-field`](#concrete-field) *n* `:current`|`:last`|`:next`|[`integer-literal`](#integer-literal) *unit* [`relative-datetime-unit`](#relative-datetime-unit)]
 *  {[`:limit`](#limit) [`integer-literal`](#integer-literal)}
@@ -602,6 +604,7 @@ A *filter clause* is one of the following:
 
 *  [`and`](#and-filter)
 *  [`or`](#or-filter)
+*  [`not`](#not-filter)
 *  [`=`](#equals-filter)
 *  [`!=`](#not-equals-filter)
 *  [`<`](#less-than-filter)
@@ -614,6 +617,7 @@ A *filter clause* is one of the following:
 *  [`inside`](#inside-filter)
 *  [`starts-with`](#starts-with-filter)
 *  [`contains`](#contains-filter)
+*  [`does-not-contain`](#does-not-contain-filter)
 *  [`ends-with`](#ends-with-filter)
 *  [`time-interval`](#time-interval-filter)
 
@@ -643,6 +647,22 @@ If only a single clause is passed, it is treated as if there were no surrounding
 ```clojure
 [:or [:= <field> <value>]] -> [:= <field> <value>]
 ```
+
+#### <a name="not-filter" />`not` Filter
+
+*  [`:not` [`filter-clause`](#filter-clause)]
+
+The `not` filter returns results that **do not** match its argument (i.e., it [logically negates](https://en.wikipedia.org/wiki/Negation) its argument). `not` works exactly like [SQL's `NOT`](https://msdn.microsoft.com/en-us/library/ms189455.aspx?f=255&MSPPError=-2147217396) or Clojure's [`not`](https://clojuredocs.org/clojure.core/not) function.
+
+In most cases `not` automatically translates its argument to a simpler, logically equivalent form:
+
+```clojure
+(not (and x y)) -> (or (not x) (not y))
+(not (not x))   -> x
+(not (= x y)    -> (!= x y)
+```
+
+The negation of some filters (like [`starts-with`](#starts-with)) have no logical equivalent in MBQL, so drivers still need to know how to handle `not`.
 
 #### <a name="equals-filter" />Equals Filter: `=`
 
@@ -773,6 +793,19 @@ The *starts-with* filter restricts results to those where values of string *fiel
 *  [`:contains` *field* [`concrete-field`](#concrete-field) *value* [`string-literal`](#string-literal)]
 
 The *contains* filter restricts results to those where values of string *field* contain the substring *value*. Analogous to SQL `<field> LIKE '%<value>%'`.
+
+#### <a name="does-not-contain-filter" />`does-not-contain` Filter: Values That **Do Not** Contain a Substring
+
+*  [`:does-not-contain` *field* [`concrete-field`](#concrete-field) *value* [`string-literal`](#string-literal)]
+
+The *does not contain* filter restricts results to those where values of string *field* **do not** contain the substring *value*. Analogous to SQL `NOT (<field> LIKE '%<value>%')`.
+
+This filter is just syntactic sugar for wrapping a [`contains` filter](#contains-filter) in a `not`(#not-filter) form, and is implemented as such on the backend (i.e., individual drivers don't need to worry about handling this clause directly). 
+
+```clojure
+[:does-not-contain [:field-id 10] "BBQ"] -> [:not [:contains [:field-id 10] "BBQ"]]
+```
+Prefer using the equivalent `not`/`contains` form instead whenever possible; this form will likely be deprecated at some point in the future. It is provided for the time being solely as a convenience to the Metabase frontend until support for [`not`](#not-filter) is implemented.
 
 #### <a name="ends-with-filter" />`ends-with` Filter: Values That End With a Substring
 
