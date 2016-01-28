@@ -800,7 +800,7 @@ The *contains* filter restricts results to those where values of string *field* 
 
 The *does not contain* filter restricts results to those where values of string *field* **do not** contain the substring *value*. Analogous to SQL `NOT (<field> LIKE '%<value>%')`.
 
-This filter is just syntactic sugar for wrapping a [`contains` filter](#contains-filter) in a `not`(#not-filter) form, and is implemented as such on the backend (i.e., individual drivers don't need to worry about handling this clause directly). 
+This filter is just syntactic sugar for wrapping a [`contains` filter](#contains-filter) in a [`not`](#not-filter) form, and is implemented as such on the backend (i.e., individual drivers don't need to worry about handling this clause directly). 
 
 ```clojure
 [:does-not-contain [:field-id 10] "BBQ"] -> [:not [:contains [:field-id 10] "BBQ"]]
