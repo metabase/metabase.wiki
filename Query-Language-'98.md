@@ -4,10 +4,10 @@ MBQL '98 represents the a major leap forward in the Metabase Query Language (MBQ
 Compared to [MBQL '95](https://github.com/metabase/metabase/wiki/Query-Language-'95), MBQL '98 is more consistent, significantly more flexible and powerful,
 and offers better error messages and interactive development tooling, while remaining fully backwards-compatible.
 
-###### Table of Contents
-
-The following TOC is provided at the beginning of this document for quick reference. If you're new to MBQL or this document, please familiarize yourself
+If you're new to MBQL or this document, please familiarize yourself
 with [MBQL's core concepts](#conceptual), specifically the [conventions](#conventions) used in the MBQL grammar and examples.
+
+###### Quick Reference
 
 *  {[`:aggregation`](#aggregation) [`aggregation-clause`](#aggregation-clause)}
    *  <a name="aggregation-clause" />`aggregation-clause:`
