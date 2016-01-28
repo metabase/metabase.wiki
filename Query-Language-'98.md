@@ -654,7 +654,7 @@ If only a single clause is passed, it is treated as if there were no surrounding
 
 The `not` filter returns results that **do not** match its argument (i.e., it [logically negates](https://en.wikipedia.org/wiki/Negation) its argument). `not` works exactly like [SQL's `NOT`](https://msdn.microsoft.com/en-us/library/ms189455.aspx?f=255&MSPPError=-2147217396) or Clojure's [`not`](https://clojuredocs.org/clojure.core/not) function.
 
-In most cases `not` automatically translates its argument to a simpler, logically equivalent form:
+In most cases a `not` form is automatically translated to a simpler, logically equivalent form:
 
 ```clojure
 (not (and <x> <y>)) -> (or (not <x>) (not <y>))
