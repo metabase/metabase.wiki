@@ -804,9 +804,6 @@ This filter is just syntactic sugar for wrapping a [`contains` filter](#contains
 
 ```clojure
 [:does-not-contain <field> <string>] -> [:not [:contains <field> <string>]]
-
-e.g.
-[:does-not-contain [:field-id 10] "BBQ"] -> [:not [:contains [:field-id 10] "BBQ"]]
 ```
 Prefer using the equivalent `not`/`contains` form instead whenever possible; this form will likely be deprecated at some point in the future. It is provided for the time being solely as a convenience to the Metabase frontend until support for [`not`](#not-filter) is implemented.
 
