@@ -145,7 +145,7 @@ or an [aggregate field reference](#aggregate-field) to one of the fields produce
 A *concrete Field reference* refers to a column represented internally by a [`metabase.models.field/Field`](https://github.com/metabase/metabase/blob/master/src/metabase/models/field.clj).
 All columns in a database are mapped to `Fields` on the backend, so a
 concrete Field reference effectively means any existing column in the database (as opposed to one generated as the result of a query, such as a `count` column
-returned when doing an [`aggregation`](#aggregation)). You can think of a concrete column as any column that would come back when doing a SQL `SELECT(*)` query.
+returned when doing an [`aggregation`](#aggregation)). You can think of a concrete field as any column that would come back when doing a SQL `SELECT(*)` query.
 
 A field reference may be either [`local`](#local-concrete-field) or [`foreign`](#foreign-field-reference), optionally wrapped by a [`datetime-field` form](#datetime-field).
 
