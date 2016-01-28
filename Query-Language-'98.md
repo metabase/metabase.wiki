@@ -662,7 +662,7 @@ In most cases `not` automatically translates its argument to a simpler, logicall
 (not (= <x> <y>)    -> (!= <x> <y>)
 ```
 
-The negation of some filters (like [`starts-with`](#starts-with)) have no logical equivalent in MBQL, so drivers still need to know how to handle `not`.
+The negation of some filters (like [`starts-with`](#starts-with-filter)) have no logical equivalent in MBQL, so drivers still need to know how to handle `not`.
 
 #### <a name="equals-filter" />Equals Filter: `=`
 
