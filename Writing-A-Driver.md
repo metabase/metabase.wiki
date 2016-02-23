@@ -44,16 +44,19 @@ or [Druid Driver](https://github.com/metabase/metabase/blob/master/src/metabase/
 
 ### SQL Drivers :car:
 
-Since SQL DBs are *fairly* similar, a "superclass" of sorts exists for SQL drivers. Drivers that implement the [`ISQLDriver` protocol](https://github.com/metabase/metabase/blob/master/src/metabase/driver/generic_sql.clj#L13) can use the `IDriverSQLDefaultsMixin`, which provides implementations for most of the methods in `IDriver`.
+Since SQL DBs are *fairly* similar, a "superclass" of sorts exists for SQL drivers that piggybacks off of [JDBC](https://en.wikipedia.org/wiki/Java_Database_Connectivity). Drivers that implement the [`ISQLDriver` protocol](https://github.com/metabase/metabase/blob/master/src/metabase/driver/generic_sql.clj#L13) can use the `IDriverSQLDefaultsMixin`, which provides implementations for most of the methods in `IDriver`.
 
 They say a picture :camera: is a 100 words, so take a look these at real-world :earth_asia: examples, and use those as guides:
 
+*  [BigQuery](https://github.com/metabase/metabase/blob/master/src/metabase/driver/bigquery.clj)
 *  [H2](https://github.com/metabase/metabase/blob/master/src/metabase/driver/h2.clj)
 *  [MySQL](https://github.com/metabase/metabase/blob/master/src/metabase/driver/mysql.clj)
 *  [Postgres](https://github.com/metabase/metabase/blob/master/src/metabase/driver/postgres.clj)
 *  [Redshift](https://github.com/metabase/metabase/blob/master/src/metabase/driver/redshift.clj)
 *  [SQLite](https://github.com/metabase/metabase/blob/master/src/metabase/driver/sqlite.clj)
 *  [SQL Server](https://github.com/metabase/metabase/blob/master/src/metabase/driver/sqlserver.clj)
+
+The BigQuery driver is unique in that it doesn't piggyback off of a JDBC driver like the other SQL drivers. It still reuses several generic SQL driver components while providing custom implementations for several others. :scream_cat: 
 
 ## *So You Want to Submit A PR* :unamused:
 
@@ -90,6 +93,7 @@ If those tests pass, you get a gold star :star2:, and I will seriously consider 
 *  [MongoDB](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/mongo.clj)
 *  [Druid](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/druid.clj)
 *  **SQL Drivers** As above, a mixin exists that implements most of the methods for you. SQL drivers that implement the [`IGenericSQLDatasetLoader` protocol](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/generic_sql.clj) can use the `metabase.test.data.generic-sql/IDatasetLoaderMixin`. :microphone:
+   *  [BigQuery](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/sqlserver.clj)
    *  [H2](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/h2.clj)
    *  [MySQL](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/mysql.clj)
    *  [Postgres](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/postgres.clj)
