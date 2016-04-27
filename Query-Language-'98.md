@@ -19,6 +19,7 @@ with [MBQL's core concepts](#conceptual), specifically the [conventions](#conven
       *  [[`:stddev`](#stddev-aggregation) [`concrete-field`](#concrete-field)]
       *  [[`:sum`](#sum-aggregation) [`concrete-field`](#concrete-field)]
 *  {[`:breakout`](#breakout) [& [`concrete-field`](#rvalues)]}
+*  {[`:expressions`](#expressions) {`expression-name` [`expression`](#expression)}}
 *  {[`:fields`](#fields) [& [`field`](#field)]}
 *  {[`:filter`](#filter) [`filter-clause`](#filter-clause)}
    *  `filter-clause`:
@@ -137,8 +138,9 @@ An rvalue is either a [`field reference`](#field) or a [`literal value`](#value)
 
 ### <a name="field" />Field References
 
-A *field reference rvalue* is either a [concrete reference](#concrete-field) to a `metabase.models.field/Field` (such as its `ID`)
-or an [aggregate field reference](#aggregate-field) to one of the fields produced by the query's aggregation being performed, such as `:count`.
+A *field reference rvalue* is a [concrete reference](#concrete-field) to a `metabase.models.field/Field` (such as its `ID`) or some
+derivative calculation thereof (an [expression reference](#expression-reference)), or an [aggregate field reference](#aggregate-field) to one of the fields
+produced by the query's aggregation being performed, such as `:count`.
 
 #### <a name="concrete-field" />Concrete Field References
 
@@ -147,7 +149,8 @@ All columns in a database are mapped to `Fields` on the backend, so a
 concrete Field reference effectively means any existing column in the database (as opposed to one generated as the result of a query, such as a `count` column
 returned when doing an [`aggregation`](#aggregation)). You can think of a concrete field as any column that would come back when doing a SQL `SELECT(*)` query.
 
-A field reference may be either [`local`](#local-concrete-field) or [`foreign`](#foreign-field-reference), optionally wrapped by a [`datetime-field` form](#datetime-field).
+A field reference may be [`local`](#local-concrete-field) or [`foreign`](#foreign-field-reference), optionally wrapped by a [`datetime-field` form](#datetime-field); for most intents and purposes, a
+[expression reference](#expression-reference) is also considered a "concrete field" and may be used in the same places.
 
 ##### <a name="local-concrete-field" />Local Concrete Field References
 
@@ -248,6 +251,25 @@ An *aggregate field reference* refers to one of the fields produced by the query
  :breakout    [[:field-id 20]]
  :order-by    [[:desc [:aggregation 0]]} ; order by sum, descending
 ```
+
+#### <a name="expression-reference" />Expression Reference
+
+* [`:expression` *expression-name* [`string-literal`](#string-literal)]
+
+An *expression reference* refers to one of the [*expressions*](#expressions) added to the query. Suppose you have an `:expressions` clause like this:
+
+```clojure
+{:expressions {:sales_tax [:- <id of total> <id of subtotal>]}}
+```
+
+You can refer to this *expression* elsewhere in the query, e.g. in the [`:order-by`](#order-by) clause:
+
+```clojure
+{:order-by [[:desc [:expression :sales_tax]]]} ; sort results of the query by the value of (total - subtotal)
+```
+
+For purposes of this grammar an expression reference can be considered a [concrete field reference](#concrete-field) and used anywhere one is accepted. The sole exception is within the `:expressions`
+clause itself, where expression references aren't allowed.
 
 ### <a name="value" />Values
 
@@ -560,7 +582,7 @@ Return the sum of all values of a numeric field. This is analogous to [SQL `SUM(
 
 Depending on the database and underlying column type, the results will either by an integer or a floating-point.
 
-### <a name="breakout" />`breakout`
+## <a name="breakout" />`breakout`
 
 *  {`:breakout` [& [`concrete-field`](#rvalues)]}
 
@@ -578,6 +600,101 @@ without aggregate functions; in this case, they return the distinct values of a 
 {:aggregation [:count]
  :breakout [[:field-id 10]]}
 ```
+
+## <a name="expressions" />Adding Calculated Columns with the `expressions` Clause
+
+*  {`:expressions` {`expression-name` [`expression`](#expression)}}
+
+
+*Expressions* are used to add new columns to the results of a query; for each row, their values are derived from calculations involving the values of other columns and/or numeric constants.
+
+Suppose we have a table called `sales` with data like:
+
+<table>
+    <tr>
+        <th>subtotal</th>
+        <th>total</th>
+    </tr>
+    <tr>
+        <td>10.00</td>
+        <td>11.00</td>
+    </tr>
+    <tr>
+        <td>50.00</td>
+        <td>52.50</td>
+    </tr>
+    <tr>
+        <td>40.00</td>
+        <td>41.00</td>
+    </tr>
+</table>
+
+Now suppose we'd like to see what the sales tax for each sale was. We can add an *expression* to derive `sales_tax` from `total - subtotal`. The MBQL form for doing so looks like:
+
+```clojure
+{:expressions {:sales_tax [:- [:field-id <id of total>]
+                              [:field-id <id of subtotal>]]}}
+```
+
+The generated SQL will look something like:
+
+```sql
+SELECT subtotal, total, (total - subtotal) AS sales_tax
+FROM sales
+```
+
+The results of a query including this `:expressions` clause would look like:
+
+<table>
+    <tr>
+        <th>subtotal</th>
+        <th>total</th>
+        <th>sales_tax</th>
+    </tr>
+    <tr>
+        <td>10.00</td>
+        <td>11.00</td>
+        <td>1.00</td>
+    </tr>
+    <tr>
+        <td>50.00</td>
+        <td>52.50</td>
+        <td>2.50</td>
+    </tr>
+    <tr>
+        <td>40.00</td>
+        <td>41.00</td>
+        <td>1.00</td>
+    </tr>
+</table>
+
+###### Note
+
+*Expressions* are not available for all drivers; drivers that offer them advertise the `:expressions` feature.
+
+### <a name="expression">Valid `expression` Operators
+
+* [`+` *arg1* [`concrete field`](#field)|[`number literal`](#numeric-literal)|[`expression`](#expression)
+       *arg2* [`concrete field`](#field)|[`number literal`](#numeric-literal)|[`expression`](#expression)]
+* [`-` *arg1* [`concrete field`](#field)|[`number literal`](#numeric-literal)|[`expression`](#expression)
+       *arg2* [`concrete field`](#field)|[`number literal`](#numeric-literal)|[`expression`](#expression)]
+* [`/` *arg1* [`concrete field`](#field)|[`number literal`](#numeric-literal)|[`expression`](#expression)
+       *arg2* [`concrete field`](#field)|[`number literal`](#numeric-literal)|[`expression`](#expression)]
+* [`*` *arg1* [`concrete field`](#field)|[`number literal`](#numeric-literal)|[`expression`](#expression)
+       *arg2* [`concrete field`](#field)|[`number literal`](#numeric-literal)|[`expression`](#expression)]
+
+The behavior of the various expression operators above should be self-explanatory. Nested expressions may be used as one or both arguments, as may [numeric literals](#numeric-literal); note, however,
+that [field references](#field) should refer to a field with numeric values, or the query will fail (it doesn't make sense to generate to try to divide a string, for example). Field references also
+may not be [expression references](#expression-reference), which are otherwise allowed wherever a *concrete field* is specified; this restriction reflects inherent limitations in underlying database
+systems.
+
+#### Referring to Expressions
+
+You can refer to the results of expressions in other clauses. See [expression references](#expression-reference) for more details.
+
+#### Future Additions
+
+More operators may be added in the future if expressions prove popular. Possibilities include string operators, such as concatenation, uppercasing, lowercasing, etc.
 
 
 ## <a name="fields" />Specifying Which Columns Should Be Returned with `fields`
@@ -805,7 +922,7 @@ e.g.
 
 The *does not contain* filter restricts results to those where values of string *field* **do not** contain the substring *value*. Analogous to SQL `NOT (<field> LIKE '%<value>%')`.
 
-This filter is just syntactic sugar for wrapping a [`contains` filter](#contains-filter) in a [`not`](#not-filter) form, and is implemented as such on the backend (i.e., individual drivers don't need to worry about handling this clause directly). 
+This filter is just syntactic sugar for wrapping a [`contains` filter](#contains-filter) in a [`not`](#not-filter) form, and is implemented as such on the backend (i.e., individual drivers don't need to worry about handling this clause directly).
 
 ```clojure
 [:does-not-contain <field> <string>] -> [:not [:contains <field> <string>]]
