@@ -6,7 +6,7 @@ As Metabase is a pre-1.0 product, this internal implementation details are rapid
 At the time of this writing, the expanded forms given are correct, but to have the latest and most accurate results you should
 experiment in your REPL with the corresponding functions in [`metabase.query-processor.expand`](https://github.com/metabase/metabase/blob/master/src/metabase/query_processor/expand.clj).
 You might also want to look at [`metabase.query-processor.interface`](https://github.com/metabase/metabase/blob/master/src/metabase/query_processor/interface.clj)
-to see the actual schemas the expanded query clauses adhere to.
+to see the actual schemas the expanded query clauses adhere to. Of course, the expanded/resolved forms of queries are logged to the console as well.
 
 ###### Notes
 
