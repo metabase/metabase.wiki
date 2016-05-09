@@ -2,7 +2,7 @@
 
 When the Metabase backend parses an MBQL query it transforms the query into a format more convenient for driver implementations.
 
-As Metabase is a pre-1.0 product, this internal implementation details are rapidly evolving and subject to change in the future.
+As Metabase is a pre-1.0 product, these internal implementation details are rapidly evolving and subject to change in the future.
 At the time of this writing, the expanded forms given are correct, but to have the latest and most accurate results you should
 experiment in your REPL with the corresponding functions in [`metabase.query-processor.expand`](https://github.com/metabase/metabase/blob/master/src/metabase/query_processor/expand.clj).
 You might also want to look at [`metabase.query-processor.interface`](https://github.com/metabase/metabase/blob/master/src/metabase/query_processor/interface.clj)
@@ -12,7 +12,7 @@ to see the actual schemas the expanded query clauses adhere to. Of course, the e
 
 *  The examples below are written in Clojure. They behave exactly the same as if the MBQL query was written in JSON;
 refer to [MBQL Core Concepts](https://github.com/metabase/metabase/wiki/Query-Language-'98#conceptual) for a more detailed explanation.
-*  The format of many expanded clauses is the same; for example, a `:sum` aggregation and `:stddev` aggregation expand to an object with the same keys and values. To keep this document concise
+*  The format of many expanded clauses is the same; for example, a `:sum` aggregation and `:stddev` aggregation expand to an object with the same keys. To keep this document concise
    only a single example of each expanded query class is listed.
 *  Several MBQL clauses are simply rewritten as other clauses by the Query Expander; these are detailed in the [MBQL Reference](https://github.com/metabase/metabase/wiki/Query-Language-'98),
    so examples are not included below.
