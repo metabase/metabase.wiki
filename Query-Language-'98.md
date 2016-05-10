@@ -16,6 +16,8 @@ with [MBQL's core concepts](#conceptual), specifically the [conventions](#conven
       *  [[`:distinct`](#distinct-aggregation) [`concrete-field`](#concrete-field)]
       *  [[`:stddev`](#stddev-aggregation) [`concrete-field`](#concrete-field)]
       *  [[`:sum`](#sum-aggregation) [`concrete-field`](#concrete-field)]
+      *  [[`:min`](#min-aggregation) [`concrete-field`](#concrete-field)]
+      *  [[`:max`](#max-aggregation) [`concrete-field`](#concrete-field)]
 *  {[`:breakout`](#breakout) [& [`concrete-field`](#rvalues)]}
 *  {[`:expressions`](#expressions) {`expression-name` [`expression`](#expression)}}
 *  {[`:fields`](#fields) [& [`field`](#field)]}
@@ -502,6 +504,8 @@ The following are valid aggregation clauses:
 *  [`distinct`](#distinct-aggregation)
 *  [`stddev`](#stddev-aggregation)
 *  [`sum`](#sum-aggregation)
+*  [`min`](#min-aggregation)
+*  [`max`](#max-aggregation)
 
 Aggregations are often used in combination with [`breakouts`](#breakout), but this is not required. When an aggregation is used without a [`breakout`](#breakout), the query will
 return a single row with a single value. When one or more `breakout` fields is specified, it will return a row for each distinct value.
@@ -579,6 +583,18 @@ Return the sum of all values of a numeric field. This is analogous to [SQL `SUM(
 *  [`:sum` [`concrete-field`](#concrete-field)]
 
 Depending on the database and underlying column type, the results will either by an integer or a floating-point.
+
+### <a name="min-aggregation" />Min Aggregation: `min`
+
+Return the minimum value of a numeric or datetime field. This is analogous to [SQL `MIN(column)`](http://www.w3schools.com/sql/sql_func_min.asp).
+
+*  [`:min` [`concrete-field`](#concrete-field)]
+
+### <a name="max-aggregation" />Max Aggregation: `max`
+
+Return the maximum value of a numeric or datetime field. This is analogous to [SQL `MAX(column)`](http://www.w3schools.com/sql/sql_func_max.asp).
+
+*  [`:min` [`concrete-field`](#concrete-field)]
 
 ## <a name="breakout" />`breakout`
 
