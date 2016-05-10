@@ -584,13 +584,13 @@ Return the sum of all values of a numeric field. This is analogous to [SQL `SUM(
 
 Depending on the database and underlying column type, the results will either by an integer or a floating-point.
 
-### <a name="min-aggregation" />Min Aggregation: `min`
+### <a name="min-aggregation" />Minimum Value Aggregation: `min`
 
 Return the minimum value of a numeric or datetime field. This is analogous to [SQL `MIN(column)`](http://www.w3schools.com/sql/sql_func_min.asp).
 
 *  [`:min` [`concrete-field`](#concrete-field)]
 
-### <a name="max-aggregation" />Max Aggregation: `max`
+### <a name="max-aggregation" />Maximum Value Aggregation: `max`
 
 Return the maximum value of a numeric or datetime field. This is analogous to [SQL `MAX(column)`](http://www.w3schools.com/sql/sql_func_max.asp).
 
