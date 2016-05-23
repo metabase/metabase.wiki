@@ -12,7 +12,8 @@ with [MBQL's core concepts](#conceptual), specifically the [conventions](#conven
       *  [[`:avg`](#avg-aggregation) [`concrete-field`](#concrete-field)]
       *  [[`:count`](#count-aggregation)]
       *  [[`:count`](#count-aggregation) [`concrete-field`](#concrete-field)]
-      *  [[`:cumulative-sum`](#cumulative-sum-aggregation) [`concrete-field`](#concrete-field)]
+      *  [[`:cum-count`](#cumulative-count-aggregation) [`concrete-field`](#concrete-field)]
+      *  [[`:cum-sum`](#cumulative-sum-aggregation) [`concrete-field`](#concrete-field)]
       *  [[`:distinct`](#distinct-aggregation) [`concrete-field`](#concrete-field)]
       *  [[`:stddev`](#stddev-aggregation) [`concrete-field`](#concrete-field)]
       *  [[`:sum`](#sum-aggregation) [`concrete-field`](#concrete-field)]
@@ -500,7 +501,8 @@ The following are valid aggregation clauses:
 
 *  [`avg`](#avg-aggregation)
 *  [`count`](#count-aggregation)
-*  [`cumulative-sum`](#cumulative-sum-aggregation)
+*  [`cum-count`](#cumulative-count-aggregation)
+*  [`cum-sum`](#cumulative-sum-aggregation)
 *  [`distinct`](#distinct-aggregation)
 *  [`stddev`](#stddev-aggregation)
 *  [`sum`](#sum-aggregation)
@@ -551,6 +553,15 @@ If *field* is specified, the query retuns the count of rows where *field* has a 
 `count` is analogous to [SQL's `COUNT`](http://www.w3schools.com/sql/sql_func_count.asp). With no args, it behaves like `COUNT(*)`; with *field*,
 it is analogous to `COUNT(column_name)`.
 
+### <a name="cumulative-count-aggregation" />Cumulative Count Aggregation: `cum-count`
+
+Return the cumulative count of a numeric field. This is useful for doing things like total number of sales over time -- charts that go "up and to the right". 📈 
+
+*  [`:cum-count` [`concrete-field`](#concrete-field)]
+
+This aggregation is implemented entirely by middleware on the backend, so individual drivers don't need to worry about handling it. Note that it doesn't make particular sense
+to use this aggregation without any breakout columns; in that case, `cum-count` will be treated the same as [`count`](#count-aggregation)
+
 ### <a name="cumulative-sum-aggregation" />Cumulative Sum Aggregation: `cum-sum`
 
 Return the cumulative sum of a numeric field.
@@ -558,7 +569,7 @@ Return the cumulative sum of a numeric field.
 *  [`:cum-sum` [`concrete-field`](#concrete-field)]
 
 This aggregation is implemented entirely by middleware on the backend, so individual drivers don't need to worry about handling it. Note that it doesn't make particular sense
-to use this aggregation without any breakout columns; in that case, `cum-sum` will be treated the same as [`sum`](#sum).
+to use this aggregation without any breakout columns; in that case, `cum-sum` will be treated the same as [`sum`](#sum-aggregation).
 
 ### <a name="distinct-aggregation" />Distinct Aggregation: `distinct`
 
