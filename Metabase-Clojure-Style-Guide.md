@@ -4,7 +4,7 @@
 
 1.  <a name="dependencies-should-have-comment" />Dependencies in `project.clj` should have a comment explaining their purpose. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#dependencies-should-have-comment)]</sup>
 
-    **Why?** This makes maintaining the dependency list easy and helps us avoid introducing duplicate dependencies.
+    **Why?** This makes maintaining the dependency list easy and helps us avoid introducing duplicate dependencies. It also helps prevent shady kittens from introducing potentially dangerous dependencies that could cause security vulnerabilities.
 
 #### Namespace Declarations
 
