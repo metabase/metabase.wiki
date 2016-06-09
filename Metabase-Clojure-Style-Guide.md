@@ -46,7 +46,7 @@
 
 #### Variable Names & Metadata
 
-1.  <a name="prefer-more-verbose-names" />Prefer longer, more verbose names for functions and variables; avoid abbreviations unless they are well-known and conventional in the Clojure world. `acc`, `i`, `pred`, `n`, `s`, and `f` are examples of well-known conventions. Avoid unconventional abbreviations like `tbl` and unclear variable names like `xs'`. A good function or variable name should make its purpose immediately clear. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#prefer-more-verbose-names)]</sup>
+1.  <a name="prefer-more-verbose-names" />Prefer longer, more verbose names for functions and variables; avoid abbreviations unless they are well-known and conventional in the Clojure world. `acc`, `i`, `pred`, `coll`, `n`, `s`, and `f` are examples of well-known conventions. Avoid unconventional abbreviations like `tbl` and unclear variable names like `xs'`. A good function or variable name should make its purpose immediately clear. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#prefer-more-verbose-names)]</sup>
 
 
     ```clojure
@@ -68,7 +68,7 @@
 
     **Why?** Code is read many more times than it is written, and clearer variable names make using and tweaking your code easier for others. [Apple's Objective-C style guidelines](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Conventions/Conventions.html#//apple_ref/doc/uid/TP40011210-CH10-SW5), while not directly applicable to Clojure code, are a good further discussion.
 
-1.  <a name="avoid-misleading-names" />Avoid misleading variable and function names. The names of a variable or function should clearly and unambiguously describe its purpose.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#avoid-misleading-names)]</sup>
+1.  <a name="avoid-misleading-names" />Avoid misleading variable and function names. The names of a variable or function should clearly and unambiguously describe its purpose. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#avoid-misleading-names)]</sup>
 
     ```clojure
     ;; bad
