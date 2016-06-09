@@ -74,7 +74,7 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
 
     ```clojure
     ;; bad
-    (defn nil-or-maplist? [v]     ; v isn't a good variable name
+    (defn nil-or-maplist? [v]     ; coll would be a better variable name because it's more specific
       (or (nil? v)
           (and (sequential? v)    ; v can actually be an array, vector, list, or lazy seq
                (every? map? v)))) 
