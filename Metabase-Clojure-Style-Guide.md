@@ -46,7 +46,7 @@
 
 #### Variable Names & Metadata
 
-1.  <a name="prefer-more-verbose-names" />Prefer longer, more verbose names for functions and variables; avoid abbreviations unless they are well-known and conventional in the Clojure world. `acc`, `i`, `pred`, `coll`, `n`, `s`, and `f` are examples of well-known conventions. Avoid unconventional abbreviations like `tbl` and unclear variable names like `xs'`. A good function or variable name should make its purpose immediately clear. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#prefer-more-verbose-names)]</sup>
+1.  <a name="prefer-more-verbose-names" />Prefer longer, more verbose names for functions and variables; avoid abbreviations unless they are well-known and conventional in the Clojure world. `acc`, `i`, `pred`, `coll`, `n`, `s`, `k`, and `f` are examples of well-known conventions. Avoid unconventional abbreviations like `tbl` and unclear variable names like `xs'`. A good function or variable name should make its purpose immediately clear. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#prefer-more-verbose-names)]</sup>
 
 
     ```clojure
@@ -155,7 +155,20 @@
 
     **Why?** Assertions help keep people from "shooting themselves in the foot" and using code in a way it wasn't meant to be used. They help catch bugs faster and speed up development.
 
-1.  <a name="prefer-higher-level-looping-constructs" />Prefer higher-level looping constructs like `for` over lower-level functions like `map` and `filter`. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#prefer-higher-level-looping-constructs)]</sup>
+1.  <a name="prefer-higher-level-looping-constructs" />*Prefer* higher-level looping constructs like `for` over lower-level functions like `map` and `filter`. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#prefer-higher-level-looping-constructs)]</sup>
+
+    ```clojure
+    ;; acceptable
+    (->> [:a :b nil :c]
+         (filter identity)
+         (map name)
+         (map s/upper-case))
+    
+    ;; better
+    (for [k     [:a :b nil :c]
+          :when k]
+      (s/upper-case (name k)))
+    ```
 
     **Why?** `for` is usually clearer than a long chain of lower-level functions grouped together with the `->>` macro.
 
@@ -179,7 +192,7 @@
     **Why?** This makes reading maps faster, and looks much nicer. Remember, code is read many more times than it is written.   
 
 
-1.  <a name="align-let-values" />Align values in `let` declarations. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#align-let-values)]</sup>
+1.  <a name="align-let-values" />Align values in `let` declarations or `for` constructs. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#align-let-values)]</sup>
 
 
     ```clojure
