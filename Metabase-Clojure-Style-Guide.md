@@ -134,6 +134,10 @@
 
     **Why?** `for` is usually clearer than a long chain of lower-level functions grouped together with the `->>` macro.
 
+1.  Functions in `metabase.util` should be as general as possible and be well-tested, and be **especially** well-documented. In general, they should be ones that wouldn't be out-of-place in a library like [`medley`](https://github.com/weavejester/medley).
+
+    **Why?** `metabase.util` is used almost everywhere so it's prudent to avoid cluttering it with functions that aren't generally useful. Since so much other code depends on it, it's also prudent to make sure the functions are well-documented and work exactly as described. 
+
 #### Indentation
 
 1.  Align multiline maps so values are in the same column. Use commas to separate key/value pairs in single-line maps, but not in multiline maps. 
