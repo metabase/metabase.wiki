@@ -88,7 +88,7 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
 
     **Why?** Poorly-named functions are prone to being used in cases where they're inappropriate or avoided in cases when they would be suitable.
 
-1.  <a name="capitalize-variable-names-in-docstrs" />Capitalize the names of input variables to functions in docstrings.
+1.  <a name="capitalize-variable-names-in-docstrs" />Capitalize the names of input variables to functions in their docstrings.
 
     ```clojure
         ;; ok
