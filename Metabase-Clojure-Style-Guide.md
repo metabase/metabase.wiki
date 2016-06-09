@@ -88,6 +88,24 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
 
     **Why?** Poorly-named functions are prone to being used in cases where they're inappropriate or avoided in cases when they would be suitable.
 
+1.  <a name="capitalize-variable-names-in-docstrs" />Capitalize the names of input variables to functions in docstrings.
+
+    ```clojure
+        ;; ok
+    (defn my-inc
+      "Increment `x`."
+      [x]
+      (inc c))
+    
+    ;; preferrable
+    (defn my-inc
+      "Increment X."
+      [x]
+      (inc c))
+    ```
+
+    **Why?** This is the convention in other Lisp dialects, such as Emacs Lisp, and makes it easier to spot discussion of a function's input. Also, Cam has Emacs setup to nicely highlight variables in docstrings.
+
 1.  <a name="make-things-private" />Make everything `^:private` unless it is used elsewhere. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#make-things-private)]</sup>
 
     **Why?** It's much easier to read and refactor code when you know its scope is limited to the current namespace.
