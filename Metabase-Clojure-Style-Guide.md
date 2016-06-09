@@ -164,7 +164,11 @@
 
     **Why?** `u/strict-extend` catches errors in implementation maps at compile time rather than run time.
  
-1.  Don't write any code causes reflection warnings. Check this by calling `(set! *warn-on-reflection* true)` in your REPL.
+1.  Don't write any code causes reflection warnings. In your REPL, check for them by calling 
+
+   ```clojure
+   (set! *warn-on-reflection* true)
+   ``` 
 
     **Why?** Reflection causes performance issues, and fixing it is an easy win.
 
