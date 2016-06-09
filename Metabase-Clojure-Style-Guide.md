@@ -287,4 +287,4 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
 1.  <a name="use-drop-first-arg" />Use `u/drop-first-arg` when appropriate for functions in implementation maps. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#use-drop-first-arg)]</sup>
 
 
-    **Why?** This lets you define functions that don't have useless `_` placeholder arg for `this`, making them easier to test, use outside of a method context, or call in the REPL.
+    **Why?** This lets you define functions that don't have useless a `_` placeholder arg for `this`, making them easier to test, use outside of a method context, or call in the REPL.
