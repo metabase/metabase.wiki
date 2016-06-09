@@ -160,13 +160,14 @@
     ```clojure
     ;; acceptable
     (->> [:a :b nil :c]
-         (filter identity)
+         (filter #(or (keyword? x) (string? x))
          (map name)
          (map s/upper-case))
     
     ;; better
     (for [k     [:a :b nil :c]
-          :when k]
+          :when (or (keyword? k)
+                    (string? k))]
       (s/upper-case (name k)))
     ```
 
