@@ -170,7 +170,7 @@
       (s/upper-case (name k)))
     ```
 
-    **Why?** `for` is usually clearer than a long chain of lower-level functions grouped together with the `->>` macro.
+    **Why?** `for` is usually clearer than a long chain of lower-level functions grouped together with the `->>` macro; this is especially true when `filter` would require a one-off `fn` (with `for`, you can name variables, making things clearer).
 
 1.  <a name="write-util-functions-to-a-higher-standard" />Functions in `metabase.util` should be written to a higher standard. They should be as general as possible and be well-tested, and be *especially* well-documented. In general, they should be ones that wouldn't be out-of-place in a library like [`medley`](https://github.com/weavejester/medley). <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#write-util-functions-to-a-higher-standard)]</sup>
 
