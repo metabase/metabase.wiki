@@ -15,7 +15,7 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
 
     `:requires` in each group should be ordered alphabetically. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-requires-ordered)]</sup>
 
-    **Why?** This makes reading and editing the `:require` declaration easier and faster for everyone involved.
+    **Why?** This makes reading and editing the `:require` declaration easier and faster for everyone involved, and prevents duplicate `:requires`.
 
 1.  <a name="use-existing-alias-and-refer-patterns" />Follow namespace aliasing/refer patterns used elsewhere in the codebase. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#use-existing-alias-and-refer-patterns)]</sup>
 
@@ -38,6 +38,8 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
     *  `metabase` imports
 
     As with `:requires`, keep each group ordered alphabetically. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-imports-ordered)]</sup>
+
+    **Why?** This makes reading and editing the `:import` declaration easier and faster for everyone involved, and prevents duplicate imports.
 
 1.  <a name="use-full-classname-for-return-tags" />Use the full classname of any class you *imported* when tagging the *output* of a public function. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#use-full-classname-for-return-tags)]</sup>
 
