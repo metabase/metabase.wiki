@@ -8,16 +8,18 @@
 
 #### Namespace Declarations
 
-1.  Keep namespace `:requires` ordered as follows:
+1.  <a name="keep-requires-ordered" />Keep namespace `:requires` ordered as follows:
     *  `clojure` imports
     *  3rd-party imports
     *  `metabase` imports
 
-    `:requires` in each group should be ordered alphabetically. 
+    `:requires` in each group should be ordered alphabetically. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-requires-ordered)]</sup>
 
     **Why?** This makes reading and editing the `:require` declaration easier and faster for everyone involved.
 
-1.  Follow namespace aliasing/refer patterns used elsewhere in the codebase. For example, `metabase.util` should **always** be required like 
+1.  <a name="use-existing-alias-and-refer-patterns" />Follow namespace aliasing/refer patterns used elsewhere in the codebase. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#use-existing-alias-and-refer-patterns)]</sup>
+
+    For example, `metabase.util` should **always** be required like 
 
    ```clojure
    (:require [metabase.util :as u])
@@ -25,25 +27,27 @@
 
     **Why?** If we are consistent with our namespace aliases, people won't need to refer to the namespace declaration to determine what namespace an alias is for.
 
-1.  Make sure to `:require` any namespace whose functions you refer to, e.g. don't use `clojure.pprint/pprint` without requiring its namespace. 
+1.  <a name="require-namespaces-you-use" />Make sure to `:require` any namespace whose functions you refer to, e.g. don't use `clojure.pprint/pprint` without requiring its namespace. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#require-namespaces-you-use)]</sup>
 
     **Why?** Using an external function without requiring its namespace means it becomes implicitly dependent on some *other* namespace requiring (i.e., loading) it. If *nobody* requires `clojure.pprint`, calls like `clojure.pprint/pprint` will cause an Exception.
 
-1.  Keep namespace `:imports` ordered as follows:
+1.  <a name="keep-imports-ordered" />Keep namespace `:imports` ordered as follows:
     *  `java` imports
     *  `clojure` imports
     *  3rd-party imports
     *  `metabase` imports
 
-    As with `:requires`, keep each group ordered alphabetically.
+    As with `:requires`, keep each group ordered alphabetically.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-imports-ordered)]</sup>
 
-1.  Use the full classname of any class you *imported* when tagging the *output* of a public function.
+1.  <a name="use-full-classname-for-return-tags" />Use the full classname of any class you *imported* when tagging the *output* of a public function.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#use-full-classname-for-return-tags)]</sup>
+
 
     **Why?**  Clojure will otherwise not be able to understand the tag in namespaces where the class is not imported.
 
 #### Variable Names & Metadata
 
-1.  Prefer longer, more verbose names for functions and variables; avoid abbreviations unless they are well-known and conventional in the Clojure world. `acc`, `i`, `pred`, `n`, `s`, and `f` are examples of well-known conventions. Avoid unconventional abbreviations like `tbl` and unclear variable names like `xs'`. A good function or variable name should make its purpose immediately clear.
+1.  <a name="prefer-more-verbose-names" />Prefer longer, more verbose names for functions and variables; avoid abbreviations unless they are well-known and conventional in the Clojure world. `acc`, `i`, `pred`, `n`, `s`, and `f` are examples of well-known conventions. Avoid unconventional abbreviations like `tbl` and unclear variable names like `xs'`. A good function or variable name should make its purpose immediately clear.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#prefer-more-verbose-names)]</sup>
+
 
     ```clojure
     ;; too cryptic
@@ -64,15 +68,15 @@
 
     **Why?** Code is read many more times than it is written, and clearer variable names make using and tweaking your code easier for others. [Apple's Objective-C style guidelines](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Conventions/Conventions.html#//apple_ref/doc/uid/TP40011210-CH10-SW5), while not directly applicable to Clojure code, are a good further discussion.
 
-1.  Make everything `^:private` unless it is used elsewhere. 
+1.  <a name="make-things-private" />Make everything `^:private` unless it is used elsewhere. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#make-things-private)]</sup>
 
     **Why?** It's much easier to read and refactor code when you know its scope is limited to the current namespace.
 
-1.  Make things `^:const` whenever possible. 
+1.  <a name="make-things-const" />Make things `^:const` whenever possible. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#make-things-const)]</sup>
 
     **Why?** The compiler can inline constants, improving performance; it also reinforces the purpose of a variable.
 
-1.  Tag variables with `:arglists` metadata if they are functions but wouldn't otherwise have it, such as when using `def` to define `partial` functions or function compositions. e.g.
+1.  <a name="tag-variables-with-arglists" />Tag variables with `:arglists` metadata if they are functions but wouldn't otherwise have it, such as when using `def` to define `partial` functions or function compositions.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#tag-variables-with-arglists)]</sup> e.g.
 
    ```clojure
    (def ^{:arglists '([n])} plus-one (partial + 1))
@@ -82,23 +86,24 @@
 
 #### Documentation & Comments
 
-1.  Every public var in Metabase must have a *useful* docstring. A useful docstring should clearly explain the purpose of the function, its inputs and outputs, and anything else that is otherwise not immediately clear. If there are other functions that have similar purposes, explain how the use-cases for this function differ.
+1.  <a name="public-vars-must-have-a-useful-docstring" />Every public var in Metabase must have a *useful* docstring. A useful docstring should clearly explain the purpose of the function, its inputs and outputs, and anything else that is otherwise not immediately clear. If there are other functions that have similar purposes, explain how the use-cases for this function differ.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#public-vars-must-have-a-useful-docstring)]</sup>
     
     **Why?** Code is read many more times than it is written, and a potential contributor (or even yourself in the future) won't necessarily understand the purpose of it, even if it seems clear to you when you wrote it. **Aim to keep the barrier to entry for a potential contributor as low as possible.** It saves time to have a good docstring describing the behavior of a function so someone doesn't need to jump to its implementation to work out how it behaves; it will make debugging or tweaking it easier in the future.
 
-1.  Format docstrings according to [Markdown](http://daringfireball.net/projects/markdown/) conventions. 
+1.  <a name="format-docstrings-according-to-markdown" />Format docstrings according to [Markdown](http://daringfireball.net/projects/markdown/) conventions. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#format-docstrings-according-to-markdown)]</sup>
         
     **Why?** Our documentation is meant to be used with [marginalia](http://gdeer81.github.io/marginalia/) or the [Instant Clojure Cheatsheet](https://github.com/camsaul/lein-instant-cheatsheet).
 
-1.  Judiciously use comments to explain sections of code that would not immediately be clear to someone else. 
+1.  <a name="judiciously-use-comments" />Judiciously use comments to explain sections of code that would not immediately be clear to someone else. Avoid comments that do little more than repeat what the code already says.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#judiciously-use-comments)]</sup>
 
     **Why?** It's easier to tweak and understand code that has clear explanations about its purpose.
 
-1.  Make sure to update comments and docstrings when you change the code they describe.
+1.  <a name="make-sure-to-update-comments" />Make sure to update comments and docstrings when you change the code they describe.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#make-sure-to-update-comments)]</sup>
 
    **Why?** Comments and docstrings are only useful if they're up-to-date.
 
-1.  Comments that are on a line by themselves should start with two semicolons, unless they denote a new section of code, in which case they should start with three; comments on the same line as code should start with a single semicolon. 
+1.  <a name="comment-semicolon-conventions" />Comments that are on a line by themselves should start with two semicolons, unless they denote a new section of code, in which case they should start with three; comments on the same line as code should start with a single semicolon. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#comment-semicolon-conventions)]</sup>
+
     ```clojure
     ;;; UTIL FUNCTIONS
     
@@ -112,65 +117,69 @@
 
 #### Functions
 
-1.  Break up larger functions (> 10 lines) whenever possible.
+1.  <a name="break-up-larger-functions" />Break up larger functions (> 10 lines) whenever possible.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#break-up-larger-functions)]</sup>
 
     **Why?** Small functions are much easier to test, understand, and tweak.
 
-1.  Don't hesitate to add type tags to functions when it improves clarity. 
+1.  <a name="add-type-tags-when-appropriate" />Don't hesitate to add type tags to functions when it improves clarity.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#add-type-tags-when-appropriate)]</sup> 
 
     **Why?** Even if it's not preventing a reflection warning, it may help people using the function understand the expected inputs and what it will return.
 
-1.  Use `:pre` and `:post` conditions to check input and output of functions (and `assert` inside functions) when useful. To avoid code clutter, it is acceptable to put multiple *small* statements on the same line, e.g.
+1.  <a name="use-preconditions-and-assertions" />Use `:pre` and `:post` conditions to check input and output of functions (and `assert` inside functions) when useful.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#use-preconditions-and-assertions)]</sup> 
 
-   ```clojure
-   (defn my-function [x]
-     {:pre [(string? x) (seq x)]}
-     ...)
-   ``` 
+    To avoid code clutter, it is acceptable to put multiple *small* statements on the same line, e.g.
+
+    ```clojure
+    (defn my-function [x]
+      {:pre [(string? x) (seq x)]}
+      ...)
+    ``` 
 
     **Why?** Assertions help keep people from "shooting themselves in the foot" and using code in a way it wasn't meant to be used. They help catch bugs faster and speed up development.
 
-1.  Prefer higher-level looping constructs like `for` over lower-level functions like `map` and `filter`.
+1.  <a name="prefer-higher-level-looping-constructs" />Prefer higher-level looping constructs like `for` over lower-level functions like `map` and `filter`.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#prefer-higher-level-looping-constructs)]</sup>
 
     **Why?** `for` is usually clearer than a long chain of lower-level functions grouped together with the `->>` macro.
 
-1.  Functions in `metabase.util` should be as general as possible and be well-tested, and be *especially* well-documented. In general, they should be ones that wouldn't be out-of-place in a library like [`medley`](https://github.com/weavejester/medley).
+1.  <a name="write-util-functions-to-a-higher-standard" />Functions in `metabase.util` should be written to a higher standard. They should be as general as possible and be well-tested, and be *especially* well-documented. In general, they should be ones that wouldn't be out-of-place in a library like [`medley`](https://github.com/weavejester/medley).<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#write-util-functions-to-a-higher-standard)]</sup>
 
     **Why?** `metabase.util` is used almost everywhere so it's prudent to avoid cluttering it with functions that aren't generally useful. Since so much other code depends on it, it's also prudent to make sure the functions are well-documented and work exactly as described. 
 
 #### Indentation
 
-1.  Align multiline maps so values are in the same column. Use commas to separate key/value pairs in single-line maps, but not in multiline maps. 
+1.  <a name="align-map-values" />Align multiline maps so values are in the same column. Use commas to separate key/value pairs in single-line maps, but not in multiline maps. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#align-map-values)]</sup>
 
     ```clojure
     ;; good
-    {:a  100
-     :bc 200}
+    {:a   100
+     :bcd 200}
     
     ;; bad
     {:a 100
-     :bc 200}
+     :bcd 200}
 ````
     **Why?** This makes reading maps faster, and looks much nicer. Remember, code is read many more times than it is written.   
 
 
-1.  Align `let` declarations similarly.
+1.  <a name="align-let-values" />Align values in `let` declarations.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#align-let-values)]</sup>
+
 
     ```clojure
         ;; good
-    (let [a  100
-          bc 200]
+    (let [a   100
+          bcd 200]
       ...)
     
     ;; bad
     (let [a 100
-          bc 200]
+          bcd 200]
       ...)
     ```
     
     **Why?** This makes them easier to read and is much nicer to look at.
 
-1.  Align the values in consecutive single-line constant declarations.
+1.  <a name="align-single-line-vars" />Align the values in consecutive single-line var declarations.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#align-single-line-vars)]</sup>
+
 
     ```clojure
     ;; good
@@ -188,15 +197,17 @@
 
 #### Record Types & Protocols
 
-1.  Define default implementations of methods of a protocol in a defaults mixin in the same namespace as the protocol declaration. 
+1.  <a name="define-defaults-mixins" />Define default implementations of methods of a protocol in a defaults mixin in the same namespace as the protocol declaration. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#define-defaults-mixins)]</sup>
 
     **Why?** Defaults mixins allow new methods to be added to protocol declarations without having to change every class that implements the protocol.
 
-1.  Use `u/strict-extend` to extend protocols, rather than `extend` and its variations or extending it directly in a `defrecord` declaration. `merge` your implementation map with any provided defaults mixins.
+1.  <a name="use-strict-extend" />Use `u/strict-extend` to extend protocols, rather than `extend` and its variations or extending it directly in a `defrecord` declaration. `merge` your implementation map with any provided defaults mixins.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#use-strict-extend)]</sup>
 
     **Why?** `u/strict-extend` catches errors in implementation maps at compile time rather than run time.
  
-1.  Don't write any code causes reflection warnings. In your REPL, check for them by calling 
+1.  <a name="avoid-reflection-warnings" />Don't write any code causes reflection warnings. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#avoid-reflection-warnings)]</sup>
+
+    In your REPL, check for them by calling 
 
    ```clojure
    (set! *warn-on-reflection* true)
