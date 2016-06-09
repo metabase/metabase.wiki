@@ -1,0 +1,172 @@
+#### General
+
+1.  Follow all recommendations of the [Clojure Style Guide](https://github.com/bbatsov/clojure-style-guide) unless otherwise noted in this document.
+
+1.  Dependencies in `project.clj` should have a comment explaining their purpose. 
+
+    **Why?** This makes maintaining the dependency list easy and helps us avoid introducing duplicate dependencies.
+
+#### Namespace Declarations
+
+1.  Keep namespace `:requires` ordered as follows:
+    *  `clojure` imports
+    *  3rd-party imports
+    *  `metabase` imports
+
+    `:requires` in each group should be ordered alphabetically. 
+
+    **Why?** This makes reading and editing the `:require` declaration easier and faster for everyone involved.
+
+1.  Follow namespace aliasing/refer patterns used elsewhere in the codebase. For example, `metabase.util` should **always** be required like 
+
+   ```clojure
+   (:require [metabase.util :as u])
+   ```
+
+    **Why?** If we are consistent with our namespace aliases, people won't need to refer to the namespace declaration to determine what namespace an alias is for.
+
+1.  Make sure to `:require` any namespace whose functions you refer to, e.g. don't use `clojure.pprint/pprint` without requiring its namespace. 
+
+    **Why?** Using an external function without requiring its namespace means it becomes implicitly dependent on some *other* namespace requiring (i.e., loading) it. If *nobody* requires `clojure.pprint`, calls like `clojure.pprint/pprint` will cause an Exception.
+
+1.  Keep namespace `:imports` ordered as follows:
+    *  `java` imports
+    *  `clojure` imports
+    *  3rd-party imports
+    *  `metabase` imports
+
+    As with `:requires`, keep each group ordered alphabetically.
+
+1.  Use the full classname of any class you *imported* when tagging the *output* of a public function.
+
+    **Why?**  Clojure will otherwise not be able to understand the tag in namespaces where the class is not imported.
+
+#### Variable Names & Metadata
+
+1.  Prefer longer, more verbose names for functions and variables; avoid abbreviations unless they are well-known and conventional in the Clojure world. `acc`, `i`, `pred`, `n`, and `f` are examples of well-known conventions. Avoid unconventional abbreviations like `tbl` and unclear variable names like `xs'`. A good function or variable name should make its purpose immediately clear.
+
+    **Why?** Code is read many more times than it is written, and clearer variable names make using and tweaking your code easier for others.
+
+1.  Make everything `^:private` unless it is used elsewhere. 
+
+    **Why?** It's much easier to read and refactor code when you know its scope is limited to the current namespace.
+
+1.  Make things `^:const` whenever possible. 
+
+    **Why?** The compiler can inline constants, improving performance; it also reinforces the purpose of a variable.
+
+1.  Tag variables with `:arglists` metadata if they are functions but wouldn't otherwise have it, such as when using `def` to define `partial` functions or function compositions. e.g.
+
+   ```clojure
+   (def ^{:arglists '([n])} plus-one (partial + 1))
+   ```
+
+    **Why?**  Good editors use this metadata show the expected arguments to a function as you're writing code.
+
+#### Documentation & Comments
+
+1.  Every public var in Metabase must have a *useful* docstring. A useful docstring should clearly explain the purpose of the function, its inputs and outputs, and anything else that is otherwise not immediately clear. If there are other functions that have similar purposes, explain how the use-cases for this function differ.
+    
+    **Why?** Code is read many more times than it is written, and a potential contributor (or even yourself in the future) won't necessarily understand the purpose of it, even if it seems clear to you when you wrote it. **Aim to keep the barrier to entry for a potential contributor as low as possible.** It saves time to have a good docstring describing the behavior of a function so someone doesn't need to jump to its implementation to work out how it behaves; it will make debugging or tweaking it easier in the future.
+
+1.  Format docstrings according to [Markdown](http://daringfireball.net/projects/markdown/) conventions. 
+        
+    **Why?** Our documentation is meant to be used with [marginalia](http://gdeer81.github.io/marginalia/) or the [Instant Clojure Cheatsheet](https://github.com/camsaul/lein-instant-cheatsheet).
+
+1.  Judiciously use comments to explain sections of code that would not immediately be clear to someone else. 
+
+    **Why?** It's easier to tweak and understand code that has clear explanations about its purpose.
+
+1.  Make sure to update comments and docstrings when you change the code they describe.
+
+   **Why?** Comments and docstrings are only useful if they're up-to-date.
+
+
+#### Functions
+
+1.  Break up larger functions (> 10 lines) whenever possible.
+
+    **Why?** Small functions are much easier to test, understand, and tweak.
+
+1.  Don't hesitate to add type tags to functions when it improves clarity. 
+
+    **Why?** Even if it's not preventing a reflection warning, it may help people using the function understand the expected inputs and what it will return.
+
+1.  Use `:pre` and `:post` conditions to check input and output of functions (and `assert` inside functions) when useful. To avoid code clutter, it is acceptable to put multiple *small* statements on the same line, e.g.
+
+   ```clojure
+   (defn my-function [x]
+     {:pre [(string? x) (seq x)]}
+     ...)
+   ``` 
+
+    **Why?** Assertions help keep people from "shooting themselves in the foot" and using code in a way it wasn't meant to be used. They help catch bugs faster and speed up development.
+
+1.  Prefer higher-level looping constructs like `for` over lower-level functions like `map` and `filter`.
+
+    **Why?** `for` is usually clearer than a long chain of lower-level functions grouped together with the `->>` macro.
+
+#### Indentation
+
+1.  Align multiline maps so values are in the same column. Use commas to separate key/value pairs in single-line maps, but not in multiline maps. 
+
+    ```clojure
+    ;; good
+    {:a  100
+     :bc 200}
+    
+    ;; bad
+    {:a 100
+     :bc 200}
+````
+    **Why?** This makes reading maps faster, and looks much nicer. Remember, code is read many more times than it is written.   
+
+
+1.  Align `let` declarations similarly.
+
+    ```clojure
+        ;; good
+    (let [a  100
+          bc 200]
+      ...)
+    
+    ;; bad
+    (let [a 100
+          bc 200]
+      ...)
+    ```
+    
+    **Why?** This makes them easier to read and is much nicer to look at.
+
+1.  Align the values in consecutive single-line constant declarations.
+
+    ```clojure
+    ;; good
+    (def ^:private ^:const outer-clause            #"\[\[.*?\]\]")
+    (def ^:private ^:const outer-clause-prefix     #"^\[\[(.*?)\s.*\]\]$")
+    (def ^:private ^:const incomplete-outer-clause #"\[\[.*?\{\{.*?\}\}.*?\]\]")
+    
+    ;; bad
+    (def ^:private ^:const outer-clause #"\[\[.*?\]\]")
+    (def ^:private ^:const outer-clause-prefix #"^\[\[(.*?)\s.*\]\]$")
+    (def ^:private ^:const incomplete-outer-clause #"\[\[.*?\{\{.*?\}\}.*?\]\]")
+```
+
+    **Why?** This enhances readability and is nicer to look at.
+
+#### Record Types & Protocols
+
+1.  Define default implementations of methods of a protocol in a defaults mixin in the same namespace as the protocol declaration. 
+
+    **Why?** Defaults mixins allow new methods to be added to protocol declarations without having to change every class that implements the protocol.
+
+1.  Use `u/strict-extend` to extend protocols, rather than `extend` and its variations or extending it directly in a `defrecord` declaration. `merge` your implementation map with any provided defaults mixins.
+
+    **Why?** `u/strict-extend` catches errors in implementation maps at compile time rather than run time.
+ 
+1.  Don't write any code causes reflection warnings. Check this by calling `(set! *warn-on-reflection* true)` in your REPL.
+
+    **Why?** Reflection causes performance issues, and fixing it is an easy win.
+
+
+
