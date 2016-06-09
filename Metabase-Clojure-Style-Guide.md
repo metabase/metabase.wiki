@@ -44,7 +44,7 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
 1.  <a name="use-full-classname-for-return-tags" />Use the full classname of any class you *imported* when tagging the *output* of a public function. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#use-full-classname-for-return-tags)]</sup>
 
 
-    **Why?**  Clojure will otherwise not be able to understand the tag in namespaces where the class is not imported.
+    **Why?**  Clojure will otherwise not be able to understand the tag in namespaces where the class is not imported (things will work incorrectly).
 
 #### Variable Names & Metadata
 
