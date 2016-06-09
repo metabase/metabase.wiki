@@ -242,7 +242,7 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
 
 #### Record Types & Protocols
 
-1.  <a name="define-defaults-mixins" />Define default implementations of methods of a protocol in a defaults mixin in the same namespace as the protocol declaration. Mention in comments which methods have default implementations. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#define-defaults-mixins)]</sup>
+1.  <a name="define-defaults-mixins" />Define default implementations of methods of a protocol in a defaults mixin in the same namespace as the protocol declaration. Mention in docstrings which methods have default implementations. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#define-defaults-mixins)]</sup>
 
     **Why?** Defaults mixins allow new methods to be added to protocol declarations without having to change every class that implements the protocol.
 
