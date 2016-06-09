@@ -246,7 +246,7 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
 
     **Why?** This is a fairly standard convention in the OO-world and enhances readability.
 
-1.  <a name="define-defaults-mixins" />Define default implementations of methods of a protocol in a defaults mixin in the same namespace as the protocol declaration. Mention in docstrings which methods have default implementations. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#define-defaults-mixins)]</sup>
+1.  <a name="define-defaults-mixins" />Define default implementations of methods of a protocol in a defaults mixin in the same namespace as the protocol declaration. The defaults mixin should be named something like `<Protocol>DefaultsMixin`. Mention in docstrings which methods have default implementations. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#define-defaults-mixins)]</sup>
 
     ```clojure
     (defn IIncrement
@@ -264,6 +264,13 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
 
 1.  <a name="use-strict-extend" />Use `u/strict-extend` to extend protocols, rather than `extend` and its variations or extending it directly in a `defrecord` declaration. `merge` your implementation map with any provided defaults mixins. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#use-strict-extend)]</sup>
 
+    ```clojure
+    (u/strict-extend Number
+      IIncrement
+      (merge IIncrementDefaultsMixin
+             {:number-value identity}))
+    ```
+
     **Why?** `u/strict-extend` catches errors in implementation maps at compile time rather than run time.
  
 1.  <a name="avoid-reflection-warnings" />Don't write any code causes reflection warnings. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#avoid-reflection-warnings)]</sup>
@@ -277,4 +284,7 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
     **Why?** Reflection causes performance issues, and fixing it is an easy win.
 
 
+1.  <a name="use-drop-first-arg" />Use `u/drop-first-arg` when appropriate for functions in implementation maps. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#use-drop-first-arg)]</sup>
 
+
+    **Why?** This lets you define functions that don't have need useless `_` placeholder arg for `this`, making them easier to test, use outside of a method context, or call in the REPL.
