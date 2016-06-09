@@ -248,6 +248,18 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
 
 1.  <a name="define-defaults-mixins" />Define default implementations of methods of a protocol in a defaults mixin in the same namespace as the protocol declaration. Mention in docstrings which methods have default implementations. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#define-defaults-mixins)]</sup>
 
+    ```clojure
+    (defn IIncrement
+      (number-value ^Number [this]
+        "Return the value of THIS as a number.")
+      (increment ^Number [this]
+        "Increment this value. (This is optional; the default implementation calls `inc`.)"))
+    
+    (def IIncrementDefaultsMixin
+      "Default implementations of methods in `IIncrement`."
+      {:increment inc})
+    ```
+
     **Why?** Defaults mixins allow new methods to be added to protocol declarations without having to change every class that implements the protocol.
 
 1.  <a name="use-strict-extend" />Use `u/strict-extend` to extend protocols, rather than `extend` and its variations or extending it directly in a `defrecord` declaration. `merge` your implementation map with any provided defaults mixins. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#use-strict-extend)]</sup>
