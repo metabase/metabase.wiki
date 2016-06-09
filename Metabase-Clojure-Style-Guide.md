@@ -104,7 +104,9 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
       (inc c))
     ```
 
-    **Why?** This is the convention in other Lisp dialects, such as Emacs Lisp, and makes it easier to spot discussion of a function's input. Also, Cam has Emacs setup to nicely highlight variables in docstrings.
+    **Why?** This is the convention in other Lisp dialects, such as Emacs Lisp, and makes it easier to spot discussion of a function's input. Also, [Cam Saül](https://github.com/camsaul) has Emacs setup to nicely highlight variables in docstrings.
+
+    ![screen shot 2016-06-08 at 6 53 39 pm](https://cloud.githubusercontent.com/assets/1455846/15916755/b94bc85e-2daa-11e6-8c90-94dbd020209a.png)
 
 1.  <a name="make-things-private" />Make everything `^:private` unless it is used elsewhere. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#make-things-private)]</sup>
 
