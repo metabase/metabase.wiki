@@ -43,9 +43,26 @@
 
 #### Variable Names & Metadata
 
-1.  Prefer longer, more verbose names for functions and variables; avoid abbreviations unless they are well-known and conventional in the Clojure world. `acc`, `i`, `pred`, `n`, and `f` are examples of well-known conventions. Avoid unconventional abbreviations like `tbl` and unclear variable names like `xs'`. A good function or variable name should make its purpose immediately clear.
+1.  Prefer longer, more verbose names for functions and variables; avoid abbreviations unless they are well-known and conventional in the Clojure world. `acc`, `i`, `pred`, `n`, `s`, and `f` are examples of well-known conventions. Avoid unconventional abbreviations like `tbl` and unclear variable names like `xs'`. A good function or variable name should make its purpose immediately clear.
 
-    **Why?** Code is read many more times than it is written, and clearer variable names make using and tweaking your code easier for others.
+    ```clojure
+    ;; too cryptic
+    (defn mayb+1 [n]
+      (when n
+        (inc n)))
+    
+    ;; too verbose
+    (defn add-one-to-a-number-if-non-nil [n]
+      (when n
+        (inc n)))
+    
+    ;; just right
+    (defn maybe-inc [n]
+      (when n
+        (inc n)))
+    ```
+
+    **Why?** Code is read many more times than it is written, and clearer variable names make using and tweaking your code easier for others. [Apple's Objective-C style guidelines](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Conventions/Conventions.html#//apple_ref/doc/uid/TP40011210-CH10-SW5), while not directly applicable to Clojure code, are a good further discussion.
 
 1.  Make everything `^:private` unless it is used elsewhere. 
 
@@ -80,6 +97,17 @@
 1.  Make sure to update comments and docstrings when you change the code they describe.
 
    **Why?** Comments and docstrings are only useful if they're up-to-date.
+
+1.  Comments that are on a line by themselves should start with two semicolons, unless they denote a new section of code, in which case they should start with three; comments on the same line as code should start with a single semicolon. 
+    ```clojure
+    ;;; UTIL FUNCTIONS
+    
+    ;; TODO - this is a preposterous function
+    (defn call-twice [f x]
+      (f (f x))) ; should we make this configurable somehow?
+    ```
+
+    **Why?** It's Lisp convention.
 
 
 #### Functions
