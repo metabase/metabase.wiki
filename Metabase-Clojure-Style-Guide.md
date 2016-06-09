@@ -68,6 +68,24 @@
 
     **Why?** Code is read many more times than it is written, and clearer variable names make using and tweaking your code easier for others. [Apple's Objective-C style guidelines](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Conventions/Conventions.html#//apple_ref/doc/uid/TP40011210-CH10-SW5), while not directly applicable to Clojure code, are a good further discussion.
 
+1.  <a name="avoid-misleading-names" />Avoid misleading variable and function names. The names of a variable or function should clearly and unambiguously describe its purpose.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#avoid-misleading-names)]</sup>
+
+    ```clojure
+    ;; bad
+    (defn nil-or-maplist? [v]     ; v isn't a good variable name
+      (or (nil? v)
+          (and (sequential? v)    ; v can actually be an array, vector, list, or lazy seq
+               (every? map? v)))) 
+    
+    ;; good
+    (defn nil-or-sequence-of-maps? [coll]
+      (or (nil? coll)
+          (and (sequential? coll)
+               (every? map? coll))))
+    ```
+
+    **Why?** Poorly-named functions are prone to being used in cases where they're inappropriate or avoided in cases when they would be suitable.
+
 1.  <a name="make-things-private" />Make everything `^:private` unless it is used elsewhere. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#make-things-private)]</sup>
 
     **Why?** It's much easier to read and refactor code when you know its scope is limited to the current namespace.
