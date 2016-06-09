@@ -143,6 +143,16 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
 
 1.  <a name="add-type-tags-when-appropriate" />Don't hesitate to add type tags to functions when it improves clarity. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#add-type-tags-when-appropriate)]</sup> 
 
+    ```clojure
+    ;; acceptable
+    (defn format-date [date]
+      ...)
+    
+    ;; better
+    (defn format-date ^String [^java.util.Date date]
+      ...)
+    ```
+
     **Why?** Even if it's not preventing a reflection warning, it may help people using the function understand the expected inputs and what it will return.
 
 1.  <a name="use-preconditions-and-assertions" />Use `:pre` and `:post` conditions to check input and output of functions (and `assert` inside functions) when useful. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#use-preconditions-and-assertions)]</sup> 
@@ -191,7 +201,8 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
     ;; bad
     {:a 100
      :bcd 200}
-````
+   ```
+
     **Why?** This makes reading maps faster, and looks much nicer. Remember, code is read many more times than it is written.   
 
 
@@ -225,7 +236,7 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
     (def ^:private ^:const outer-clause #"\[\[.*?\]\]")
     (def ^:private ^:const outer-clause-prefix #"^\[\[(.*?)\s.*\]\]$")
     (def ^:private ^:const incomplete-outer-clause #"\[\[.*?\{\{.*?\}\}.*?\]\]")
-```
+   ```
 
     **Why?** This enhances readability and is nicer to look at.
 
