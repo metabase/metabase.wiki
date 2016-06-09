@@ -2,7 +2,7 @@
 
 1.  Follow all recommendations of the [Clojure Style Guide](https://github.com/bbatsov/clojure-style-guide) unless otherwise noted in this document.
 
-1.  Dependencies in `project.clj` should have a comment explaining their purpose. 
+1.  <a name="dependencies-should-have-comment" />Dependencies in `project.clj` should have a comment explaining their purpose. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#dependencies-should-have-comment)]</sup>
 
     **Why?** This makes maintaining the dependency list easy and helps us avoid introducing duplicate dependencies.
 
