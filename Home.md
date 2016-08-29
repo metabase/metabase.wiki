@@ -1,1 +1,1 @@
-Welcome to the metabase-init wiki!
+Welcome to the Metabase wiki!
