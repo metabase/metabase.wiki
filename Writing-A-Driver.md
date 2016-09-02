@@ -31,13 +31,14 @@ Follow this guide and you'll have a driver for [Visual FoxPro '98](https://en.wi
 
 ```clojure
 (ns metabase.driver.foxpro98
-  (:require [metabase.driver :as driver]))
+  (:require [metabase.driver :as driver]
+            [metabase.util :as u))
 
 (defrecord FoxPro98Driver []
   clojure.lang.Named
   (getName [_] "FoxPro 98"))
 
-(extend FoxPro98Driver
+(u/strict-extend FoxPro98Driver
    (merge driver/IDriverDefaultsMixin
           { ... (method implementations go here) ... }))
 
