@@ -55,6 +55,7 @@ Since SQL DBs are *fairly* similar, a "superclass" of sorts exists for SQL drive
 They say a picture :camera: is a 100 words, so take a look these at real-world :earth_asia: examples, and use those as guides:
 
 *  [BigQuery](https://github.com/metabase/metabase/blob/master/src/metabase/driver/bigquery.clj)
+*  [Crate](https://github.com/metabase/metabase/blob/master/src/metabase/driver/crate.clj)
 *  [H2](https://github.com/metabase/metabase/blob/master/src/metabase/driver/h2.clj)
 *  [MySQL](https://github.com/metabase/metabase/blob/master/src/metabase/driver/mysql.clj)
 *  [Oracle](https://github.com/metabase/metabase/blob/master/src/metabase/driver/oracle.clj)
@@ -103,7 +104,8 @@ If those tests pass, you get a gold star :star2:, and I will seriously consider 
 *  [MongoDB](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/mongo.clj)
 *  [Druid](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/druid.clj)
 *  **SQL Drivers** As above, a mixin exists that implements most of the methods for you. SQL drivers that implement the [`IGenericSQLDatasetLoader` protocol](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/generic_sql.clj) can use the `metabase.test.data.generic-sql/IDatasetLoaderMixin`. :microphone:
-   *  [BigQuery](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/sqlserver.clj)
+   *  [BigQuery](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/bigquery.clj)
+   *  [Crate](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/crate.clj)
    *  [H2](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/h2.clj)
    *  [MySQL](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/mysql.clj)
    *  [Oracle](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/oracle.clj)
