@@ -44,7 +44,7 @@ or [Druid Driver](https://github.com/metabase/metabase/blob/master/src/metabase/
 
 ### SQL Drivers :car:
 
-Since SQL DBs are *fairly* similar, a "superclass" of sorts exists for SQL drivers that piggybacks off of [JDBC](https://en.wikipedia.org/wiki/Java_Database_Connectivity). Drivers that implement the [`ISQLDriver` protocol](https://github.com/metabase/metabase/blob/master/src/metabase/driver/generic_sql.clj#L13) can use the `IDriverSQLDefaultsMixin`, which provides implementations for most of the methods in `IDriver`.
+Since SQL DBs are *fairly* similar, a "superclass" of sorts exists for SQL drivers that piggybacks off of [JDBC](https://en.wikipedia.org/wiki/Java_Database_Connectivity). Drivers that implement the [`ISQLDriver` protocol](https://github.com/metabase/metabase/blob/master/src/metabase/driver/generic_sql.clj#L23) can use the `IDriverSQLDefaultsMixin`, which provides implementations for most of the methods in `IDriver`.
 
 They say a picture :camera: is a 100 words, so take a look these at real-world :earth_asia: examples, and use those as guides:
 
