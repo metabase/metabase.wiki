@@ -6,7 +6,7 @@ Follow this guide and you'll have a driver for [Visual FoxPro '98](https://en.wi
    *  If you plan on submitting a PR for you driver, make sure these dependencies are [aGPL](https://github.com/metabase/metabase/blob/master/LICENSE.txt)-compatible
 *  Each Metabase driver is a [record type](http://clojure.org/datatypes) that implements:
    *  [`getName` from `clojure.lang.Named`](https://github.com/clojure/clojure/blob/master/src/jvm/clojure/lang/Named.java#L18)
-   *  The [`IDriver` protocol](https://github.com/metabase/metabase/blob/master/src/metabase/driver.clj#L36).
+   *  The [`IDriver` protocol](https://github.com/metabase/metabase/blob/master/src/metabase/driver.clj#L45).
 *  Default implementations for many methods in `IDriver` live in `metabase.driver/IDriverDefaultsMixin`.
 *  Drivers are referred to in many contexts by a keyword name such as `:mysql`.
 *  Drivers are expected to live in a namespace that matches the form
