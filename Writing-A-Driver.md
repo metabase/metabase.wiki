@@ -81,6 +81,9 @@ Slow down, cowboy. :horse_racing::boot: You need to make sure your driver is wel
    ```bash
    ENGINES=h2,foxpro98 lein test
    ```
+  
+    Due to some bugs in the test code on my part some Metabase tests will always fail if they're not ran against `h2`, so make sure you include that in the `ENGINES` list for the time being.
+
 *  We run our tests on [CircleCI](https://circleci.com/), which runs them on Ubuntu.
    * If the DB can be installed on Ubuntu, add commands for installing the DB to [circle.yaml](https://github.com/metabase/metabase/blob/master/circle.yml).
    *  For DBs not available on Linux, such as SQL Server, we connect to external instances on services such as [RDS](https://aws.amazon.com/rds/) and pass connection details as environment variables.
