@@ -4,6 +4,11 @@ Follow this guide and you'll have a driver for [Visual FoxPro '98](https://en.wi
 
 *  Add dependencies needed by your driver to [`project.clj`](https://github.com/metabase/metabase/blob/master/project.clj)
    *  If you plan on submitting a PR for you driver, make sure these dependencies are [aGPL](https://github.com/metabase/metabase/blob/master/LICENSE.txt)-compatible
+   *  For drivers that are dependent on a JAR that is *not* distributable under the terms of the aGPL, Metabase provides a workaround in the form of a `plugins/` directory. Metabase automatically adds all JARs in this directory to the classpath *at run time*; take a look at the [Oracle driver](https://github.com/metabase/metabase/blob/master/src/metabase/driver/oracle.clj) and [associated documentation](https://github.com/metabase/metabase/blob/master/docs/administration-guide/databases/oracle.md) to get a sense of how this works and how to implement similar functionality yourself. 
+
+       Please note that including custom JARs inside `plugins/` will not include them in the uberjar when you build it. If you need behavior like this for your own custom builds, consider using a Leiningen plugin like [`lein-localrepo`](https://github.com/kumarshantanu/lein-localrepo). Keep in mind however that drivers requiring local dependencies via `lien-localrepo` aren't something we'd be able to merge into the Metabase itself. See [this GitHub issue](https://github.com/metabase/metabase/issues/3306) for further discussion.
+
+ 
 *  Each Metabase driver is a [record type](http://clojure.org/datatypes) that implements:
    *  [`getName` from `clojure.lang.Named`](https://github.com/clojure/clojure/blob/master/src/jvm/clojure/lang/Named.java#L18)
    *  The [`IDriver` protocol](https://github.com/metabase/metabase/blob/master/src/metabase/driver.clj#L45).
