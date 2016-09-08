@@ -116,6 +116,12 @@ If those tests pass, you get a gold star :star2:, and I will seriously consider 
    *  [SQLite](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/sqlite.clj)
    *  [SQL Server](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/sqlserver.clj)
 
+
+### Other Things To Keep In Mind
+
+Metabase has very strict code quality standards for our backend code. Please take the time to familizarize yourself with
+our [Style Guide](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide) and make sure your code adheres to it before submitting a PR.
+
 ### When You Get Stuck :sob:
 
 Feel free to ask me ([Cam Saül](https://github.com/camsaul)) for help writing your driver or getting the tests set up. :speak_no_evil: :sos:
