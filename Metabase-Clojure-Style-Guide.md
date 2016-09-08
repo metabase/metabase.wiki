@@ -1,12 +1,22 @@
 Follow all recommendations of the [Clojure Style Guide](https://github.com/bbatsov/clojure-style-guide) unless otherwise noted in this document.
 
-#### Dependencies
+#### Table of Contents
+
+*  [Dependencies](#dependencies)
+*  [Namespace Declarations](#namespace-declarations)
+*  [Variable Names & Metadata](#variable-names-and-metadata)
+*  [Documentation & Comments](#documentation-and-comments)
+*  [Indentation](#indentation)
+*  [Functions](#functions)
+*  [Record Types & Protocols](#record-types-and-protocols)
+
+#### <a name="dependencies" />Dependencies
 
 1.  <a name="dependencies-should-have-comment" />Dependencies in `project.clj` should have a comment explaining their purpose. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#dependencies-should-have-comment)]</sup>
 
     **Why?** This makes maintaining the dependency list easy and helps us avoid introducing duplicate dependencies. It also helps prevent shady kittens from introducing potentially dangerous dependencies that could cause security vulnerabilities.
 
-#### Namespace Declarations
+#### <a name="namespace-declarations" />Namespace Declarations
 
 1.  <a name="keep-requires-ordered" />Keep namespace `:requires` ordered as follows:
     *  `clojure` imports
@@ -46,7 +56,7 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
 
     **Why?**  Clojure will otherwise not be able to understand the tag in namespaces where the class is not imported (things will work incorrectly).
 
-#### Variable Names & Metadata
+#### <a name="variable-names-and-metadata" />Variable Names & Metadata
 
 1.  <a name="prefer-more-verbose-names" />Prefer longer, more verbose names for functions and variables; avoid abbreviations unless they are well-known and conventional in the Clojure world. `acc`, `i`, `pred`, `coll`, `n`, `s`, `k`, and `f` are examples of well-known conventions; any Clojure developer has seen them before and can tell you what they mean. Avoid unconventional abbreviations like `tbl` and unclear variable names like `xs'`. A good function or variable name should make its purpose immediately clear. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#prefer-more-verbose-names)]</sup>
 
@@ -124,7 +134,7 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
 
     **Why?**  Good editors use this metadata show the expected arguments to a function as you're writing code.
 
-#### Documentation & Comments
+#### <a name="documentation-and-comments" />Documentation & Comments
 
 1.  <a name="public-vars-must-have-a-useful-docstring" />Every public var in Metabase must have a *useful* docstring. A useful docstring should clearly explain the purpose of the function, its inputs and outputs, and anything else that is otherwise not immediately clear. If there are other functions that have similar purposes, explain how the use-cases for this function differ. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#public-vars-must-have-a-useful-docstring)]</sup>
     
@@ -155,7 +165,7 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
     **Why?** It's Lisp convention.
 
 
-#### Functions
+#### <a name="functions" />Functions
 
 1.  <a name="break-up-larger-functions" />Break up larger functions (> 10 lines) whenever possible. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#break-up-larger-functions)]</sup>
 
@@ -209,7 +219,7 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
 
     **Why?** `metabase.util` is used almost everywhere so it's prudent to avoid cluttering it with functions that aren't generally useful. Since so much other code depends on it, it's also prudent to make sure the functions are well-documented and work exactly as described. 
 
-#### Indentation
+#### <a name="indentation" />Indentation
 
 1.  <a name="align-map-values" />Align multiline maps so values are in the same column. Use commas to separate key/value pairs in single-line maps, but not in multiline maps. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#align-map-values)]</sup>
 
@@ -260,7 +270,7 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
 
     **Why?** This enhances readability and is nicer to look at.
 
-#### Record Types & Protocols
+#### <a name="record-types-and-protocols" />Record Types & Protocols
 
 1.  <a name="protocols-should-start-with-i" />Protocol names should be camel-case and start with `I`. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#protocols-should-start-with-i)]</sup>
 
