@@ -101,7 +101,7 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
 1.  <a name="capitalize-variable-names-in-docstrs" />Capitalize the names of input variables to functions in their docstrings.
 
     ```clojure
-        ;; ok
+    ;; ok
     (defn my-inc
       "Increment `x`."
       [x]
@@ -240,7 +240,7 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
 
 
     ```clojure
-        ;; good
+    ;; good
     (let [a   100
           bcd 200]
       ...)
