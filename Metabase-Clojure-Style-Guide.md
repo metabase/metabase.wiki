@@ -98,9 +98,7 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
 
     **Why?** Poorly-named functions are prone to being used in cases where they're inappropriate or avoided in cases when they would be suitable.
 
-1.  <a name="dont-repeat-namespace-alias-in-function-names" />Don't repeat the usual namespace alias in function names <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#dont-repeat-namespace-alias-in-function-names)]</sup>
-
-    Don't repeat the usual alias of the namespace a function belongs to in the name of a function itself.
+1.  <a name="dont-repeat-namespace-alias-in-function-names" />Don't repeat the usual alias of the namespace a function belongs to in the name of a function itself.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#dont-repeat-namespace-alias-in-function-names)]</sup>
 
     ```clojure
     (ns metabase.config)
