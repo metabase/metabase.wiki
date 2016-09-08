@@ -98,7 +98,35 @@ Follow all recommendations of the [Clojure Style Guide](https://github.com/bbats
 
     **Why?** Poorly-named functions are prone to being used in cases where they're inappropriate or avoided in cases when they would be suitable.
 
-1.  <a name="capitalize-variable-names-in-docstrs" />Capitalize the names of input variables to functions in their docstrings.
+1.  <a name="dont-repeat-namespace-alias-in-function-names" />Don't repeat the usual namespace alias in function names <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#dont-repeat-namespace-alias-in-function-names)]</sup>
+
+    Don't repeat the usual alias of the namespace a function belongs to in the name of a function itself.
+
+    ```clojure
+    (ns metabase.config)
+
+    ;; bad
+    (defn config-is-dev? [] ...)
+
+    ;; good
+    (defn is-dev? [] ...)
+    ```
+
+    **Why?** It's obvious that `is-dev?` in the example above is referring to dev, because it's in the `config` namespace. It's also needlessly noisy when using the function in another namespace:
+
+    ```clojure
+    ;; bad
+    (when (config/config-is-dev?)
+      ...)
+
+    ;; good
+    (when (config/is-dev?)
+      ...)
+    ```
+
+    In some cases, following this rule will require you to use a `(:refer-clojure :exclude [...])` form in your namespace declaration. This is acceptable, and should be taken as a sign that you're following this rule correctly.
+
+1.  <a name="capitalize-variable-names-in-docstrs" />Capitalize the names of input variables to functions in their docstrings. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#capitalize-variable-names-in-docstrs)]</sup>
 
     ```clojure
     ;; ok
