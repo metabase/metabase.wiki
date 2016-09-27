@@ -135,7 +135,7 @@ Metabase has very strict code quality standards for the backend codebase. The gu
       [x]
       (inc c))
     
-    ;; preferrable
+    ;; preferable
     (defn my-inc
       "Increment X."
       [x]
@@ -161,6 +161,10 @@ Metabase has very strict code quality standards for the backend codebase. The gu
    ```
 
     **Why?**  Good editors use this metadata show the expected arguments to a function as you're writing code.
+
+1.  <a name="try-to-avoid-using-declare" />Try to organize namespaces in such a way that you don't need to use `declare`. This usually means putting the public portion of a namespace near the end of a file. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#try-to-avoid-using-declare)]</sup>
+
+    **Why?** Avoiding `declare` when unnecessary forces us to read and write code in a consistent manner, that is, from top to bottom. When code is written in this consistent order we can safely assume referenced functions sit somewhere above their reference in the namespace; this makes the code easier to navigate.
 
 #### <a name="documentation-and-comments" />Documentation & Comments
 
