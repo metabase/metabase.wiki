@@ -33,16 +33,32 @@ Follow this guide and you'll have a driver for [Visual FoxPro '98](https://en.wi
 
 ```clojure
 (ns metabase.driver.foxpro98
+  "FoxPro '98 driver."
   (:require [metabase.driver :as driver]
-            [metabase.util :as u))
+            [metabase.util :as u]))
 
 (defrecord FoxPro98Driver []
   clojure.lang.Named
-  (getName [_] "FoxPro 98"))
+  (getName [_] "FoxPro '98"))
 
 (u/strict-extend FoxPro98Driver
-   (merge driver/IDriverDefaultsMixin
-          { ... (method implementations go here) ... }))
+  driver/IDriver
+  (merge driver/IDriverDefaultsMixin
+          {:can-connect?          (constantly true)
+           :describe-database     (fn [_ database]
+                                    {:tables #{{:name "table", :schema nil}}})
+           :describe-table        (fn [_ _ table]
+                                    {:name "table"
+                                     :schema nil
+                                     :fields #{{:name "field", :base-type :type/Text}}})
+           :field-values-lazy-seq (constantly [])
+           :details-fields        (constantly [{:name         "meaning-of-life"
+                                                :display-name "The Meaning of Life"
+                                                :default      "42"}])
+           :mbql->native          (fn [_ query] query)
+           :execute-query         (fn [_ query]
+                                    {:columns [:field]
+                                     :rows    [[(:meaning-of-life (:details (:database query)))]]})}))
 
 (driver/register-driver! :foxpro98 (FoxPro98Driver.))
 ```
