@@ -1,4 +1,4 @@
-This guide should help answer some FAQs about using the Metabase REST API. Feel free to open an issue if you have any questions about using the REST API that aren't covered by this document.
+This guide should help answer some FAQs about using the Metabase REST API. Feel free to open an issue if you have any questions about using the REST API that aren't covered by this guide.
 
 # The Basics
 
