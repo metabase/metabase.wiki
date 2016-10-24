@@ -44,7 +44,7 @@ Some things to keep in mind:
 
 ### Admin Status
 
-Some endpoints also require that the user be an Admin. In some places in our codebase we instead use the term *superuser*, but it means the same thing. Endpoints that require superuser status generally say so in their documentation and will return a 403 (Forbidden) if the current user doesn't have superuser status.
+Some endpoints also require that the user be an admin. In some places in our codebase we instead use the term *superuser*, but it means the same thing. Endpoints that require superuser status generally say so in their documentation and will return a 403 (Forbidden) if the current user doesn't have superuser status.
 
 ### Permissions
 
