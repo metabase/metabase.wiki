@@ -61,3 +61,7 @@ java -jar metabase.jar api-documentation
 ```
 
 This is periodically updated when new versions of Metabase are shipped.
+
+Some things to keep in mind:
+
+*  `PUT` and `POST` endpoints tend to list `body` as one of their parameters; this is a side-effect of the way the documentation is generated, and you can ignore it. Other listed parameters (except for URL parameters like `:id`) should go inside the JSON in the HTTP request body.
