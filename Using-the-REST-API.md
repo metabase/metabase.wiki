@@ -18,7 +18,7 @@ curl -X GET \
 Some things to keep in mind:
 
 *  The Metabase API only supports JSON; all responses are returned as JSON, and request bodies must be JSON. As such, you'll want to pass the `Content-Type: application/json` header with all of your requests.
-*  For simplicity, our examples use `curl`. You'll definitely want to write some helper functions and use something a little more sophisticated.
+*  For simplicity, our examples use `curl`. You'll definitely want to write some helper functions and use something a little more sophisticated. JSON requests can become quite complex, and it's error prone to try to write them out on the command line.
 *  It's extremely helpful to use the Inspector feature of your browser with the Metabase web interface to look at the requests and responses it makes. If something isn't clear in the documentation, take a look at how Metabase itself uses the endpoint. Similarly, the Inspector can help you determine the right endpoint to use for a given task.
 
 # Authorizing
