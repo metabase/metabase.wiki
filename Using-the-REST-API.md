@@ -19,6 +19,7 @@ Some things to keep in mind:
 
 *  The Metabase API only supports JSON; all responses are returned as JSON, and request bodies must be JSON. As such, you'll want to pass the `Content-Type: application/json` header with all of your requests.
 *  For simplicity, our examples use `curl`. You'll definitely want to write some helper functions and use something a little more sophisticated.
+*  It's extremely helpful to use the Inspector feature of your browser with the Metabase web interface to look at the requests and responses it makes. If something isn't clear in the documentation, take a look at how Metabase itself uses the endpoint. Similarly, the Inspector can help you determine the right endpoint to use for a given task.
 
 # Authorizing
 
@@ -65,3 +66,7 @@ This is periodically updated when new versions of Metabase are shipped.
 Some things to keep in mind:
 
 *  `PUT` and `POST` endpoints tend to list `body` as one of their parameters; this is a side-effect of the way the documentation is generated, and you can ignore it. Other listed parameters (except for URL parameters like `:id`) should go inside the JSON in the HTTP request body.
+
+# Running Custom Queries
+
+Queries are written in our custom JSON-based query language, MBQL. You can view the reference [here](https://github.com/metabase/metabase/wiki/Query-Language-%2798). Before trying to run your own MBQL queries, you should familiarize yourself with how they look by constructing a few queries in Metabase and using the Web inspector to see how the request bodies map to them.
