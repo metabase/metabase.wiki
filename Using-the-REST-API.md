@@ -2,7 +2,7 @@ This guide should help answer some FAQs about using the Metabase REST API. Feel 
 
 # The Basics
 
-As Metabase is a pre-1.0 product, the REST API is subject to change between releases without notice. Generally, existing API endpoints are changed infrequently, and removed rarely; you should still however expect things to break occasionally and be prepared to make changes when upgrading to a new version of Metabase.
+**DISCLAIMER: As Metabase is a pre-1.0 product, the REST API is subject to change between releases without notice. Generally, existing API endpoints are changed infrequently, and removed rarely; you should still however expect things to break occasionally and be prepared to make changes when upgrading to a new version of Metabase.**
 
 An API request generally looks something like:
 
