@@ -100,6 +100,14 @@ Metabase has very strict code quality standards for the backend codebase. The gu
 
     **Why?** Poorly-named functions are prone to being used in cases where they're inappropriate or avoided in cases when they would be suitable.
 
+1.  <a name="pure-function-names-should-be-nouns" />Pure function names should be nouns describing the value they return. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#pure-function-names-should-be-nouns)]</sup>
+
+    For example, a function to compute a user's age based on their birthdate should be called `age`, not `calculate-age` or `get-age`.
+
+    **Why?** A pure function is one which can be replaced with its value without affecting the result, so the name should reflect that.
+
+    (Recommended reading: https://stuartsierra.com/2016/01/09/how-to-name-clojure-functions)
+
 1.  <a name="dont-repeat-namespace-alias-in-function-names" />Don't repeat the usual alias of the namespace a function belongs to in the name of a function itself. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#dont-repeat-namespace-alias-in-function-names)]</sup>
 
     ```clojure
