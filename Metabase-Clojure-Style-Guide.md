@@ -1,6 +1,6 @@
 #### Introduction
 
-Metabase has very strict code quality standards for the backend codebase. The guidelines below are *additional* guidelines on top of the [Clojure Style Guide](https://github.com/bbatsov/clojure-style-guide). Be sure to follow all of the guidelines in that style guide as well unless otherwise noted in this document.
+Metabase has very strict code quality standards for the backend codebase; [open-source code has a long life](https://erikbern.com/2016/12/05/the-half-life-of-code.html) so a bit of extra polish is worth it. The guidelines below are *additional* guidelines on top of the [Clojure Style Guide](https://github.com/bbatsov/clojure-style-guide). Be sure to follow all of the guidelines in that style guide as well unless otherwise noted in this document.
 
 #### Table of Contents
 
