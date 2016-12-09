@@ -138,6 +138,8 @@ If those tests pass, you get a gold star :star2:, and I will seriously consider 
 Metabase has very strict code quality standards for our backend code. Please take the time to familizarize yourself with
 our [Style Guide](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide) and make sure your code adheres to it before submitting a PR.
 
+Keep in mind that Metabase in distributed under [the aGPL](https://github.com/metabase/metabase/blob/master/LICENSE.txt), and you may be required to publish the source code to any changes you make to it; refer to the text of the aGPL for more details.
+
 ### When You Get Stuck :sob:
 
 Feel free to ask me ([Cam Saül](https://github.com/camsaul)) for help writing your driver or getting the tests set up. :speak_no_evil: :sos:
@@ -145,3 +147,8 @@ Feel free to ask me ([Cam Saül](https://github.com/camsaul)) for help writing y
 ### Other Ways to Help
 
 You don't have to write a Metabase driver yourself to help one get delivered. If you can help us find a good Java/Clojure library as a starting point (JDBC for SQL drivers) and help us figure out how to test against the DB on Circle, you've saved us a few hours of research. :+1:
+
+### Shipping a Driver as a Plugin JAR
+
+If you (or we) don't want to to merge your driver into Metabase proper, you can package the driver namespaces up as a separate JAR. Metabase automatically adds any JARs it finds in `MB_PLUGINS_DIR` to the classpath when it launches. `MB_PLUGINS_DIR` defaults to `plugins/` in the same directory as the Metabase JAR.
+
