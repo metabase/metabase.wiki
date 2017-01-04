@@ -41,6 +41,8 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
 1.  <a name="require-namespaces-you-use" />Make sure to `:require` any namespace whose functions you refer to, e.g. don't use `clojure.pprint/pprint` without requiring its namespace. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#require-namespaces-you-use)]</sup>
 
+In general, avoid using fully-qualified namespaces rather than an alias so it is clear the namespace has been required without needing to refer to the `ns` declaration.
+
     **Why?** Using an external function without requiring its namespace means it becomes implicitly dependent on some *other* namespace requiring (i.e., loading) it. If *nobody* requires `clojure.pprint`, calls like `clojure.pprint/pprint` will cause an Exception.
 
 1.  <a name="keep-imports-ordered" />Keep namespace `:imports` ordered as follows: <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-imports-ordered)]</sup>
