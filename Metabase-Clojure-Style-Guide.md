@@ -273,6 +273,12 @@ Metabase has very strict code quality standards for the backend codebase; [open-
     ;; bad
     {:a 100
      :bcd 200}
+
+    ;; good
+    {:a 100, :bcd 200}
+
+    ;; bad
+    {:a 100 :bcd 200}
    ```
 
     **Why?** This makes reading maps faster, and looks much nicer. Remember, code is read many more times than it is written.   
