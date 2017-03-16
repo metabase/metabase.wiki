@@ -355,11 +355,11 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
     In your REPL, check for them by calling 
 
-   ```clojure
-   (set! *warn-on-reflection* true)
-   ``` 
+    ```clojure
+    (set! *warn-on-reflection* true)
+    ``` 
 
-    **Why?** Reflection causes performance issues, and fixing it is an easy win.
+     **Why?** Reflection causes performance issues, and fixing it is an easy win.
 
 
 1.  <a name="use-drop-first-arg" />Use `u/drop-first-arg` when appropriate for functions in implementation maps. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#use-drop-first-arg)]</sup>
