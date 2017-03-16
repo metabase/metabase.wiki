@@ -166,11 +166,11 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
 1.  <a name="tag-variables-with-arglists" />Tag variables with `:arglists` metadata if they are functions but wouldn't otherwise have it, such as when using `def` to define `partial` functions or function compositions. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#tag-variables-with-arglists)]</sup> e.g.
 
-   ```clojure
-   (def ^{:arglists '([n])} plus-one (partial + 1))
-   ```
+    ```clojure
+    (def ^{:arglists '([n])} plus-one (partial + 1))
+    ```
 
-    **Why?**  Good editors use this metadata show the expected arguments to a function as you're writing code.
+     **Why?**  Good editors use this metadata show the expected arguments to a function as you're writing code.
 
 1.  <a name="try-to-avoid-using-declare" />Try to organize namespaces in such a way that you don't need to use `declare`. This usually means putting the public portion of a namespace near the end of a file. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#try-to-avoid-using-declare)]</sup>
 
