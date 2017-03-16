@@ -279,7 +279,7 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
     ;; bad
     {:a 100 :bcd 200}
-   ```
+    ```
 
     **Why?** This makes reading maps faster, and looks much nicer. Remember, code is read many more times than it is written.   
 
@@ -314,7 +314,7 @@ Metabase has very strict code quality standards for the backend codebase; [open-
     (def ^:private ^:const outer-clause #"\[\[.*?\]\]")
     (def ^:private ^:const outer-clause-prefix #"^\[\[(.*?)\s.*\]\]$")
     (def ^:private ^:const incomplete-outer-clause #"\[\[.*?\{\{.*?\}\}.*?\]\]")
-   ```
+    ```
 
     **Why?** This enhances readability and is nicer to look at.
 
