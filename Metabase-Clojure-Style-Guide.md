@@ -37,6 +37,7 @@ Metabase has very strict code quality standards for the backend codebase; [open-
    (:require [metabase.util :as u])
    ```
 
+
     **Why?** If we are consistent with our namespace aliases, people won't need to refer to the namespace declaration to determine what namespace an alias is for.
 
 1.  <a name="require-namespaces-you-use" />Make sure to `:require` any namespace whose functions you refer to, e.g. don't use `clojure.pprint/pprint` without requiring its namespace. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#require-namespaces-you-use)]</sup>
