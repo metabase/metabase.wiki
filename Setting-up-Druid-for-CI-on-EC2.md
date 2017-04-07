@@ -96,7 +96,7 @@ You can also refer to the [Druid Quickstart Guide](http://druid.io/docs/0.9.2/tu
 You can run tests like 
 
 ```bash
-ENGINES=druid \
+ENGINES=h2,druid \
   MB_DRUID_PORT=8082 \
   MB_DRUID_HOST=http://ec2-52-90-109-199.compute-1.amazonaws.com \
   lein test
