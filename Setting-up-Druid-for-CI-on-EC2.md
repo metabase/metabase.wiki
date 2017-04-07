@@ -86,6 +86,7 @@ You can also refer to the [Druid Quickstart Guide](http://druid.io/docs/0.9.2/tu
 1.  Keep an eye on `<host>:8082/druid/v2/datasources`. (e.g. `http://ec2-52-90-109-199.compute-1.amazonaws.com:8082/druid/v2/datasources`)
     This endpoint will return an empty array until the broker knows about the newly ingested segments. When it returns an array with the string `"checkins"` you're ready to run the tests.
 1.  Kill the `overlord` and `middleManager` processes once the data has finished loading.
+    Find the PIDs with `ps -aux` and kill them with `kill <pid>`
 
 ## Running Tests
 
