@@ -64,11 +64,15 @@ Instance should be at least a large (8GB of RAM and 2 vCPUs) because those are t
     ```
 1.  Launch Druid Indexing Task
     ```clojure
-    (run-indexing-task <remote-host> :base-dir <dir-where-you-uploaded-file>, :filename <file>)
+    (run-indexing-task <remote-host> 
+      :base-dir <dir-where-you-uploaded-file>
+      :filename <file>)
     ```
     e.g.
     ```clojure
-    (run-indexing-task "http://ec2-52-90-109-199.compute-1.amazonaws.com", :base-dir "/home/ec2-user", :filename "checkins.json")
+    (run-indexing-task "http://ec2-52-90-109-199.compute-1.amazonaws.com"
+      :base-dir "/home/ec2-user"
+      :filename "checkins.json")
     ```
     The task will keep you apprised of its progress until it completes (takes 1-2 minutes)
     You can also keep an eye on things @ `<host>:8090/console.html`
