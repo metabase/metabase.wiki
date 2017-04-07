@@ -91,6 +91,8 @@ You can also refer to the [Druid Quickstart Guide](http://druid.io/docs/0.9.2/tu
     kill <pid>              # then kill the process
     ```
 
+    Check and make sure the other 3 nodes are still running after doing that 😻 
+
 ## Running Tests
 
 You can run tests like 
