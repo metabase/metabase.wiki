@@ -39,6 +39,10 @@ Instance should be at least a large (8GB of RAM and 2 vCPUs) because those are t
     mv druid-<version> druid
     rm druid-<version>-bin.tar.gz 
     ```
+1.  Create a temp directory for Druid
+    ```bash
+    mkdir druid/var/tmp
+    ```
 1.  Launch Druid Processes
     ```bash
     cd druid
