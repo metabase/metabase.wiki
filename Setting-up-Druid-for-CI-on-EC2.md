@@ -45,7 +45,9 @@ You can also refer to the [Druid Quickstart Guide](http://druid.io/docs/0.9.2/tu
     ```bash
     mkdir druid/var/tmp
     ```
-1.  Edit the historical node config file so it will run with enough memory. Edit `druid/conf-quickstart/druid/historical/jvm.config` and bump the `-Xmx` setting to `4g` or so
+1.  Edit the historical node config file so it will run with enough memory. 
+    
+    Edit `druid/conf-quickstart/druid/historical/jvm.config` and bump the `-Xmx` setting to `4g` or so
 1.  Launch Druid Processes
     ```bash
     cd druid
