@@ -1,4 +1,4 @@
-Follow the steps in each section below to get Druid up and running.
+Unfortunately the process of loading test data onto an external server for CI purposes is a little involved. Follow the steps in each section below to get Druid up and running.
 
 ## Launch an EC2 instance
 
