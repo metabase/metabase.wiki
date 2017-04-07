@@ -14,7 +14,6 @@ Instance should be at least a large (8GB of RAM and 2 vCPUs) because those are t
     mv zookeeper-<version> zookeeper
     rm zookeeper-<version>.tar.gz
     ```
-1.  Edit the historical node config file so it will run with enough memory. Edit `druid/conf-quickstart/druid/historical/jvm.config` and bump the `-Xmx` setting to `6g` or so
 1.  Create `zookeeper/conf/zoo.cfg` -- see the [Getting Started Guide](http://zookeeper.apache.org/doc/r3.4.6/zookeeperStarted.html) for more details. The following config should be fine:
     ```cfg
     tickTime=2000
@@ -46,6 +45,7 @@ You can also refer to the [Druid Quickstart Guide](http://druid.io/docs/0.9.2/tu
     ```bash
     mkdir druid/var/tmp
     ```
+1.  Edit the historical node config file so it will run with enough memory. Edit `druid/conf-quickstart/druid/historical/jvm.config` and bump the `-Xmx` setting to `4g` or so
 1.  Launch Druid Processes
     ```bash
     cd druid
