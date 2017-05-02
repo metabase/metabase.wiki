@@ -20,12 +20,7 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
 #### <a name="namespace-declarations" />Namespace Declarations
 
-1.  <a name="keep-requires-ordered" />Keep namespace `:requires` ordered as follows: <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-requires-ordered)]</sup>
-    *  `clojure` imports
-    *  3rd-party imports
-    *  `metabase` imports
-
-    `:requires` in each group should be ordered alphabetically. 
+1.  <a name="keep-requires-ordered" />Keep namespace `:requires` ordered alphabetically: <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-requires-ordered)]</sup>
 
     **Why?** This makes reading and editing the `:require` declaration easier and faster for everyone involved, and prevents duplicate `:requires`.
 
@@ -45,13 +40,7 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
     **Why?** Using an external function without requiring its namespace means it becomes implicitly dependent on some *other* namespace requiring (i.e., loading) it. If *nobody* requires `clojure.pprint`, calls like `clojure.pprint/pprint` will cause an Exception.
 
-1.  <a name="keep-imports-ordered" />Keep namespace `:imports` ordered as follows: <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-imports-ordered)]</sup>
-    *  `java` imports
-    *  `clojure` imports
-    *  3rd-party imports
-    *  `metabase` imports
-
-    As with `:requires`, keep each group ordered alphabetically. 
+1.  <a name="keep-imports-ordered" />Keep namespace `:imports` ordered alphabetically: <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-imports-ordered)]</sup>
 
     **Why?** This makes reading and editing the `:import` declaration easier and faster for everyone involved, and prevents duplicate imports.
 
