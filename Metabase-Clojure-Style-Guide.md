@@ -125,26 +125,6 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
     In some cases, following this rule will require you to use a `(:refer-clojure :exclude [...])` form in your namespace declaration. This is acceptable, and should be taken as a sign that you're following this rule correctly.
 
-1.  <a name="capitalize-variable-names-in-docstrs" />Capitalize the names of input variables to functions in their docstrings. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#capitalize-variable-names-in-docstrs)]</sup>
-
-    ```clojure
-    ;; ok
-    (defn my-inc
-      "Increment `x`."
-      [x]
-      (inc c))
-    
-    ;; preferable
-    (defn my-inc
-      "Increment X."
-      [x]
-      (inc c))
-    ```
-
-    **Why?** This is the convention in other Lisp dialects, such as Emacs Lisp, and makes it easier to spot discussion of a function's input, and differentiate it from discussion of external variables, which would also end up in backticks. Also, [Cam Saül](https://github.com/camsaul) has Emacs setup to nicely highlight variables in docstrings.
-
-    ![screen shot 2016-06-08 at 6 53 39 pm](https://cloud.githubusercontent.com/assets/1455846/15916755/b94bc85e-2daa-11e6-8c90-94dbd020209a.png)
-
 1.  <a name="make-things-private" />Make everything `^:private` unless it is used elsewhere. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#make-things-private)]</sup>
 
     **Why?** It's much easier to read and refactor code when you know its scope is limited to the current namespace.
@@ -252,45 +232,7 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
 #### <a name="indentation" />Indentation
 
-1.  <a name="align-map-values" />Align multiline maps so values are in the same column. Use commas to separate key/value pairs in single-line maps, but not in multiline maps. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#align-map-values)]</sup>
-
-    ```clojure
-    ;; good
-    {:a   100
-     :bcd 200}
-    
-    ;; bad
-    {:a 100
-     :bcd 200}
-
-    ;; good
-    {:a 100, :bcd 200}
-
-    ;; bad
-    {:a 100 :bcd 200}
-    ```
-
-    **Why?** This makes reading maps faster, and looks much nicer. Remember, code is read many more times than it is written.   
-
-
-1.  <a name="align-let-values" />Align values in `let` declarations or `for` constructs. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#align-let-values)]</sup>
-
-
-    ```clojure
-    ;; good
-    (let [a   100
-          bcd 200]
-      ...)
-    
-    ;; bad
-    (let [a 100
-          bcd 200]
-      ...)
-    ```
-    
-    **Why?** This makes them easier to read and is much nicer to look at.
-
-1.  <a name="align-single-line-vars" />Align the values in consecutive single-line var declarations. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#align-single-line-vars)]</sup>
+1.  <a name="align-single-line-vars" />Align the values in consecutive single-line var declarations when they're of ther same type or for the same purpose. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#align-single-line-vars)]</sup>
 
 
     ```clojure
