@@ -161,7 +161,7 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
 1.  <a name="make-sure-to-update-comments" />Make sure to update comments and docstrings when you change the code they describe. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#make-sure-to-update-comments)]</sup>
 
-   **Why?** Comments and docstrings are only useful if they're up-to-date.
+    **Why?** Comments and docstrings are only useful if they're up-to-date.
 
 1.  <a name="comment-semicolon-conventions" />Comments that are on a line by themselves should start with two semicolons, unless they denote a new section of code, in which case they should start with three; comments on the same line as code should start with a single semicolon. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#comment-semicolon-conventions)]</sup>
 
