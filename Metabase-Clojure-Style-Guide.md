@@ -133,6 +133,8 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
     **Why?** The compiler can inline constants, improving performance; it also reinforces the purpose of a variable.
 
+    **NOTE**: Be careful not to use const in places where the value captures some information about the environment or other settings at application launch, for example system properties. *Anything marked `^:const` will be evaluated and fixed during compilation (e.g., creation of an uberjar).* For example, a variable containing the OS type should *not* be marked `^:const` -- it will be hardcoded to whatever OS the uberjar was compiled on, and won't change when that JAR is ran on a system with a different OS.
+
 1.  <a name="tag-variables-with-arglists" />Tag variables with `:arglists` metadata if they are functions but wouldn't otherwise have it, such as when using `def` to define `partial` functions or function compositions. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#tag-variables-with-arglists)]</sup> e.g.
 
     ```clojure
