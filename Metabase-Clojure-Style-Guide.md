@@ -173,7 +173,14 @@ Metabase has very strict code quality standards for the backend codebase; [open-
       (f (f x))) ; should we make this configurable somehow?
     ```
 
-    **Why?** It's Lisp convention.
+    **Why?** It's Lisp convention. 
+
+    **EDIT**: It appears [this is now covered in the Clojure Style Guide](https://github.com/bbatsov/clojure-style-guide#comments).
+
+    For more discussion, see:
+
+    *  [Emacs Lisp Comment Tips](https://www.gnu.org/software/emacs/manual/html_node/elisp/Comment-Tips.html)
+    *  [Discussion on Clojure semicolon conventions on Stack Overflow](https://stackoverflow.com/a/5084990/1198455)
 
 
 #### <a name="functions" />Functions
