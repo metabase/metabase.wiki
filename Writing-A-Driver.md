@@ -93,7 +93,7 @@ Slow down, cowboy. :horse_racing::boot: You need to make sure your driver is wel
 ### Driver Test Basics :fire:
 
 *  Our tests automatically create and destroy a medley of databases and will test against your driver automatically.
-*  Your driver needs to extend the [`IDriverTestExtensions` protocol](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/interface.clj#L62) to define how to create and destroy databases, and add data to them.
+*  Your driver needs to extend the [`IDriverTestExtensions` protocol](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/interface.clj#L90) to define how to create and destroy databases, and add data to them.
 *  These extensions should go in a namespace of the form:
 
    ```clojure
