@@ -121,7 +121,7 @@ If those tests pass, you get a gold star :star2:, and I will seriously consider 
 
 *  [MongoDB](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/mongo.clj)
 *  [Druid](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/druid.clj)
-*  **SQL Drivers** As above, a mixin exists that implements most of the methods for you. SQL drivers that implement the [`IGenericSQLDatasetLoader` protocol](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/generic_sql.clj) can use the `metabase.test.data.generic-sql/IDriverTestExtensionsMixin`. :microphone:
+*  **SQL Drivers** As above, a mixin exists that implements most of the methods for you. SQL drivers that implement the [`IGenericSQLTestExtensions` protocol](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/generic_sql.clj) can use the `metabase.test.data.generic-sql/IDriverTestExtensionsMixin`. :microphone:
    *  [BigQuery](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/bigquery.clj)
    *  [Crate](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/crate.clj)
    *  [H2](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/h2.clj)
