@@ -23,12 +23,12 @@ Some things to keep in mind:
 
 # Authorizing
 
-Requests require a *session token*, which be obtained by calling `POST /api/session` with a user's username (the email associated with that user's account) and password:
+Requests require a *session token*, which be obtained by calling `POST /api/session` with a user's email and password:
 
 ```bash
 curl -X POST \
   -H "Content-Type: application/json" \
-  -d '{"username": "cam@metabase.com", "password": "myPassword"}' \
+  -d '{"email": "cam@metabase.com", "password": "myPassword"}' \
   http://localhost:3000/api/session 
 
 # -> {"id":"38f4939c-ad7f-4cbe-ae54-30946daf8593"}
