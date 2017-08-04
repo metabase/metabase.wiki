@@ -61,11 +61,11 @@ export const fetchDatabases = createThunkAction(FETCH_DATABASES, function() {
 ```
 
 ### Things to note:
-You’re returning an async function. This will be called for to reference the action's “payload” in the reducer
-We try to use a Metabase service to do rest calls. To add a new endpoint, just put in a new line in https://github.com/metabase/metabase/blob/master/frontend/src/metabase/services.js
+- You’re returning an async function. Its final return value will result being the action's “payload” in the reducer
+- We try to use a Metabase service to do rest calls. To add a new endpoint, just put in a new line in https://github.com/metabase/metabase/blob/master/frontend/src/metabase/services.js
 
 ## Reducers
-A reducer is a function accepts a state object an action and returns the new state. In the codebase, however, we use the handleActions helper that takes a map of actions to functions that accept state+payload and return a state. 
+A reducer is a function accepts a state object an action and returns the new state. In the codebase, however, we use the `handleActions` helper that takes a map of actions to functions that accept state+payload and return a state. 
 
 So continuing the fetchDatabases example, see https://github.com/metabase/metabase/blob/master/frontend/src/metabase/admin/databases/database.js#L163
 
@@ -87,13 +87,11 @@ Here the FETCH_DATABASES reducer just takes the list of databases we saw above, 
 5. Decide how you want to store the results, or modify state according to what the api call does
 6. Write a reducer that returns a new state accordingly.
 
-
-
 # React:
-React is a shitshow tirefire that I only half understand, but just to continue the example above, let’s pretend you want to create a view for the results of the api endpoint
+To continue the example above, let’s pretend you want to create a view for the results of the api endpoint:
 
 ## Routes.jsx
-Is a component that comprises the entire frontend routing table for the site. 
+Is a component that comprises the entire frontend url routing table for the site. 
 
 ## Containers and Components
 We typically create a react component that is responsible for fetching any data, updating it, etc and passing in this into a second component that only deals with visualization. The former tends to be referred to as a Container, and the later a Component. You might also hear SmartComponent and DumbComponent respectively.
@@ -115,11 +113,11 @@ This is then used to connect the overall app in the final line of most component
 ```
 export default connect(mapStateToProps, mapDispatchToProps)(TroubleshootingApp)
 ```
-You might also see @connect used. 
+You might also see @connect used which is syntactic sugar (ES6 decorator) for using methods like `connect` with ES6 classes. 
 
 Within the component, the two things you want to know about:
-the point of a component is to take what is in its props and poop out some JSX/HTML. the render() function is where that happens. Insert as much wack ass PHP style JSX as you like there.
-before a component is considered ready to roll, the function `componentWillMount`. is called. put anything you want to load in there.
+- the point of a component is to take what is in its props and poop out some JSX/HTML. the `render()` function is where that happens. Insert as much wack ass PHP style JSX as you like there.
+- before a component is considered ready to roll, the function `componentWillMount` is called. put anything you want to load in there.
 
 After you’ve done the above steps a few times and are stuck on debugging or need to know more, read:
 https://facebook.github.io/react/docs and http://redux.js.org/
