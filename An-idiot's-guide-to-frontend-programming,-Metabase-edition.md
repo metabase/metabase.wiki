@@ -61,8 +61,8 @@ export const fetchDatabases = createThunkAction(FETCH_DATABASES, function() {
 ```
 
 ### Things to note:
-- You’re returning an async function. Its final return value will result being the action's “payload” in the reducer
-- We try to use a Metabase service to do rest calls. To add a new endpoint, just put in a new line in https://github.com/metabase/metabase/blob/master/frontend/src/metabase/services.js
+- You’re returning an async function. It will be invoked in the scaffolding that surrounds reducers to provide the action's “payload” when the reducer is called.
+- We try to use a Metabase service to do REST calls. To add a new endpoint, just put in a new line in https://github.com/metabase/metabase/blob/master/frontend/src/metabase/services.js
 
 ## Reducers
 A reducer is a function accepts a state object an action and returns the new state. In the codebase, however, we use the `handleActions` helper that takes a map of actions to functions that accept state+payload and return a state. 
@@ -88,7 +88,7 @@ Here the FETCH_DATABASES reducer just takes the list of databases we saw above, 
 6. Write a reducer that returns a new state accordingly.
 
 # React:
-To continue the example above, let’s pretend you want to create a view for the results of the api endpoint:
+React is a [tirefire](https://github.com/tlrobinson/tirefire.js) that I only half understand, but just to continue the example above, let’s pretend you want to create a view for the results of the api endpoint:
 
 ## Routes.jsx
 Is a component that comprises the entire frontend url routing table for the site. 
