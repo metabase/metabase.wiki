@@ -27,7 +27,7 @@ Instance should be at least a large (8GB of RAM and 2 vCPUs) because those are t
     ```
     If Zookeeper fails to start for some reason, debug it by starting with:
     ```bash
-    zookeeper/bin/zkServer.sh start-foreground`
+    zookeeper/bin/zkServer.sh start-foreground
     ```
 ## Set Up Druid.
 
