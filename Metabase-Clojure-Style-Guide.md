@@ -129,7 +129,7 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
     **Why?** It's much easier to read and refactor code when you know its scope is limited to the current namespace.
 
-1.  <a name="make-things-const" />Make things `^:const` whenever possible. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#make-things-const)]</sup>
+1.  <a name="make-things-const" />Make things `^:const` where possible when they are simple objects like strings or numbers. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#make-things-const)]</sup>
 
     **Why?** The compiler can inline constants, improving performance; it also reinforces the purpose of a variable.
 
