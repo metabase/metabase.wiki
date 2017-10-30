@@ -301,6 +301,8 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
      **Why?** Reflection causes performance issues, and fixing it is an easy win.
 
+    **NOTE** Putting this line in the code while you're working on it is fine, but be careful not to check it in. It will cause Clojure to complain about libraries we depend on, logging dozens of warnings for code outside our project upon launch. We do not want to needlessly alarm users who are not doing Metabase development.
+
 
 1.  <a name="use-drop-first-arg" />Use `u/drop-first-arg` when appropriate for functions in implementation maps. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#use-drop-first-arg)]</sup>
 
