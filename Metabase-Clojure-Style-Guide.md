@@ -8,7 +8,7 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 *  [Namespace Declarations](#namespace-declarations)
 *  [Variable Names & Metadata](#variable-names-and-metadata)
 *  [Documentation & Comments](#documentation-and-comments)
-*  [Indentation](#indentation)
+*  [Indentation & Line Width](#indentation)
 *  [Functions](#functions)
 *  [Record Types & Protocols](#record-types-and-protocols)
 
@@ -257,6 +257,10 @@ Metabase has very strict code quality standards for the backend codebase; [open-
     ```
 
     **Why?** This enhances readability and is nicer to look at.
+
+1. <a name="keep-lines-to-118-chars" />Try to keep lines 118 characters wide or less.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-lines-to-120-chars)]</sup>
+
+    **Why?** Doing so makes code easier to read in PRs and in the browser in GitHub, and makes editing it easy even on computers with very small screens. GitHub seems to cut off all lines that are over 119 characters, so keeping lines to 118 or less gives us one extra character just to be safe. 
 
 #### <a name="record-types-and-protocols" />Record Types & Protocols
 
