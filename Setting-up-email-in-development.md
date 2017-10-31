@@ -14,12 +14,12 @@ sudo python -m smtpd -n -c DebuggingServer localhost:25
 
 Then, if you navigate to http://localhost:3000/admin/settings/email you can enter the following info
 
-SMTP host: localhost
-Port: 1025 (or 25 if you took the sudo route)
-Security: None
-Username: Leave blank
-Password: Leave blank
-From address: test@local.host (or whatever you want)
+- SMTP host: localhost
+- Port: 1025 (or 25 if you took the sudo route)
+- Security: None
+- Username: Leave blank
+- Password: Leave blank
+- From address: test@local.host (or whatever you want)
 
 Emails sent from Metabase will now appear in the console where you ran the command.
 
