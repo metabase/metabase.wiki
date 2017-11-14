@@ -55,4 +55,28 @@ const stringsToTranslate = [
 
 One subtle but important thing to note is that in the conversion we're no longer using `'` and instead we're using es2015 template literals (`).  
 
+In certain cases where more complex JSX nesting is occurring things work similarly but with a couple important caveats.
+
+Take the following example:
+
+```jsx
+render () {
+  return (
+    <div><strong>{this.props.name}</strong> has a cool <b>accented</b> name.</div>
+  )
+}
+```
+
+Because of the nested <strong> and <b> tags we can't use just `t` cause those would be interpreted as plain text and not the actual JSX markup that they are.
+
+In this case we can use `jt` to take the extra markup into account.
+
+```jsx
+render () {
+  return (
+    <div>${ jt`${<strong>{this.props.name}</strong>} has a cool ${<b>t`accented`</b>} name.` }</div>
+  )
+}
+```
+
 That's all there is to it. Thanks for being interested in contributing to Metabase. If you need further guidance we recommend you look at existing translated components in the source code for examples.
