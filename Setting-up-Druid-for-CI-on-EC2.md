@@ -105,3 +105,21 @@ ENGINES=h2,druid \
   MB_DRUID_HOST=http://ec2-52-90-109-199.compute-1.amazonaws.com \
   lein test
 ```
+
+## Restarting Druid
+
+If Amazon or somebody else decides to kill the instance you'll want to restart the server. Here's how to do it:
+
+```bash
+# SSH in
+ssh -i /path/to/pemfile.pem ec2-user@ec2-52-90-109-199.compute-1.amazonaws.com
+
+# Restart Zookeeper
+zookeeper/bin/zkServer.sh start
+
+# Restart Druid processes
+cd druid
+java `cat conf-quickstart/druid/historical/jvm.config | xargs` -cp "conf-quickstart/druid/_common:conf-quickstart/druid/historical:lib/*" io.druid.cli.Main server historical > /dev/null &
+java `cat conf-quickstart/druid/broker/jvm.config | xargs` -cp "conf-quickstart/druid/_common:conf-quickstart/druid/broker:lib/*" io.druid.cli.Main server broker > /dev/null &
+java `cat conf-quickstart/druid/coordinator/jvm.config | xargs` -cp "conf-quickstart/druid/_common:conf-quickstart/druid/coordinator:lib/*" io.druid.cli.Main server coordinator > /dev/null &
+```
