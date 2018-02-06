@@ -94,6 +94,7 @@ You can also refer to the [Druid Quickstart Guide](http://druid.io/docs/latest/t
     ```bash
     scp -i druid-creds.pem checkins.json ec2-user@ec2-123-1-2-3.compute-1.amazonaws.com:checkins.json
     ```
+    This will copy the file to `~/ec2-user`. You'll need to copy it to `~/druid`; the easiest way to do this is to SSH in as `ec2-user` in a separate terminal instance and copy it with `sudo`.
 1.  Launch Druid Indexing Task
     ```clojure
     (run-indexing-task <remote-host> 
