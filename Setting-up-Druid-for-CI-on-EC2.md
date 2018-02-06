@@ -2,7 +2,17 @@ Unfortunately the process of loading test data onto an external server for CI pu
 
 ## Launch an EC2 instance
 
-Instance should be at least a large (8GB of RAM and 2 vCPUs) because those are the minimum requirements for Druid. Configure the instance to have ports 8082, 8090, and 22 (for SSH) exposed. Amazon Linux is recommended. Other options can be left as defaults. After the instance is launched, SSH into it and do `sudo yum update` to get latest security patches. Then make a new unprivileged user who will run all the Druid stuff and switch to that account.
+Instance should be at least a large (8GB of RAM and 2 vCPUs) because those are the minimum requirements for Druid. Configure the instance to have ports 8082, 8090, and 22 (for SSH) exposed. Amazon Linux is recommended. Other options can be left as defaults. After the instance is launched, SSH into it and do `sudo yum update` to get latest security patches.
+
+## Make a new unprivileged user
+
+Make a new unprivileged user who will run all the Druid stuff and switch to that account.
+
+```bash
+sudo useradd druid
+sudo passwd druid <some-complicated-random-password>
+su druid
+```
 
 ## Set Up Zookeeper
 
@@ -17,7 +27,7 @@ Instance should be at least a large (8GB of RAM and 2 vCPUs) because those are t
 1.  Create `zookeeper/conf/zoo.cfg` -- see the [Getting Started Guide](http://zookeeper.apache.org/doc/r3.4.6/zookeeperStarted.html) for more details. The following config should be fine (make sure to replace `<druid-user>` with the name of the user you created earlier):
     ```cfg
     tickTime=2000
-    dataDir=/home/<druid-user>/zookeeper/data
+    dataDir=/home/druid/zookeeper/data
     clientPort=2181
     ```
 1.  Start Zookeeper:
