@@ -126,4 +126,5 @@ java `cat conf-quickstart/druid/coordinator/jvm.config | xargs` -cp "conf-quicks
 
 # CI Upgrade History
 
+*  February 6, 2018 - Upgraded to `0.11.0`.
 *  April 7, 2017 - Upgraded to `0.9.2`.
