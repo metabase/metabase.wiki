@@ -17,7 +17,7 @@ Instance should be at least a large (8GB of RAM and 2 vCPUs) because those are t
 1.  Create `zookeeper/conf/zoo.cfg` -- see the [Getting Started Guide](http://zookeeper.apache.org/doc/r3.4.6/zookeeperStarted.html) for more details. The following config should be fine:
     ```cfg
     tickTime=2000
-    dataDir=/home/ec2-user/zookeeper/data
+    dataDir=/home/<druid-user>/zookeeper/data
     clientPort=2181
     ```
 1.  Start Zookeeper:
