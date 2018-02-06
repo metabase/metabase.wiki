@@ -15,6 +15,18 @@ su druid
 cd ~
 ```
 
+## Upgrade to Java 8 (If Needed)
+
+Check your Java version with `java -version`. If it's not 8, install Java 8 as follows:
+
+```bash
+sudo yum install java-1.8.0-openjdk.x86_64 # or higher; search with yum search java
+sudo yum remove java-1.7.0-openjdk
+```
+
+After that check `java -version` again to make sure 8 is now installed.
+
+
 ## Set Up Zookeeper
 
 1.  Find the relevant link for the archive for the latest stable edition of Zookeeper at http://zookeeper.apache.org/releases.html#download.
