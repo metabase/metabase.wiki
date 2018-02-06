@@ -31,7 +31,7 @@ Instance should be at least a large (8GB of RAM and 2 vCPUs) because those are t
     ```
 ## Set Up Druid.
 
-You can also refer to the [Druid Quickstart Guide](http://druid.io/docs/0.9.2/tutorials/quickstart.html) for more details.
+You can also refer to the [Druid Quickstart Guide](http://druid.io/docs/latest/tutorials/quickstart.html) for more details.
 
 1.  Find the link to download the latest stable version at http://druid.io/downloads.html and copy the link
 1.  Download & Extract Druid
