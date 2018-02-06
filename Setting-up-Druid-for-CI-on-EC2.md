@@ -12,6 +12,7 @@ Make a new unprivileged user who will run all the Druid stuff and switch to that
 sudo useradd druid
 sudo passwd druid <some-complicated-random-password>
 su druid
+cd ~
 ```
 
 ## Set Up Zookeeper
