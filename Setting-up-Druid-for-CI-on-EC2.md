@@ -104,7 +104,7 @@ You can also refer to the [Druid Quickstart Guide](http://druid.io/docs/latest/t
     e.g.
     ```clojure
     (run-indexing-task "http://ec2-52-90-109-199.compute-1.amazonaws.com"
-      :base-dir "/home/ec2-user"
+      :base-dir "/home/druid"
       :filename "checkins.json")
     ```
     The task will keep you apprised of its progress until it completes (takes 1-2 minutes)
