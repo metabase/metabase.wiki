@@ -14,7 +14,7 @@ Instance should be at least a large (8GB of RAM and 2 vCPUs) because those are t
     mv zookeeper-<version> zookeeper
     rm zookeeper-<version>.tar.gz
     ```
-1.  Create `zookeeper/conf/zoo.cfg` -- see the [Getting Started Guide](http://zookeeper.apache.org/doc/r3.4.6/zookeeperStarted.html) for more details. The following config should be fine:
+1.  Create `zookeeper/conf/zoo.cfg` -- see the [Getting Started Guide](http://zookeeper.apache.org/doc/r3.4.6/zookeeperStarted.html) for more details. The following config should be fine (make sure to replace `<druid-user>` with the name of the user you created earlier):
     ```cfg
     tickTime=2000
     dataDir=/home/<druid-user>/zookeeper/data
