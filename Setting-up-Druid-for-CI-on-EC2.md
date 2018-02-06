@@ -54,7 +54,7 @@ You can also refer to the [Druid Quickstart Guide](http://druid.io/docs/latest/t
     ```
 1.  Create a temp directory for Druid
     ```bash
-    mkdir druid/var/tmp
+    mkdir -p druid/var/tmp
     ```
 1.  Edit the historical node config file so it will run with enough memory. 
     
