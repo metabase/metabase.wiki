@@ -70,7 +70,7 @@ You can also refer to the [Druid Quickstart Guide](http://druid.io/docs/latest/t
     ```
 1.  Edit the historical node config file so it will run with enough memory. 
     
-    Edit `druid/conf-quickstart/druid/historical/jvm.config` and bump the `-Xmx` setting to `4g` or so
+    Edit `druid/conf-quickstart/druid/historical/jvm.config` and bump the `-Xmx` setting to `3g` or so
 1.  Enable JavaScript
 
     Edit `druid/conf-quickstart/druid/_common/common.runtime.properties` and add a `druid.javascript.enabled=true` line at the end of the file. (This will no longer be needed once [#6864](https://github.com/metabase/metabase/pull/6864) is merged.)
