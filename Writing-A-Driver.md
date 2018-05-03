@@ -142,7 +142,7 @@ Keep in mind that Metabase in distributed under [the aGPL](https://github.com/me
 
 ### When You Get Stuck :sob:
 
-Feel free to ask me ([Cam Saül](https://github.com/camsaul)) for help writing your driver or getting the tests set up. :speak_no_evil: :sos:
+Feel free to ask me ([Cam Saul](https://github.com/camsaul)) for help writing your driver or getting the tests set up. :speak_no_evil: :sos:
 
 ### Other Ways to Help
 
