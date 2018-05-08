@@ -210,7 +210,7 @@ databases that don't support joins cannot use foreign field references; drivers 
 *  [`:datetime-field` [`local-field-reference`](#local-concrete-field)|[`foreign-field-reference`](#foreign-field-reference) [`datetime-unit`](#datetime-unit)]
 
 `Datetime Fields` wrap a datetime field and specify how its values should be [*bucketed*](#datetime-unit). Datetime fields used without being wrapped in a `datetime-field`
-form are automatically converted to `datetime-field` forms with `:default` bucketing.
+form are automatically converted to `datetime-field` forms with `:day` bucketing for legacy backward-compatibility reasons. This is not usually what you want, so be sure to use the `:datetime-field` form to pick the bucketing you'd like!
 
 `datetime-field` forms can be used anywhere you can otherwise use a `local` or `foreign` field reference.
 
