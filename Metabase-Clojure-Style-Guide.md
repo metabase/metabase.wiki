@@ -71,7 +71,7 @@ Metabase has very strict code quality standards for the backend codebase; [open-
         (inc n)))
     ```
 
-    **Why?** Code is read many more times than it is written, and clearer variable names make using and tweaking your code easier for others. [Apple's Objective-C style guidelines](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Conventions/Conventions.html#//apple_ref/doc/uid/TP40011210-CH10-SW5), while not directly applicable to Clojure code, are a good further discussion.
+    **Why?** Code is read many more times than it is written, and clearer variable names make using and tweaking your code easier for others. [Apple's Objective-C style guidelines](https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Conventions/Conventions.html#//apple_ref/doc/uid/TP40011210-CH10-SW5), while not directly applicable to Clojure code, are a good further discussion. There's also a good discussion around names in Clojure [here](http://devcycle.co.uk/clojure-is-the-devil/#name-your-function).
 
 1.  <a name="avoid-misleading-names" />Avoid misleading variable and function names. The names of a variable or function should clearly and unambiguously describe its purpose. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#avoid-misleading-names)]</sup>
 
@@ -189,7 +189,7 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
 1.  <a name="break-up-larger-functions" />Break up larger functions (> 10 lines) whenever possible. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#break-up-larger-functions)]</sup>
 
-    **Why?** Small functions are much easier to test, understand, and tweak.
+    **Why?** Small functions are much easier to test, understand, and tweak. Extra credit: there's a good discussion about keeping Clojure functions simple and small [here](http://devcycle.co.uk/clojure-is-the-devil/#simple-and-small). 
 
 1.  <a name="add-type-tags-when-appropriate" />Don't hesitate to add type tags to functions when it improves clarity. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#add-type-tags-when-appropriate)]</sup> 
 
@@ -215,7 +215,7 @@ Metabase has very strict code quality standards for the backend codebase; [open-
       ...)
     ``` 
 
-    **Why?** Assertions help keep people from "shooting themselves in the foot" and using code in a way it wasn't meant to be used. They help catch bugs faster and speed up development.
+    **Why?** Assertions help keep people from "shooting themselves in the foot" and using code in a way it wasn't meant to be used. They help catch bugs faster and speed up development. Even better: judiciously use schemas to validate function input and output.
 
 1.  <a name="prefer-higher-level-looping-constructs" />*Prefer* higher-level looping constructs like `for` over lower-level functions like `map` and `filter`. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#prefer-higher-level-looping-constructs)]</sup>
 
