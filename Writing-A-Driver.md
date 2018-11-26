@@ -1,3 +1,5 @@
+### NOTE: This guide is written for Metabase 0.31.0 and earlier. A new driver architecture is being developed for Metabase 1.0, and this guide will be updated by the end of November 2018 to reflect these changes. Please contact @camsaul with any questions
+
 Follow this guide and you'll have a driver for [Visual FoxPro '98](https://en.wikipedia.org/wiki/Visual_FoxPro) in no time. :yum:
 
 ### The Basics :heart_eyes_cat:
