@@ -135,7 +135,8 @@ init:
   - step: register-jdbc-driver
     class: org.sqlite.JDBC
 
-  # TODO - I think I want to change this to look like:
+  # [NOT YET IMPLEMENTED] In the very near future I think I am going to change
+  # this to look like:
   - load-namespace: metabase.driver.sqlite
   - register-jdbc-driver: org.sqlite.JDBC
 ```
