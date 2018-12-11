@@ -88,6 +88,12 @@ driver:
       placeholder: /home/camsaul/toucan_sightings.sqlite
       required: true
 
+    # Finally, you can use merge: to merge multiple maps. This is useful to override specific properties in one
+    # of the defaults.
+    - merge:
+      - port
+      - placeholder: 1433
+
 # Steps to take to initialize the plugin. For lazy-load drivers, this is delayed until the driver is 
 # initialized the first time we connect to a database with it
 init:
