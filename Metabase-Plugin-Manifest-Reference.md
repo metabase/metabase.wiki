@@ -35,9 +35,7 @@ dependencies:
   #
   # Don't use this for classes that ship as part of the plugin itself;
   # only use it for external dependencies.
-  - type: class 
-
-    class: oracle.jdbc.OracleDriver
+  - class: oracle.jdbc.OracleDriver
 
     # You may optionally add a message that will be displayed for
     # information purposes in the logs, and possibly in a plugin
@@ -49,8 +47,7 @@ dependencies:
 
   # A 'plugin' dependency checks whether a given plugin is available.
   # This is NOT YET IMPLEMENTED, but it is planned for the future.
-  - type: plugin
-    name: Metabase SQLHeavy Driver
+  - plugin: Metabase SQLHeavy Driver
 
     # I'm not 100% sure how we'll implement version ranges for
     # plugins. Probably something like version, with optional min and
