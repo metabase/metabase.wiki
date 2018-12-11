@@ -58,9 +58,11 @@ dependencies:
 
 # If a plugin adds a driver it should define a driver: section. 
 #
-# TODO - currently plugins can only add a single driver. That's a
-# limitation that I hope to remove at some point in the future. Stay
-# tuned.
+# To define multiple drivers, you can pass a list of maps instead. Note
+# that multiple drivers currently still must share the same dependencies 
+# set and initialization steps. Thus registering multiple drivers is most
+# useful for slight variations on the same driver or including an abstract
+# parent driver
 driver:
 
   # Name of the driver; corresponds to the keyword (e.g. :sqlite) used
