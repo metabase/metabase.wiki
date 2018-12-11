@@ -134,4 +134,8 @@ init:
   # JDBC-based drivers you need to include your dependency here)
   - step: register-jdbc-driver
     class: org.sqlite.JDBC
+
+  # TODO - I think I want to change this to look like:
+  - load-namespace: metabase.driver.sqlite
+  - register-jdbc-driver: org.sqlite.JDBC
 ```
