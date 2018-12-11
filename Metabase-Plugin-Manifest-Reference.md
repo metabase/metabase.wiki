@@ -1,72 +1,88 @@
 ```yaml
+# Basic user-facing information about the driver goes under the info: key
 info:
 
-  # Make sure to give your plugin a name. In the future, we can show this to the user in a 'plugin management'
-  # admin page.
+  # Make sure to give your plugin a name. In the future, we can show
+  # this to the user in a 'plugin management' admin page.
   name: Metabase SQLite Driver
 
-  # For the sake of consistency with the core Metabase project you should use semantic versioning. It's not a
-  # bad idea to include the version of its major dependency (e.g. a JDBC driver) when applicable as part of the 
-  # 'patch' part of the version, so we can update dependencies and have that reflected in the version number
+  # For the sake of consistency with the core Metabase project you
+  # should use semantic versioning. It's not a bad idea to include the
+  # version of its major dependency (e.g. a JDBC driver) when
+  # applicable as part of the 'patch' part of the version, so we can
+  # update dependencies and have that reflected in the version number
   #
-  # For now core Metabase modules should have a version 1.0.0-SNAPSHOT-x until version 1.0 ships and the API for
-  # plugins is locked in
+  # For now core Metabase modules should have a version
+  # 1.0.0-SNAPSHOT-x until version 1.0 ships and the API for plugins
+  # is locked in
   version: 1.0.0-SNAPSHOT-3.25.2
 
-  # Describe what your plugin does. Not used currently, but in the future I plan to use this in a plugins admin
-  # page.
+  # Describe what your plugin does. Not used currently, but in the
+  # future I plan to use this in a plugins admin page.
   description: Allows Metabase to connect to SQLite databases.
 
-# You can list any dependencies needed by the plugin by specifying a list of dependencies. If all dependencies
-# are not met, the plugin will not be initialized.
+# You can list any dependencies needed by the plugin by specifying a
+# list of dependencies. If all dependencies are not met, the plugin
+# will not be initialized.
 #
 # A dependency may be either a 'class' or (in the future) a 'plugin' dependency
 dependencies: 
 
-  # A 'class' dependency checks whether a given class is available on the classpath. It does not initialize the
-  # class; this is deferred until it is actually used (e.g. when initializing the driver that uses it)
+  # A 'class' dependency checks whether a given class is available on
+  # the classpath. It does not initialize the class; this is deferred
+  # until it is actually used (e.g. when initializing the driver that
+  # uses it)
   #
-  # Don't use this for classes that ship as part of the plugin itself; only use it for external dependencies.
+  # Don't use this for classes that ship as part of the plugin itself;
+  # only use it for external dependencies.
   - type: class 
 
     class: oracle.jdbc.OracleDriver
 
-    # You may optionally add a message that will be displayed for information purposes in the logs, and possibly
-    # in a plugin management page as well in the future
+    # You may optionally add a message that will be displayed for
+    # information purposes in the logs, and possibly in a plugin
+    # management page as well in the future
     message: >
       Metabase requires the Oracle JDBC driver to connect to JDBC databases. See 
-      https://metabase.com/docs/latest/administration-guide/databases/oracle.html for more details 
+      https://metabase.com/docs/latest/administration-guide/databases/oracle.html
+      for more details 
 
   # A 'plugin' dependency checks whether a given plugin is available.
   # This is NOT YET IMPLEMENTED, but it is planned for the future.
   - type: plugin
     name: Metabase SQLHeavy Driver
 
-    # I'm not 100% sure how we'll implement version ranges for plugins. Probably something like version, with
-    # optional min and max values. I don't want to overdo this and reinvent a package management system. 
+    # I'm not 100% sure how we'll implement version ranges for
+    # plugins. Probably something like version, with optional min and
+    # max values. I don't want to overdo this and reinvent a package
+    # management system.
     version: 
       - min: 1.0.0-SNAPSHOT
 
 # If a plugin adds a driver it should define a driver: section. 
 #
-# TODO - currently plugins can only add a single driver. That's a limitation that I hope to remove at some
-# point in the future. Stay tuned.
+# TODO - currently plugins can only add a single driver. That's a
+# limitation that I hope to remove at some point in the future. Stay
+# tuned.
 driver:
 
-  # Name of the driver; corresponds to the keyword (e.g. :sqlite) used in the codebase
+  # Name of the driver; corresponds to the keyword (e.g. :sqlite) used
+  # in the codebase
   name: sqlite
 
   # Nice display name shown to admins when connecting a database
   display-name: SQLite
 
-  # Whether loading this driver can be deferred until the first attempt to connect to a database of this type. 
-  # Default: true. Only set this to false if absolutely neccesary. 
+  # Whether loading this driver can be deferred until the first
+  # attempt to connect to a database of this type. Default: true. Only
+  # set this to false if absolutely neccesary.
   lazy-load: true
 
   # Parent driver, if any.
   parent: sql-jdbc
 
-  # [NOT YET IMPLEMENTED] You may alternatively specify a list of parents for drivers with more than one:
+  # [NOT YET IMPLEMENTED] You may alternatively specify a list of
+  # parents for drivers with more than one:
   parent:
     - google
     - sql
@@ -74,22 +90,26 @@ driver:
   # Whether this driver is abstract. Default: false
   abstract: false
 
-  # List of connection properties to ask users to set to connect to this driver. 
+  # List of connection properties to ask users to set to connect to
+  # this driver.
   connection-properties:
-    # Connection properties can be one of the defaults found in metabase.driver.common, listed by name:
+    # Connection properties can be one of the defaults found in
+    # metabase.driver.common, listed by name:
     - dbname
     - host
 
-    # Or a full map for a custom option. Complete schema for custom options can be found in metabase.driver.
-    # NOTE: these are not currently translated for i18n; I'm working on a way to translate these. Prefer using 
-    # one of the defaults from metabase.driver.common if possible.
+    # Or a full map for a custom option. Complete schema for custom
+    # options can be found in metabase.driver. NOTE: these are not
+    # currently translated for i18n; I'm working on a way to translate
+    # these. Prefer using one of the defaults from
+    # metabase.driver.common if possible.
     - name: db
       display-name: Filename
       placeholder: /home/camsaul/toucan_sightings.sqlite
       required: true
 
-    # Finally, you can use merge: to merge multiple maps. This is useful to override specific properties in one
-    # of the defaults.
+    # Finally, you can use merge: to merge multiple maps. This is
+    # useful to override specific properties in one of the defaults.
     - merge:
       - port
       - placeholder: 1433
@@ -98,19 +118,23 @@ driver:
   # connection-properties-use-tunnel-config (default: false)
   connection-properties-use-tunnel-config: true
 
-# Steps to take to initialize the plugin. For lazy-load drivers, this is delayed until the driver is 
-# initialized the first time we connect to a database with it
+# Steps to take to initialize the plugin. For lazy-load drivers, this
+# is delayed until the driver is initialized the first time we connect
+# to a database with it
 init:
 
-  # load-namespace tells Metabase to require a namespace from the JAR, you can do whatever Clojurey things you
-  # need to do inside that namespace
+  # load-namespace tells Metabase to require a namespace from the JAR,
+  # you can do whatever Clojurey things you need to do inside that
+  # namespace
   - step: load-namespace
     namespace: metabase.driver.sqlite
 
-  # register-jdbc-driver tells Metabase to register a JDBC driver that will be used by this driver. (It actually
-  # registers a proxy driver, because DriverManager won't allow drivers that are loaded by different
-  # classloaders than it was loaded by (i.e., the system classloader); don't worry to much about this, but know
-  # for JDBC-based drivers you need to include your dependency here)
+  # register-jdbc-driver tells Metabase to register a JDBC driver that
+  # will be used by this driver. (It actually registers a proxy
+  # driver, because DriverManager won't allow drivers that are loaded
+  # by different classloaders than it was loaded by (i.e., the system
+  # classloader); don't worry to much about this, but know for
+  # JDBC-based drivers you need to include your dependency here)
   - step: register-jdbc-driver
     class: org.sqlite.JDBC
 ```
