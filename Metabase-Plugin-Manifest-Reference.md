@@ -1,3 +1,5 @@
+The Metabase Plugin manifest format is currently in alpha and expected to change a lot thru the end of 2018. Expect to have to change some things.
+
 ```yaml
 # Basic user-facing information about the driver goes under the info: key
 info:
@@ -62,7 +64,13 @@ dependencies:
 # that multiple drivers currently still must share the same dependencies 
 # set and initialization steps. Thus registering multiple drivers is most
 # useful for slight variations on the same driver or including an abstract
-# parent driver
+# parent driver. Note that init steps will get ran once for each driver 
+# that gets loaded. This can result in duplicate driver instances registered
+# with the DriverManager, which is certainly not ideal but does not actually 
+# hurt anything.
+#
+# In the near future I think I might move init steps into driver itself (or 
+# at least allow them there) 
 driver:
 
   # Name of the driver; corresponds to the keyword (e.g. :sqlite) used
@@ -139,6 +147,8 @@ init:
 
   # [NOT YET IMPLEMENTED] In the very near future I think I am going to change
   # this to look like:
+  # I also might make these a subkey under driver instead (or even make driver just one
+  # one many possible things that can be initialized?)
   - load-namespace: metabase.driver.sqlite
   - register-jdbc-driver: org.sqlite.JDBC
 ```
