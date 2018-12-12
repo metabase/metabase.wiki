@@ -48,15 +48,19 @@ dependencies:
       for more details 
 
   # A 'plugin' dependency checks whether a given plugin is available.
-  # This is NOT YET IMPLEMENTED, but it is planned for the future.
+  # The value for 'plugin' is whatever that plugin has as its 'name:' -- make 
+  # sure you match it exactly!
+  #
+  # If the dependency is not available when this module is first loaded, the module 
+  # will be tried again later after more modules are loaded. This means things will 
+  # still work the way we expect even if, say, we initially attempt to load the 
+  # BigQuery driver *before* loading its dependency, the shared Google driver. Once
+  # the shared Google driver is loaded, Metabase will detect that BigQuery's 
+  # dependencies are now satisfied and initialize the plugin.
+  #
+  # In the future, we'll like add version restrictions as well, but for now we only match
+  # by name.
   - plugin: Metabase SQLHeavy Driver
-
-    # I'm not 100% sure how we'll implement version ranges for
-    # plugins. Probably something like version, with optional min and
-    # max values. I don't want to overdo this and reinvent a package
-    # management system.
-    version: 
-      - min: 1.0.0-SNAPSHOT
 
 # If a plugin adds a driver it should define a driver: section. 
 #
@@ -88,8 +92,8 @@ driver:
   # Parent driver, if any.
   parent: sql-jdbc
 
-  # [NOT YET IMPLEMENTED] You may alternatively specify a list of
-  # parents for drivers with more than one:
+  # You may alternatively specify a list of parents for drivers with 
+  # more than one:
   parent:
     - google
     - sql
