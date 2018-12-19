@@ -7,3 +7,9 @@ So here's the scenario: you love Metabase. It's changed your life. But you have 
 This guide is broken out into several chapters, listed below. You should start by reading them in order, and skip over ones that aren't applicable (for example, you can skip the chapter about writing JDBC drivers if your database doesn't support JDBC.)
 
 *  [Chapter 1: The Basics](https://github.com/metabase/metabase/wiki/Writing-a-Driver-Chapter-1:-The-Basics)
+*  Chapter 2: Packaging a Driver & Metabase Plugin Basics
+*  Chapter 3: A Sample Driver
+*  Chapter 4: Writing Drivers for SQL-Based Databases
+*  Chapter 5: Writing Drivers for SQL-Based Databases that have a JDBC Driver
+*  Chapter 6: Adding Test Extensions
+*  Chapter 7: Submitting a PR
