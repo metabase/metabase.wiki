@@ -2,10 +2,8 @@ So here's the scenario: you love Metabase. It's changed your life. But you have 
 
 **IMPORTANT NOTE**: Metabase driver architecture has changed significantly for the 0.32 release as part of a [project to make it truly possible to ship 3rd party drivers as separate plugins](https://github.com/metabase/metabase/pull/9087). Make sure you're developing your driver against 0.32.0 or above to ensure future compatibility. (At the time of this writing, December 2018, 0.32 hasn't shipped yet, so you should develop against `master`.)
 
-**IMPORTANT NOTE #2**: Metabase drivers are written in Clojure, like Metabase itself. **If you have no experience writing Clojure, I highly recommend you take a bit of time and familiarize yourself with the language a bit before diving in**. If you're really ambitious, the book [Clojure for the Brave and True](https://www.braveclojure.com/clojure-for-the-brave-and-true/) comes highly recommended, and it's free online. If you don't feel like reading a whole book, [Mark Volkmann's Clojure tutorial](https://objectcomputing.com/resources/publications/sett/march-2009-clojure-functional-programming-for-the-jvm) is another good starting point. 
-
-Having an in-depth understanding of Clojure is less important when writing JDBC-based drivers because their implementation is simpler -- much of the work is already for you -- but it would still be helpful to understand what things like [multimethods](https://clojure.org/reference/multimethods) are.
-
 *** Table of Contents ***
 
 This guide is broken out into several chapters, listed below. You should start by reading them in order, and skip over ones that aren't applicable (for example, you can skip the chapter about writing JDBC drivers if your database doesn't support JDBC.)
+
+*  [Chapter 1: The Basics](https://github.com/metabase/metabase/wiki/Writing-a-Driver-Chapter-1:-The-Basics)
