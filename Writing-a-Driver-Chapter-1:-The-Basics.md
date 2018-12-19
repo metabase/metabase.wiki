@@ -152,3 +152,7 @@ In some cases, both parents may provide an implementation for a method; to fix t
    *  The most common parents are `:sql` and `:sql-jdbc`
    *  Most parent drivers define their own set of multimethods you must implement
    *  Use `get-method` to call a parent driver implementation; be sure to pass the `driver` argument as-is
+
+## Next Up
+
+[Chapter 2: Packaging a Driver & Metabase Plugin Basics](https://github.com/metabase/metabase/wiki/Writing-a-Driver-Chapter-2:-Packaging-a-Driver-&-Metabase-Plugin-Basics)
