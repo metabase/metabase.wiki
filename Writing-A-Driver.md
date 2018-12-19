@@ -10,6 +10,8 @@ This guide is broken out into several chapters, listed below. You should start b
 *  Chapter 2: Packaging a Driver & Metabase Plugin Basics
 *  Chapter 3: A Sample Driver
 *  Chapter 4: Writing Drivers for SQL-Based Databases
-*  Chapter 5: Writing Drivers for SQL-Based Databases that have a JDBC Driver
-*  Chapter 6: Adding Test Extensions
-*  Chapter 7: Submitting a PR
+*  Chapter 5: A Sample SQL Driver
+*  Chapter 6: Writing Drivers for SQL-Based Databases that have a JDBC Driver
+*  Chapter 7: A Sample SQL JDBC Driver
+*  Chapter 8: Adding Test Extensions
+*  Chapter 9: Submitting a PR
