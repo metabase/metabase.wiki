@@ -1,5 +1,3 @@
-# Writing a Driver: Chapter 1: The Basics
-
 ## Familiarizing yourself with Clojure
 
 Metabase drivers are written in Clojure, like Metabase itself. **If you have no experience writing Clojure, I highly recommend you take a bit of time and familiarize yourself with the language a bit before diving in**. If you're really ambitious, the book [Clojure for the Brave and True](https://www.braveclojure.com/clojure-for-the-brave-and-true/) comes highly recommended, and it's free online. If you don't feel like reading a whole book, [Mark Volkmann's Clojure tutorial](https://objectcomputing.com/resources/publications/sett/march-2009-clojure-functional-programming-for-the-jvm) is another good starting point. 
