@@ -41,7 +41,7 @@ Of course, because you took my advice at the beginning of this chapter and have 
 
 **Typically, each Metabase driver lives in its own namespace** -- `com.mycompany.metabase.driver.foxpro98` in this case. All core Metabase drivers live in `metabase.driver.*` namespaces, but feel free to name yours whatever you want, unless your goal is to have it merged into the core Metabase repo, in which case you'll want to stick to `metabase.driver.<driver-name>`. It's probably best to use something resembling the [Java package naming conventions](https://en.wikipedia.org/wiki/Java_package#Package_naming_conventions).
 
-Many drivers are further broken out into additional namespaces, especially larger drivers. Commonly, a driver will have a `query-processor` namespace (e.g. `com.mycompany.metabase.driver.foxpro98.query-processor`) that contains the logic for converting MBQL queries into native ones. This is often the most complicated part of a driver, and separating that logic from everything else can help make things easier to work with. Some drivers also have a separate `sync` namespace that has implementations for methods used by the sync process.
+**Many drivers are further broken out into additional namespaces**, especially larger drivers. Commonly, a driver will have a `query-processor` namespace (e.g. `com.mycompany.metabase.driver.foxpro98.query-processor`) that contains the logic for converting MBQL queries into native ones. This is often the most complicated part of a driver, and separating that logic from everything else can help make things easier to work with. Some drivers also have a separate `sync` namespace that has implementations for methods used by the sync process.
 
 Now that we've covered namespaces, what goes in them?
 
@@ -101,7 +101,7 @@ Here's a few parent drivers you should be aware of:
 *  `:sql` is itself the parent of `:sql-jdbc`; it can be used for SQL-based databases that *do not* have a JDBC driver, such as BigQuery. 
     *  `:sql` implements a significant chunk of driver functionality, but you must implement some methods found in `metabase.driver.sql.*` namespaces to use it
 *  Drivers that use Google's API, such as BigQuery and Google Analytics, can use the `:google` driver as a parent
-*  Some drivers use other "concrete" drivers as their parent -- for example, `:redshift` uses `:postgres` as a parent, only supply method implementations to override postgres ones where needed
+*  Some drivers use other "concrete" drivers as their parent -- for example, `:redshift` uses `:postgres` as a parent, only supplying method implementations to override postgres ones where needed
 
 #### Calling parent driver implementations 
 
