@@ -1,3 +1,5 @@
+**[Back to the Table of Contents](https://github.com/metabase/metabase/wiki/Writing-A-Driver)**
+
 # How are Metabase drivers packaged?
 
 Besides the namespaces that contain a driver's method implementations, most drivers require 3rd-party dependencies, such as a JDBC driver. **There are essentially three ways a driver's namespaces and its dependencies can be packaged together**:
