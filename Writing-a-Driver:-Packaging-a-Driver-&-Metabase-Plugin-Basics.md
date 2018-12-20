@@ -221,4 +221,4 @@ Building a driver like this is largely the same as plugins shipped as part of Me
 
 # Next Up
 
-[Chapter 3: A Sample Driver](https://github.com/metabase/metabase/wiki/Writing-a-Driver-Chapter-3:-A-Sample-Driver)
+[Chapter 3: Implementing `metabase.driver` methods](https://github.com/metabase/metabase/wiki/Writing-a-Driver:-Implementing-metabase.driver-methods)
