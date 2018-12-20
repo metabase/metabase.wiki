@@ -18,5 +18,5 @@ This guide is broken out into several chapters, listed below. You should start b
 *  [Chapter 6: A Sample SQL Driver](https://github.com/metabase/metabase/wiki/Writing-a-Driver:-A-Sample-SQL-Driver)
 *  [Chapter 7: Writing Drivers for SQL-Based Databases that have a JDBC Driver](https://github.com/metabase/metabase/wiki/Writing-a-Driver:-Writing-Drivers-for-SQL-Based-Databases-that-have-a-JDBC-Driver)
 *  [Chapter 8: A Sample SQL JDBC Driver](https://github.com/metabase/metabase/wiki/Writing-a-Driver:-A-Sample-SQL-JDBC-Driver)
-*  Chapter 9: Adding Test Extensions, Tests, and Setting up CI
+*  [Chapter 9: Adding Test Extensions, Tests, and Setting up CI](https://github.com/metabase/metabase/wiki/Writing-a-Driver:-Adding-Test-Extensions,-Tests,-and-Setting-up-CI)
 *  Chapter 10: Submitting a PR
