@@ -58,7 +58,7 @@ class MyNewPage extends React.Component {
     return (
       <div>
         <EntityObjectLoader
-          entityType="databases"
+          entityType="database"
           entityId="4"
         >
             { ({ database }) =>
