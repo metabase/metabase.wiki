@@ -29,7 +29,7 @@ import { entitiyObjectLoader } from "metabase/entitiers/containers/EntityObjectL
 
 
 @entityObjectLoader({
-  entityType: 'database'
+  entityType: 'databases'
   entityId: 4
 })
 class MyNewPage extends React.Component {
@@ -58,7 +58,7 @@ class MyNewPage extends React.Component {
     return (
       <div>
         <EntityObjectLoader
-          entityType="database"
+          entityType="databases"
           entityId="4"
         >
             { ({ database }) =>
@@ -76,7 +76,7 @@ Now you most likely don't just want to display just one static item so for cases
 
 ```js
 entityObjectLoader({
-  entityType: 'database',
+  entityType: 'databases',
   entityId: (state, props) => props.params.databaseId
 }))
 ```
