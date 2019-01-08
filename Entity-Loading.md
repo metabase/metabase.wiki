@@ -81,14 +81,6 @@ entityObjectLoader({
 }))
 ```
 
-
-## Additional options for object loading
-
-There are several other options you can specify when loading objects.
-
-
-
-
 # List loading
 
 Loading a list of items is as easy as specifying which type of entity you'd like to list.
