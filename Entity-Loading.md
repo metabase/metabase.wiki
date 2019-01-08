@@ -1,5 +1,3 @@
-# Entity loading
-
 If you're developing a new feature or just generally need to get at some of the application data on the frontend, Entity Loaders are going to be your friend. They abstract away calling the api, handling loading state, and in the case of objects they also let you easily perform updates, or create new items.
 
 
