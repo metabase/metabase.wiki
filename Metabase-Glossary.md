@@ -32,6 +32,8 @@
 
 **Parameter**: a variable that can be changed by the user of a **Question** or **Dashboard** via a parameter widget or the URL query string. A parameter can be mapped to a **Dimension** on a **Structured Query** or a **Template Tag** on a **Native Query**
 
+**Template Tag**: a placeholder in a **Native Query** (currently SQL only) that can be filled with a primitive value (string, number, or date) or a **Field Filter** via a **Parameter**.
+
 **Segment**: a saved set of **Filters** on a **Table** which can be applied to a **Structured Query**
 
-**Metric**: a saved aggregation and optional set of **Filters** on a **Table** which can be added as an **Aggregation** to a **Structured Query**
+**Metric**: a saved **Aggregation** and optional set of **Filters** on a **Table** which can be added as an **Aggregation** to a **Structured Query**
