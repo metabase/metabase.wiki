@@ -1,7 +1,7 @@
 
 **Question**: sometimes called a "card", includes a query (`dataset_query` which is a **Structured Query** or **Native Query**) along with information about how it should be visualized (`display` and `visualization_settings`) and any exposed **Parameters**.
 
-**Dashboard**: a collection of **Questions** arranged in a grid. Composed of **DashCards** which can combine one or more **Questions** of a similar type into a **Series**. Also can expose **Parameters**, and map those parameters to **Questions**.
+**Dashboard**: a collection of **Questions** arranged in a grid. Composed of **DashCards** which can combine one or more **Questions** of a similar type into a **Series**. Also can expose **Parameters**, and map those parameters to the questions on the dashboard.
 
 **Pulse**: a set of **Questions**, along with a schedule and email or Slack recipient, which will be executed and sent out on that schedule.
 
