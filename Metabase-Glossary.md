@@ -20,7 +20,7 @@
 **Dimension**: a reference to a **Field** (possibly via a foreign key) or custom expression in a **Structured Query**, and in some cases a reference to an **Aggregation** column in the same query. Numeric and date/time fields can additionally be binned.
   * Referred to as concrete, expression, and aggregation references in MBQL.
 
-**Structured Query**: an [MBQL](https://github.com/metabase/metabase/wiki/Query-Language-'98) query definition.
+**Structured Query**: sometimes called a "GUI query", an [MBQL](https://github.com/metabase/metabase/wiki/Query-Language-'98) query definition.
 
 **Native Query**: sometimes called a "SQL query", a query written in the database's "native" query language, e.x. SQL.
 
