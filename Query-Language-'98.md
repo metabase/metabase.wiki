@@ -613,9 +613,9 @@ Return the maximum value of a numeric or datetime field. This is analogous to [S
 
 ### <a name="share-aggregation" />Share of Aggregation: `share`
 
-Returns the share of rows for which `filter` returns true.
+Returns the share of rows for which `filter-clause` returns true.
 
-*  [`:share` [`filter`](#filter-clause)]
+*  [`:share` [`filter-clause`](#filter-clause)]
 
 ## <a name="breakout" />`breakout`
 
