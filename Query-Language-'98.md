@@ -21,6 +21,7 @@ with [MBQL's core concepts](#conceptual), specifically the [conventions](#conven
       *  [[`:sum`](#sum-aggregation) [`concrete-field`](#concrete-field)]
       *  [[`:min`](#min-aggregation) [`concrete-field`](#concrete-field)]
       *  [[`:max`](#max-aggregation) [`concrete-field`](#concrete-field)]
+      *  [[`:share`](#share-aggregation) [`filter-clause`](#filter-clause)]
 *  {[`:breakout`](#breakout) [& [`concrete-field`](#rvalues)]}
 *  {[`:expressions`](#expressions) {`expression-name` [`expression`](#expression)}}
 *  {[`:fields`](#fields) [& [`field`](#field)]}
@@ -510,6 +511,7 @@ The following are valid aggregation clauses:
 *  [`sum`](#sum-aggregation)
 *  [`min`](#min-aggregation)
 *  [`max`](#max-aggregation)
+*  [`share`](#share-aggregation)
 
 Aggregations are often used in combination with [`breakouts`](#breakout), but this is not required. When an aggregation is used without a [`breakout`](#breakout), the query will
 return a single row with a single value. When one or more `breakout` fields is specified, it will return a row for each distinct value.
@@ -608,6 +610,12 @@ Return the minimum value of a numeric or datetime field. This is analogous to [S
 Return the maximum value of a numeric or datetime field. This is analogous to [SQL `MAX(column)`](http://www.w3schools.com/sql/sql_func_max.asp).
 
 *  [`:min` [`concrete-field`](#concrete-field)]
+
+### <a name="share-aggregation" />Share of Aggregation: `share`
+
+Returns the share of rows for which `filter` returns true.
+
+*  [`:share` [`filter`](#filter-clause)]
 
 ## <a name="breakout" />`breakout`
 
