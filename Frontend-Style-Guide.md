@@ -13,3 +13,8 @@ For the most part we follow the [Airbnb React/JSX Style Guide](https://github.co
 TODO: note exceptions or enumerate the rules we do follow
 
 For control components, typically we use `value` and `onChange`. Controls that have options (e.x. `Radio`, `Select`) usually take an `options` array of objects with `name` and `value` properties.
+
+## Naming Conventions
+
+* Components named like `FooModal` and `FooPopover` typically refer to the modal/popover *content* which should be used inside a `Modal`/`ModalWithTrigger` or `Popover`/`PopoverWithTrigger`
+* Components named like `FooWidget` typically include a `FooPopover` inside a `PopoverWithTrigger` with some sort of trigger element, often `FooName`
