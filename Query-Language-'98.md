@@ -1047,3 +1047,9 @@ be queried. A *Metabase Table* is the internal object used to represent a physic
 This clause is roughly equivalent in purpose to a simple SQL `FROM` clause (i.e., on with no joins or sub-selects).
 [*Local Field References*](#local-concrete-field) are references to Metabase Fields that belong to this Table. To include data from other Tables (and perform the equivalent of a SQL `JOIN`) you
 can include [*Foreign Field References*](#foreign-field-reference) somewhere in your query.
+
+
+## <a name="todo" />TODO
+
+* [[`:named`](#named) [`aggregation-clause`](#aggregation-clause)]
+* {`:source-query` [`query`](#query)}
