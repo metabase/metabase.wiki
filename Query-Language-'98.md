@@ -14,6 +14,7 @@ with [MBQL's core concepts](#conceptual), specifically the [conventions](#conven
       *  [[`:avg`](#avg-aggregation) [`concrete-field`](#concrete-field)]
       *  [[`:count`](#count-aggregation)]
       *  [[`:count`](#count-aggregation) [`concrete-field`](#concrete-field)]
+      *  [[`:count-where`](#count-where-aggregation) [`filter-clause`](#filter-clause)]
       *  [[`:cum-count`](#cumulative-count-aggregation) [`concrete-field`](#concrete-field)]
       *  [[`:cum-sum`](#cumulative-sum-aggregation) [`concrete-field`](#concrete-field)]
       *  [[`:distinct`](#distinct-aggregation) [`concrete-field`](#concrete-field)]
@@ -504,6 +505,7 @@ The following are valid aggregation clauses:
 
 *  [`avg`](#avg-aggregation)
 *  [`count`](#count-aggregation)
+*  [`count-where`)(#count-where-aggregation)
 *  [`cum-count`](#cumulative-count-aggregation)
 *  [`cum-sum`](#cumulative-sum-aggregation)
 *  [`distinct`](#distinct-aggregation)
@@ -556,6 +558,12 @@ If *field* is specified, the query retuns the count of rows where *field* has a 
 
 `count` is analogous to [SQL's `COUNT`](http://www.w3schools.com/sql/sql_func_count.asp). With no args, it behaves like `COUNT(*)`; with *field*,
 it is analogous to `COUNT(column_name)`.
+
+### <a name="count-where-aggregation" />Count Where of Aggregation: `count-where`
+
+Returns the count of rows for which `filter-clause` returns true.
+
+*  [`:count-where` [`filter-clause`](#filter-clause)]
 
 ### <a name="cumulative-count-aggregation" />Cumulative Count Aggregation: `cum-count`
 
