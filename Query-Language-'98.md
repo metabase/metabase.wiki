@@ -20,6 +20,7 @@ with [MBQL's core concepts](#conceptual), specifically the [conventions](#conven
       *  [[`:distinct`](#distinct-aggregation) [`concrete-field`](#concrete-field)]
       *  [[`:stddev`](#stddev-aggregation) [`concrete-field`](#concrete-field)]
       *  [[`:sum`](#sum-aggregation) [`concrete-field`](#concrete-field)]
+      *  [[`:sum-where`](#sum-where-aggregation) [`concrete-field`](#concrete-field) [`filter-clause`](#filter-clause)]
       *  [[`:min`](#min-aggregation) [`concrete-field`](#concrete-field)]
       *  [[`:max`](#max-aggregation) [`concrete-field`](#concrete-field)]
       *  [[`:share`](#share-aggregation) [`filter-clause`](#filter-clause)]
@@ -606,6 +607,12 @@ Return the sum of all values of a numeric field. This is analogous to [SQL `SUM(
 *  [`:sum` [`concrete-field`](#concrete-field)]
 
 Depending on the database and underlying column type, the results will either by an integer or a floating-point.
+
+### <a name="sum-where-aggregation" />Sum Where Aggregation: `sum-where`
+
+Returns the sum of all values of `concrete-field` in rows for which `filter-clause` returns true.
+
+*  [`:count-where` [`concrete-field`](#concrete-field) [`filter-clause`](#filter-clause)]
 
 ### <a name="min-aggregation" />Minimum Value Aggregation: `min`
 
