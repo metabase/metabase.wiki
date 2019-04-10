@@ -13,6 +13,7 @@ Here's a quick overview.
 * Anything related to
     * Setup/Upgrade
     * Login
+    * Outright breaking of commonly used features  (querybuilder, dashboards, line charts, etc)
     * Correctness (eg Timezones)
 
 ## P2 - Major
