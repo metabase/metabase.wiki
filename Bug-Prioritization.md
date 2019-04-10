@@ -10,6 +10,7 @@ Here's a quick overview.
 ## P1 - Urgent
 ### Fix in the next release
 * Security holes without a clear exploit (eg, potential escalations, etc)
+* Crashing the server or the browser
 * Anything related to
     * Setup/Upgrade
     * Login
