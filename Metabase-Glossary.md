@@ -26,7 +26,7 @@
 
 **Aggregation**: sometimes called a "metric", an MBQL aggregation on a **Structured Query**, e.x. count, sum, average, etc.
 
-**Breakout**: sometimes called a "dimension", an MBQL `Dimension` on a **Structured Query**.
+**Breakout**: essentially a `GROUP BY` clause, sometimes called a "dimension", an MBQL `Dimension` on a **Structured Query**.
 
 **Filter**: an MBQL filter on a **Structured Query**.
 
