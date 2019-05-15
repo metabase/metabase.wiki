@@ -16,7 +16,7 @@ For control components, typically we use `value` and `onChange`. Controls that h
 
 ## Additional React Conventions
 
-* Prefer React [function components over class components](https://reactjs.org/docs/components-and-props.html#function-and-class-components), unless the component needs [`state` or lifecycle methods](https://reactjs.org/docs/state-and-lifecycle.html).
+* Prefer React [function components over class components](https://reactjs.org/docs/components-and-props.html#function-and-class-components), unless the component needs [`state` or lifecycle methods](https://reactjs.org/docs/state-and-lifecycle.html) (until we upgrade to a version of React with [Hooks](https://reactjs.org/docs/hooks-intro.html)) 
 * Components named like `FooModal` and `FooPopover` typically refer to the modal/popover *content* which should be used inside a `Modal`/`ModalWithTrigger` or `Popover`/`PopoverWithTrigger`
 * Components named like `FooWidget` typically include a `FooPopover` inside a `PopoverWithTrigger` with some sort of trigger element, often `FooName`
 
