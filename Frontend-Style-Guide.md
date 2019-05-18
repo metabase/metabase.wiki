@@ -42,6 +42,10 @@ class MyComponent extends React.Component {
 }
 ```
 
+* For styling components we currently use a mix of `styled-components` and ["atomic" / "utility-first" CSS classes](https://github.com/metabase/metabase/tree/master/frontend/src/metabase/css/core).
+* Prefer using `grid-styled`'s `Box` and `Flex` components over raw `div`.
+* Components should typically pass along their `className` prop to the root element of the component. It can be merged with additional classes using the `cx` function from the `classnames` package.
+* In order to make components more reusable, a component should only apply classes or styles to the root element that affect the layout/styling of it's own content, but *not* the layout of itself within it's parent container. For example, it can include the `flex` class, but it shouldn't include `flex-full`, `full`, `absolute`, `spread`, etc. Those should be passed via `className` or `style` props by the consumer of the component, which knows how the component should be positioned.
 
 ## Additional JavaScript Conventions
 
