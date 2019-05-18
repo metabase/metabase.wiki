@@ -1,3 +1,9 @@
+### NOTE: this document does not yet discuss Metabase's [`entities`](https://github.com/metabase/metabase/tree/master/frontend/src/metabase/entities) system, which drastically reduces the need to write Redux actions or reducers to fetch or update data from the backend.
+
+
+***
+
+
 This is an attempt to collect my current understanding of Metabase’s frontend code. It is written from the perspective of a primarily backend engineering perspective, likely to be mostly incorrect, but hopefully will be useful to others as they reach in and add/fix things. It is intended to be a quick orientation on how the frontend in Metabase consumes the results of a server API. 
 
 There’s a lot more to our frontend (obviously) but this will be useful for
