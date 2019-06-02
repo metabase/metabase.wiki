@@ -1068,3 +1068,6 @@ can include [*Foreign Field References*](#foreign-field-reference) somewhere in 
 
 * [[`:named`](#named) [`aggregation-clause`](#aggregation-clause)]
 * {`:source-query` [`query`](#query)}
+* `:binning-strategy`
+* `:field-literal`
+* joins + `:joined-field`
