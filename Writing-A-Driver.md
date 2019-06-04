@@ -2,7 +2,7 @@ So here's the scenario: you love Metabase. It's changed your life. But you have 
 
 **IMPORTANT NOTE**: Metabase driver architecture has changed significantly for the 0.32 release as part of a [project to make it truly possible to ship 3rd party drivers as separate plugins](https://github.com/metabase/metabase/pull/9087). Make sure you're developing your driver against 0.32.0 or above to ensure future compatibility.
 
-**IMPORTANT NOTE 2**: I am still in the process of writing this guide as of December 2018. I hope to have it completely finished in the near future.
+**IMPORTANT NOTE 2**: I am still in the process of writing this guide. I hope to have it completely finished in the near future.
 
 **IMPORTANT NOTE 3**: Please don't skip right to whichever chapter you think will give you code to copy-pasta to write your driver. While Metabase drivers are often fairly small (some as little as 50 lines of code), it takes a lot of careful thought to decide what goes into those 50 lines. Take the time to learn how Metabase drivers work before trying to write one, and writing one will be much easier.
 
