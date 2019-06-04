@@ -20,8 +20,16 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
 #### <a name="namespace-declarations" />Namespace Declarations
 
-1.  <a name="keep-requires-ordered" />Keep namespace `:requires` ordered alphabetically: <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-requires-ordered)]</sup>
+1.  <a name="keep-requires-ordered" />Keep namespace `:requires` ordered alphabetically, and use "prefix notation": <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-requires-ordered)]</sup>
 
+    Actually, you should just use [`clj-refactor`](https://github.com/clojure-emacs/clj-refactor.el) with [CIDER](https://github.com/clojure-emacs/cider) and tell it to favor prefix notation in your `init.el`:
+    
+    ```emacs-lisp
+    (setq cljr-favor-prefix-notation t)
+    ```
+
+    Then you can `M-x cljr-clean-ns` to have clj-refactor put everything in the right place. Don't worry, if you get it wrong, we have a linter that will let you know about it.
+    
     **Why?** This makes reading and editing the `:require` declaration easier and faster for everyone involved, and prevents duplicate `:requires`.
 
 1.  <a name="use-existing-alias-and-refer-patterns" />Follow namespace aliasing/refer patterns used elsewhere in the codebase. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#use-existing-alias-and-refer-patterns)]</sup>
@@ -40,14 +48,11 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
     **Why?** Using an external function without requiring its namespace means it becomes implicitly dependent on some *other* namespace requiring (i.e., loading) it. If *nobody* requires `clojure.pprint`, calls like `clojure.pprint/pprint` will cause an Exception.
 
-1.  <a name="keep-imports-ordered" />Keep namespace `:imports` ordered alphabetically: <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-imports-ordered)]</sup>
+1.  <a name="keep-imports-ordered" />Keep namespace `:import`s ordered alphabetically, and use prefix notation: <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-imports-ordered)]</sup>
+
+    Actually the same advice for keeping namespace `:require`s applies here: let `clj-refactor` handle it for you.
 
     **Why?** This makes reading and editing the `:import` declaration easier and faster for everyone involved, and prevents duplicate imports.
-
-1.  <a name="use-full-classname-for-return-tags" />Use the full classname of any class you *imported* when tagging the *output* of a public function. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#use-full-classname-for-return-tags)]</sup>
-
-
-    **Why?**  Clojure will otherwise not be able to understand the tag in namespaces where the class is not imported (things will work incorrectly).
 
 #### <a name="variable-names-and-metadata" />Variable Names & Metadata
 
@@ -129,12 +134,6 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
     **Why?** It's much easier to read and refactor code when you know its scope is limited to the current namespace.
 
-1.  <a name="make-things-const" />Make things `^:const` where possible when they are simple objects like strings or numbers. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#make-things-const)]</sup>
-
-    **Why?** The compiler can inline constants, improving performance; it also reinforces the purpose of a variable.
-
-    **NOTE**: Be careful not to use const in places where the value captures some information about the environment or other settings at application launch, for example system properties. *Anything marked `^:const` will be evaluated and fixed during compilation (e.g., creation of an uberjar).* For example, a variable containing the OS type should *not* be marked `^:const` -- it will be hardcoded to whatever OS the uberjar was compiled on, and won't change when that JAR is ran on a system with a different OS.
-
 1.  <a name="tag-variables-with-arglists" />Tag variables with `:arglists` metadata if they are functions but wouldn't otherwise have it, such as when using `def` to define `partial` functions or function compositions. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#tag-variables-with-arglists)]</sup> e.g.
 
     ```clojure
@@ -205,18 +204,6 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
     **Why?** Even if it's not preventing a reflection warning, it may help people using the function understand the expected inputs and what it will return.
 
-1.  <a name="use-preconditions-and-assertions" />Use `:pre` and `:post` conditions to check input and output of functions (and `assert` inside functions) when useful. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#use-preconditions-and-assertions)]</sup> 
-
-    To avoid code clutter, it is acceptable to put multiple *small* statements on the same line, e.g.
-
-    ```clojure
-    (defn my-function [x]
-      {:pre [(string? x) (seq x)]}
-      ...)
-    ``` 
-
-    **Why?** Assertions help keep people from "shooting themselves in the foot" and using code in a way it wasn't meant to be used. They help catch bugs faster and speed up development. Even better: judiciously use schemas to validate function input and output.
-
 1.  <a name="prefer-higher-level-looping-constructs" />*Prefer* higher-level looping constructs like `for` over lower-level functions like `map` and `filter`. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#prefer-higher-level-looping-constructs)]</sup>
 
     ```clojure
@@ -263,37 +250,6 @@ Metabase has very strict code quality standards for the backend codebase; [open-
     **Why?** Doing so makes code easier to read in PRs and in the browser in GitHub, and makes editing it easy even on computers with very small screens. GitHub seems to cut off all lines that are over 119 characters, so keeping lines to 118 or less gives us one extra character just to be safe. 
 
 #### <a name="record-types-and-protocols" />Record Types & Protocols
-
-1.  <a name="protocols-should-start-with-i" />Protocol names should be camel-case and start with `I`. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#protocols-should-start-with-i)]</sup>
-
-    **Why?** This is a fairly standard convention in the OO-world and enhances readability.
-
-1.  <a name="define-defaults-mixins" />Define default implementations of methods of a protocol in a defaults mixin in the same namespace as the protocol declaration. The defaults mixin should be named something like `<Protocol>DefaultsMixin`. Mention in docstrings which methods have default implementations. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#define-defaults-mixins)]</sup>
-
-    ```clojure
-    (defn IIncrement
-      (number-value ^Number [this]
-        "Return the value of THIS as a number.")
-      (increment ^Number [this]
-        "Increment this value. (This is optional; the default implementation calls `inc`.)"))
-    
-    (def IIncrementDefaultsMixin
-      "Default implementations of methods in `IIncrement`."
-      {:increment inc})
-    ```
-
-    **Why?** Defaults mixins allow new methods to be added to protocol declarations without having to change every class that implements the protocol.
-
-1.  <a name="use-strict-extend" />Use `u/strict-extend` to extend protocols, rather than `extend` and its variations or extending it directly in a `defrecord` declaration. `merge` your implementation map with any provided defaults mixins. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#use-strict-extend)]</sup>
-
-    ```clojure
-    (u/strict-extend Number
-      IIncrement
-      (merge IIncrementDefaultsMixin
-             {:number-value identity}))
-    ```
-
-    **Why?** `u/strict-extend` catches errors in implementation maps at compile time rather than run time.
  
 1.  <a name="avoid-reflection-warnings" />Don't write any code causes reflection warnings. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#avoid-reflection-warnings)]</sup>
 
@@ -306,9 +262,3 @@ Metabase has very strict code quality standards for the backend codebase; [open-
      **Why?** Reflection causes performance issues, and fixing it is an easy win.
 
     **NOTE** Putting this line in the code while you're working on it is fine, but be careful not to check it in. It will cause Clojure to complain about libraries we depend on, logging dozens of warnings for code outside our project upon launch. We do not want to needlessly alarm users who are not doing Metabase development.
-
-
-1.  <a name="use-drop-first-arg" />Use `u/drop-first-arg` when appropriate for functions in implementation maps. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#use-drop-first-arg)]</sup>
-
-
-    **Why?** This lets you define functions that don't have useless a `_` placeholder arg for `this`, making them easier to test, use outside of a method context, or call in the REPL.
