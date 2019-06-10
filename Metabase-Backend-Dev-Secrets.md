@@ -6,3 +6,46 @@
 (metabase.db/setup-db!)
 (metabase.core.initialization-status/set-complete!)
 ```
+
+## The `test-data` Database
+
+The `test-data` Database is used for most of our tests and its definition lives in [`test-data.edn`](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/dataset_definitions/test-data.edn). When running tests, the driver "test extensions" will automatically create this database, load the appropriate data, and sync it, as needed. You can get this Database by calling `(data/db)` or get its ID, or the ID of one of its Tables or Fields, by calling `(data/id)`, `(data/id :table-name)`, or `(data/id :table-name :field-name)`, respectively. You will see these calls throughout the tests.
+
+## Running queries against the test DB
+
+The definition of MBQL lives in [`metabase.mbql.schema`](https://github.com/metabase/metabase/blob/master/src/metabase/mbql/schema.clj]). To make it easier to run MBQL queries, you can use the `data/mbql-query` macro, which will replace symbols like `$field-name` with the appropriate calls to `data/id` to get the ID of the Field in question. 
+
+```clj
+(require '[metabase.query-processor :as qp]
+         '[metabase.test.data :as data])
+
+(qp/process-query
+ (data/mbql-query venues
+   {:aggregation [[:count]]
+    :breakout    [$fields]}))
+```
+
+## Running queries with a different driver
+
+The current driver is a keyword bound to `metabase.driver/*driver*`; macros like `data/mbql-query` will look at this and generate queries with the appropriate database. Use `driver/with-driver` to rebind the dynamic var.
+
+```clj
+(driver/with-driver :postgres
+  (qp/process-query
+   (data/mbql-query venues
+     {:aggregation [[:count]]
+      :breakout    [$fields]})))
+```
+
+## Debugging QP Queries
+
+This will print the query out each time QP middleware changes it.
+
+```clj
+(binding [qp/*debug* true]
+  (driver/with-driver :postgres
+    (qp/process-query
+     (data/mbql-query venues
+       {:aggregation [[:count]]
+        :breakout    [$fields]}))))
+```
