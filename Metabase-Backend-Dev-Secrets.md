@@ -13,7 +13,7 @@ The `test-data` Database is used for most of our tests and its definition lives 
 
 ## Running queries against the test DB
 
-The definition of MBQL lives in [`metabase.mbql.schema`](https://github.com/metabase/metabase/blob/master/src/metabase/mbql/schema.clj]). To make it easier to run MBQL queries, you can use the `data/mbql-query` macro, which will replace symbols like `$field-name` with the appropriate calls to `data/id` to get the ID of the Field in question. 
+The definition of MBQL lives in [`metabase.mbql.schema`](https://github.com/metabase/metabase/blob/master/src/metabase/mbql/schema.clj]). To make it easier to run MBQL queries, you can use the `data/mbql-query` macro, which will replace symbols like `$field-name` with the appropriate calls to `data/id` to get the ID of the Field in question. You can `macroexpand-1` the `mbql-query` macro to see the exact MBQL query it generates.
 
 ```clj
 (require '[metabase.query-processor :as qp]
