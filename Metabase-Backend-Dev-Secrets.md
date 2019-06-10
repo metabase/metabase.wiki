@@ -30,6 +30,10 @@ The definition of MBQL lives in [`metabase.mbql.schema`](https://github.com/meta
 The current driver is a keyword bound to `metabase.driver/*driver*`; macros like `data/mbql-query` will look at this and generate queries with the appropriate database. Use `driver/with-driver` to rebind the dynamic var.
 
 ```clj
+(require '[metabase.query-processor :as qp]
+         '[metabase.test.data :as data]
+         '[metabase.driver :as driver])
+
 (driver/with-driver :postgres
   (qp/process-query
    (data/mbql-query venues
@@ -42,6 +46,10 @@ The current driver is a keyword bound to `metabase.driver/*driver*`; macros like
 This will print the query out each time QP middleware changes it.
 
 ```clj
+(require '[metabase.query-processor :as qp]
+         '[metabase.test.data :as data]
+         '[metabase.driver :as driver])
+
 (binding [qp/*debug* true]
   (driver/with-driver :postgres
     (qp/process-query
