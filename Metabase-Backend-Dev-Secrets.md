@@ -1,7 +1,11 @@
 ## Starting a server from the REPL
 
 ```clj
-(require 'metabase.core 'metabase.server 'metabase.db 'metabase.handler 'metabase.plugins)
+(require 'metabase.core 
+         'metabase.server 
+         'metabase.db 
+         'metabase.handler 
+         'metabase.plugins)
 (metabase.server/start-web-server! #'metabase.handler/app)
 (metabase.db/setup-db!)
 (metabase.plugins/load-plugins!)
