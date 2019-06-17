@@ -1,5 +1,7 @@
 ### NOTE: this document is out of date as does not yet discuss Metabase's [`entities`](https://github.com/metabase/metabase/tree/master/frontend/src/metabase/entities) system, which drastically reduces the need to write Redux actions or reducers to fetch or update data from the backend.
 
+See https://github.com/metabase/metabase/wiki/Frontend:-Entity-Loaders
+
 
 ***
 
