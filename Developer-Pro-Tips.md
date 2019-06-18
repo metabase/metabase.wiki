@@ -5,3 +5,21 @@ All branches are automatically built on Docker Hub under the [`metabase/metabase
 ### Closing issues using keywords
 
 You can automatically close an issue when a PR is merged by including a comment like `Resolves #1234` in the PR comments: https://help.github.com/en/articles/closing-issues-using-keywords
+
+### Suggested Reading
+
+#### General
+
+* [Glossary](https://github.com/metabase/metabase/wiki/Metabase-Glossary)
+* [MBQL Reference](https://github.com/metabase/metabase/wiki/(Incomplete)-MBQL-Reference)
+
+#### Frontend
+
+* [JavaScript Style Guide](https://github.com/metabase/metabase/wiki/Frontend:-Style-Guide)
+* [Entity Loaders](https://github.com/metabase/metabase/wiki/Frontend:-Entity-Loaders)
+* [Translation Guide](https://github.com/metabase/metabase/wiki/Frontend:-Translation-Guide)
+
+#### Backend
+
+* [Clojure Style Guide](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide)
+* [Dev Secrets](https://github.com/metabase/metabase/wiki/Metabase-Backend-Dev-Secrets)
