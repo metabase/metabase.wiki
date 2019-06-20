@@ -18,6 +18,7 @@ You can automatically close an issue when a PR is merged by including a comment 
 * [JavaScript Style Guide](https://github.com/metabase/metabase/wiki/Frontend:-Style-Guide)
 * [Entity Loaders](https://github.com/metabase/metabase/wiki/Frontend:-Entity-Loaders)
 * [Translation Guide](https://github.com/metabase/metabase/wiki/Frontend:-Translation-Guide)
+* [Metabase Components + Internal Tools](https://stats.metabase.com/_internal)
 
 #### Backend
 
