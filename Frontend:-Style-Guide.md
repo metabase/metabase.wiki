@@ -54,7 +54,7 @@ class MyComponent extends React.Component {
   2. Metabase's top-level React components and containers (`metabase/components/*`, `metabase/containers/*`, etc)
   3. Metabase's React components and containers specific to this part of the application (`metabase/*/components/*` etc)
   4. Metabase's `lib`s, `entities`, `services`, Redux files, etc
-* Prefer `const` to `let` (and never use `var`). Only use `let` if you have a specific reason to reassign the identifier.
+* Prefer `const` to `let` (and never use `var`). Only use `let` if you have a specific reason to reassign the identifier (note: this now enforced by ESLint)
 * Prefer [arrow functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions) for inline functions, especially if you need to reference `this` from the parent scope (there should almost never be a need to do `const self = this;` etc), but usually even if you don't (e.x. `array.map(x => x * 2)`).
 * Prefer `function` declarations for top-level functions, including React function components. The exception is for one-liner functions that return a value
 
@@ -77,3 +77,6 @@ function double(n) {
 
 * Prefer native `Array` methods over `underscore`'s. We polyfill all ES6 features. Use Underscore for things that aren't implemented natively.
 * Prefer [`async`/`await`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function) over using `promise.then(...)` etc directly.
+* You may use assignment destructuring or argument destructuring, but avoid deeply nested destructuring, since they can be hard to read and `prettier` sometimes formats them with extra whitespace.
+  * avoid destructuring properties from "entity"-like objects, e.x. don't do `const { display_name } = column;`
+  * don't destructure `this` directly, e.x. `const { foo } = this.props; const { bar } = this.state;` instead of `const { props: { foo }, state: { bar } } = this;`
