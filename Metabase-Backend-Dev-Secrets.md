@@ -27,7 +27,7 @@ The definition of MBQL lives in [`metabase.mbql.schema`](https://github.com/meta
 (qp/process-query
  (data/mbql-query venues
    {:aggregation [[:count]]
-    :breakout    [$fields]}))
+    :breakout    [$price]}))
 ```
 
 ## Running queries with a different driver
@@ -43,7 +43,7 @@ The current driver is a keyword bound to `metabase.driver/*driver*`; macros like
   (qp/process-query
    (data/mbql-query venues
      {:aggregation [[:count]]
-      :breakout    [$fields]})))
+      :breakout    [$price]})))
 ```
 
 ## Debugging QP Queries
