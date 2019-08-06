@@ -62,4 +62,4 @@ Use [delete cascades](http://www.mysqltutorial.org/mysql-on-delete-cascade/) by 
 
 Don't forget to add indices that cover the common access patterns. 
 
-Avoid migrations which touch existing data (adding new fields to existing tables is fine). It's better to have a constraint less (which can always be enforced by [https://github.com/plumatic/schema](Schema)).
+Avoid migrations which touch existing data (adding new fields to existing tables is fine). It's better to have a constraint less (which can always be enforced by [Schema](https://github.com/plumatic/schema)).
