@@ -58,7 +58,7 @@ Add a new changeset to `resources/migrations/000_migrations.yaml`.
 
 Use comments to explain what is being added both in terms of the whole changeset as well as documenting non-trivial fields (eg. anything that has a `:types` serialization).
 
-Use [delete cascades](http://www.mysqltutorial.org/mysql-on-delete-cascade/) by specifying `deleteCascade: true` on foreign keys where possible instead of relying on manual cleanup via `post-delete` hook.
+Use [delete cascades](https://dba.stackexchange.com/questions/44956/good-explanation-of-cascade-on-delete-update-behavior) by specifying `deleteCascade: true` on foreign keys where possible instead of relying on manual cleanup via `post-delete` hook.
 
 Don't forget to add indices that cover the common access patterns. 
 
