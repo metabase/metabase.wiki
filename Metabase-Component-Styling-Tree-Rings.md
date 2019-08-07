@@ -16,6 +16,19 @@
 }
 ```
 
+```javascript
+const Foo = () =>
+  <div className="text-brand" />
+```
+
+
+## inline style (discouraged)
+
+```javascript
+const Foo = ({ color ) =>
+  <div style={{ color: color }} />
+```
+
 ## CSS modules (deprecated)
 
 ```css
@@ -24,14 +37,24 @@
 }
 ```
 
+```javascript
+import style from "./Foo.css";
+
+const Foo = () =>
+  <div className={style.primary} />
+```
+
 ## Styled Components
 
 ```javascript
 import styled from "styled-components";
 
-const Foo = styled.div`
+const FooWrapper = styled.div`
   color: ${props => props.color}
 `;
+
+const Bar = ({ color }) =>
+  <Foo color={color} />
 ```
 
 ## Styled Components + styled-system
@@ -45,4 +68,7 @@ import { color } from "styled-system";
 const Foo = styled.div`
   ${color}
 `;
+
+const Bar = ({ color }) =>
+  <Foo color={color} />
 ```
