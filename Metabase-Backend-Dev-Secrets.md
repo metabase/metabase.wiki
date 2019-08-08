@@ -12,6 +12,21 @@
 (metabase.core.initialization-status/set-complete!)
 ```
 
+## Starting a server with nREPL and code reloading
+Add the `:nrepl` entry below to the Ring config in `project.clj`, and run `lein ring server`:
+
+```clj
+     :ring
+     {:handler      metabase.handler/app
+      :init         metabase.core/init!
+      :async?       true
+      :destroy      metabase.core/destroy
+      :nrepl        {:start? true, :port 9998}
+      :reload-paths ["src"]}
+```
+
+`:port` is optional and, if not specified, a random open port will be used. [[1]](https://github.com/weavejester/lein-ring#web-server-options)
+
 ## The `test-data` Database
 
 The `test-data` Database is used for most of our tests and its definition lives in [`test-data.edn`](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/dataset_definitions/test-data.edn). When running tests, the driver "test extensions" will automatically create this database, load the appropriate data, and sync it, as needed. You can get this Database by calling `(data/db)` or get its ID, or the ID of one of its Tables or Fields, by calling `(data/id)`, `(data/id :table-name)`, or `(data/id :table-name :field-name)`, respectively. You will see these calls throughout the tests.
