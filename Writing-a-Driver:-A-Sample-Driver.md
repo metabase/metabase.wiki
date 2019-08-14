@@ -1,1 +1,0 @@
-In this chapter we shall walk through the https://github.com/metabase/sudoku-driver project

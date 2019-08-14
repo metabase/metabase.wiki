@@ -1,1 +1,0 @@
-In which hopefully I will create a sample JDBC driver project at some point and then we will discuss it here
