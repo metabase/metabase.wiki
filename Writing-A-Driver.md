@@ -13,7 +13,7 @@ This guide is broken out into several chapters, listed below. You should start b
 *  [Chapter 1: The Basics](https://github.com/metabase/metabase/wiki/Writing-a-Driver:-The-Basics)
 *  [Chapter 2: Packaging a Driver & Metabase Plugin Basics](https://github.com/metabase/metabase/wiki/Writing-a-Driver:-Packaging-a-Driver-&-Metabase-Plugin-Basics)
 *  Chapter 3: Implementing `metabase.driver` methods
-*  Chapter 4: A Sample Driver
+*  [Chapter 4: A Sample Driver](https://github.com/metabase/metabase/wiki/Writing-a-Driver:-A-Sample-Driver)
 *  Chapter 5: Writing Drivers for SQL-Based Databases
 *  Chapter 6: A Sample SQL Driver
 *  Chapter 7: Writing Drivers for SQL-Based Databases that have a JDBC Driver
