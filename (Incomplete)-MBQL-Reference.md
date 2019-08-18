@@ -434,7 +434,7 @@ Truncation is analogous to [`date_trunc`](http://www.postgresql.org/docs/8.1/sta
         <td><tt>day-of-week</tt></td>
         <td><i>extraction</i></td>
         <td><tt>2 [Monday]</tt></td>
-        <td>Day of week, with Sunday as the first day of the week (<tt>1</tt>) to Saturday(<tt>6</tt>)</td>
+        <td>Day of week, with Sunday as the first day of the week (<tt>1</tt>) to Saturday(<tt>7</tt>)</td>
     </tr>
     <tr>
         <td><tt>day-of-month</tt></td>
