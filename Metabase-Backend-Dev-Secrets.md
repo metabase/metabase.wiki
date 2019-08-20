@@ -1,3 +1,17 @@
+## Setting up the app DB.
+
+If you see a message like this:
+
+```
+DB is not set up. Make sure to call set-default-db-connection! or bind *db-connection*
+```
+
+You just need to set up the app DB.
+
+```clj
+(metabase.db/setup-db!)
+```
+
 ## Starting a server from the REPL
 
 ```clj
