@@ -1,4 +1,8 @@
-**IMPORTANT NOTE**: This guide is somewhat incomplete. Some features are missing and others could use clarification. For an always up-to-date guide to the syntax of MBQL, check out https://github.com/metabase/metabase/blob/master/src/metabase/mbql/schema.clj
+# IMPORTANT NOTE
+
+# This guide is incomplete, and it is also out of date. Some features are missing or different, and others could use clarification. For an always up-to-date guide to the syntax of MBQL, check out https://github.com/metabase/metabase/blob/master/src/metabase/mbql/schema.clj. 
+
+# This guide is still useful to understand some of the design philosophy around MBQL, but should no longer be used as a grammar reference.
 
 ###### Intro
 
