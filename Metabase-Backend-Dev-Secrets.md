@@ -75,6 +75,48 @@ The current driver is a keyword bound to `metabase.driver/*driver*`; macros like
       :breakout    [$price]})))
 ```
 
+## Running queries with a different dataset
+
+The `test-data` dataset is sufficient for many purposes, but sometimes you need to test against different data. You can easily switch out the dataset used internally by `data/id`, `data/db`, `data/mbql-query`, and the like by using the `data/dataset` macro:
+
+```clj
+(require '[metabase.test.data :as data])
+
+(data/dataset sad-toucan-incidents
+  (data/mbql-query incidents
+    {:breakout [$timestamp]}))
+```
+
+`data/dataset` will rebind functions used internally by `data/id` and `data/db`, causing them to create a database and load the data from that dataset for the current driver on-demand the first time one of them is called (whether directly or via something like `data/mbql-query`). The second arg to the macro, the dataset to load, can be one of the following:
+
+  *  A symbol...
+     *  ...naming a dataset definition in either the current namespace, or in `metabase.test.data.dataset-definitions`. 
+
+        ```clj
+        (data/dataset sad-toucan-incidents ...)
+        ```
+
+     *  ...qualified by a namespace, naming a dataset definition in that namespace.
+
+        ```clj
+        (data/dataset my-namespace/my-dataset-def ...)
+        ```
+
+     *  ...naming a local binding.
+
+        ```clj
+        (let [my-dataset-def (get-dataset-definition)]
+          (data/dataset my-dataset-def ...)
+        ```
+
+  *  An inline dataset definition:
+
+     ```clj
+     (data/dataset (get-dataset-definition) ...)
+     ```
+
+Most of the datasets you'll see in use in the tests are defined externally in EDN files in the [`dataset_definitions` directory](https://github.com/metabase/metabase/tree/master/test/metabase/test/data/dataset_definitions), or defined as a top-level form the same namespace as the test. See the [`metabase.test.data.interface` namespace](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/interface.clj) for more details, or for more info on how to create your own dataset.
+
 ## Debugging QP Queries
 
 This will print the query out each time QP middleware changes it.
