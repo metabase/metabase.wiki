@@ -190,20 +190,6 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
     **Why?** Small functions are much easier to test, understand, and tweak. Extra credit: there's a good discussion about keeping Clojure functions simple and small [here](https://www.devcycle.co.uk/blog/clojure-is-the-devil/#simple-and-small). 
 
-1.  <a name="add-type-tags-when-appropriate" />Don't hesitate to add type tags to functions when it improves clarity. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#add-type-tags-when-appropriate)]</sup> 
-
-    ```clojure
-    ;; acceptable
-    (defn format-date [date]
-      ...)
-    
-    ;; better
-    (defn format-date ^String [^java.util.Date date]
-      ...)
-    ```
-
-    **Why?** Even if it's not preventing a reflection warning, it may help people using the function understand the expected inputs and what it will return.
-
 1.  <a name="prefer-higher-level-looping-constructs" />*Prefer* higher-level looping constructs like `for` over lower-level functions like `map` and `filter`. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#prefer-higher-level-looping-constructs)]</sup>
 
     ```clojure
