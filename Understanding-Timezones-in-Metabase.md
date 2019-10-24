@@ -37,12 +37,12 @@ All three are nested within `data`.
      ["2019-04-01T00:00:00.000-07:00"],
    ],
    results_timezone: "US/Pacific",
-   report_timezone: "US/Pacific",
+   requested_timezone: "US/Pacific",
    ...other keys omitted
 }
 ```
 
-* **Report Timezone** –
+* **Requested Timezone** –
 This is the timezone where an admin has requested queries be run.
 It is not always set.
 * **Results Timezone** –
