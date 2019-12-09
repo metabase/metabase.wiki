@@ -69,4 +69,4 @@ Some things to keep in mind:
 
 # Running Custom Queries
 
-Queries are written in our custom JSON-based query language, MBQL. You can view the reference [here](https://github.com/metabase/metabase/wiki/Query-Language-%2798). Before trying to run your own MBQL queries, you should familiarize yourself with how they look by constructing a few queries in Metabase and using the Web inspector to see how the request bodies map to them.
+Queries are written in our custom JSON-based query language, MBQL. [View the MBQL reference here](https://github.com/metabase/metabase/wiki/(Incomplete)-MBQL-Reference). Before trying to run your own MBQL queries, you should familiarize yourself with how they look by constructing a few queries in Metabase and using the Web inspector to see how the request bodies map to them.
