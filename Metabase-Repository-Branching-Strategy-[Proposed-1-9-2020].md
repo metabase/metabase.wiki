@@ -1,6 +1,6 @@
 ## Branching Strategy:
 1) All bug fixes go into last release-0.XX.x branch
-2) Regularly merge release back into master (weekly?)
+2) Regularly merge release-0.XX.x back into master (weekly?)
 3) Refactoring, new features, test improvements, ux polish changes all go into `master`
 
 ### Why? 
