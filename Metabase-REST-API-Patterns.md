@@ -1,5 +1,11 @@
 ## General Patterns used in the Metabase REST API 
 
+I'm hoping we can write down:
+
+*  Patterns for using the REST API with a client (e.g. the JS web app frontend), and code examples
+*  Patterns for handling REST API requests in the backend, and code examples
+*  Reasoning behind any patterns that aren't obvious
+
 ### Requests
 
 #### Auth 
