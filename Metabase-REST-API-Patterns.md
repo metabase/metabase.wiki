@@ -30,4 +30,4 @@ We are in the process of standardizing all of these to come back with an `:error
 
 #### Async Responses
 
-###### TODO
+Async responses return a `202` status and stream the body. The body should include a `_status` JSON key so that the frontend can dispatch on non-OK responses. In particular, if an exception is thrown we want the frontend to display it.
