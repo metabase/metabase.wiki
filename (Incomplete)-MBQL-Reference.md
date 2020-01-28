@@ -512,7 +512,7 @@ The following are valid aggregation clauses:
 
 *  [`avg`](#avg-aggregation)
 *  [`count`](#count-aggregation)
-*  [`count-where`)(#count-where-aggregation)
+*  [`count-where`](#count-where-aggregation)
 *  [`cum-count`](#cumulative-count-aggregation)
 *  [`cum-sum`](#cumulative-sum-aggregation)
 *  [`distinct`](#distinct-aggregation)
