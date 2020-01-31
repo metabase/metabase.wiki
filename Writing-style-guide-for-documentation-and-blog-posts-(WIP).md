@@ -89,3 +89,7 @@ Lastly, use an en dash when indicating a numeric range, and don't put spaces aro
 ## Ampersands (&)
 
 Only use these when they're part of a proper noun, like "Bourbon & Branch," never as a substitute for the word "and."
+
+# Further reading
+
+Check out [The Elements of Typographic Style](https://en.wikipedia.org/wiki/The_Elements_of_Typographic_Style).
