@@ -15,7 +15,7 @@ Headings should use sentence case rather than title case, and should not end wit
 
 > **Wrong:** This Is a Morally Inferior Heading.
 
-> **Also wrong:" Here is a list heading:
+> **Also wrong:** Here is a heading before a list:
 
 Keep your headings short; no more than about seven words.
 
