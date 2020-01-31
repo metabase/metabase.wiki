@@ -84,7 +84,7 @@ Hyphens are primarily used when forming compound adjectives, e.g. "a long-overdu
 
 Em dashes can be used as a break in a sentence or as a parenthetical, and should have a space before and after. E.g., "This is why Metabase &mdash; and other open source products &mdash; are so great."
 
-Lastly, use an en dash when indicating a numeric range, and should not have spaces around them. E.g. "This feature was present in versions 20–33."
+Lastly, use an en dash when indicating a numeric range, and don't put spaces around them. E.g. "This feature was present in versions 20–33."
 
 ## Ampersands (&)
 
