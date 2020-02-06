@@ -19,6 +19,8 @@ describe("homepage",() => {
 })
 ```
 
+We strongly prefer using selectors like `cy.findByText()` and `cy.findByLabelText()` from [`@testing-library/cypress`](https://github.com/testing-library/cypress-testing-library) since they encourage writing tests that don't depend on implementation details like CSS class names.
+
 ## Cypress Documentation
 
 * Introduction: https://docs.cypress.io/guides/core-concepts/introduction-to-cypress.html#Querying-by-Text-Content
@@ -28,7 +30,7 @@ describe("homepage",() => {
 ## Tips/Gotchas
 
 ### `contains` vs `find` vs `get`
-Cypress has a set of similar commands for selecting elements. Here are some tips for using them:
+(TODO: talk about `@testing-library/cypress`). Cypress has a set of similar commands for selecting elements. Here are some tips for using them:
 * `contains` is case-sensitive to the text *in the DOM*. If it’s not matching text you’d expect, check that CSS hasn’t updated the case.
 * `contains` matches substrings, so if you see “filter by” and “Add a filter”, `contains(“filter”)` will match both. To avoid these issues, you can either pass a regexp that pins the start/end of the string or pass a selector in addition to the string: `.contains(selector, content)`.
 * `find` will let you search within your previous selection. `get` will search the entire page even if chained.
