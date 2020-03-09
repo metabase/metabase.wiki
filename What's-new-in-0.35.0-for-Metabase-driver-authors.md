@@ -1,4 +1,8 @@
-A few things have changed in Metabase 0.35.0 for Metabase drivers. For JDBC-based drivers, you probably won't need to change anything. For other drivers, you'll need to implement a new method. Changes are listed below:
+A few things have changed in Metabase 0.35.0 for Metabase drivers. For JDBC-based drivers, you probably won't need to change anything. For other drivers, you'll need to implement a new method.
+
+The easiest way to make sure your driver is compatible with Metabase 1.35.0 is to try it! If you're an Emacs user, load the source up in CIDER and see what gets highlighted red because it is deprecated and change as needed.
+
+Changes are listed below:
 
 ## ToC
 
