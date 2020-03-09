@@ -6,9 +6,11 @@ A few things have changed in Metabase 0.35.0 for Metabase drivers. For JDBC-base
   * [`execute-query` replaced by `execute-query-reducible`](#execute-query-replaced-by-execute-query-reducible)
   * [`metabase.driver/process-query-in-context` removed](#metabasedriverprocess-query-in-context-removed)
 * [Deprecated and renamed methods](#deprecatedrenamed-methods)
-  * [`metabase.driver.date-add` is deprecated in favor of `metabase.driver.sql.query-processor/add-interval-honeysql-form`](#metabasedriverdate-add-is-deprecated-in-favor-of-metabasedriversqlquery-processoradd-interval-honeysql-form)
-  * [`metabase.driver.sql.query-processor/current-datetime-fn` is deprecated in favor of `metabase.driver.sql.query-processor/current-datetime-honeysql-form`](#metabasedriversqlquery-processorcurrent-datetime-fn-is-deprecated-in-favor-of-metabasedriversqlquery-processorcurrent-datetime-honeysql-form)
-  * [`metabase.driver.sql-jdbc.execute/set-timezone-sql` is now considered deprecated; new method `metabase.driver.sql-jdbc.execute/connection-with-time-zone` replaces it](#metabasedriversql-jdbcexecuteset-timezone-sql-is-now-considered-deprecated-new-method-metabasedriversql-jdbcexecuteconnection-with-time-zone-replaces-it)
+  * Things you should change in all driver implementations
+    * [`metabase.driver.date-add` is deprecated in favor of `metabase.driver.sql.query-processor/add-interval-honeysql-form`](#metabasedriverdate-add-is-deprecated-in-favor-of-metabasedriversqlquery-processoradd-interval-honeysql-form)
+    * [`metabase.driver.sql.query-processor/current-datetime-fn` is deprecated in favor of `metabase.driver.sql.query-processor/current-datetime-honeysql-form`](#metabasedriversqlquery-processorcurrent-datetime-fn-is-deprecated-in-favor-of-metabasedriversqlquery-processorcurrent-datetime-honeysql-form)
+  * Things you should change in new driver implementations  
+    * [`metabase.driver.sql-jdbc.execute/set-timezone-sql` is now considered deprecated; new method `metabase.driver.sql-jdbc.execute/connection-with-time-zone` replaces it](#metabasedriversql-jdbcexecuteset-timezone-sql-is-now-considered-deprecated-new-method-metabasedriversql-jdbcexecuteconnection-with-time-zone-replaces-it)
 * [New features](#new-features)
   * [`:regex`](#regex)
 
