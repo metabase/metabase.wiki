@@ -16,7 +16,8 @@ Changes are listed below:
   * Things you should change in new driver implementations  
     * [`metabase.driver.sql-jdbc.execute/set-timezone-sql` is now considered deprecated; new method `metabase.driver.sql-jdbc.execute/connection-with-time-zone` replaces it](#metabasedriversql-jdbcexecuteset-timezone-sql-is-now-considered-deprecated-new-method-metabasedriversql-jdbcexecuteconnection-with-time-zone-replaces-it)
 * [New features](#new-features)
-  * [`:regex`](#regex)
+  * [New MBQL functions](#new-mbql-functions)
+  * [Changes to existing MBQL functions](#changes-to-existing-mbql-functions)
 
 # Potentially Breaking Changes
 
