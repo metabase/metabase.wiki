@@ -99,6 +99,37 @@ Core Metabase drivers continue to use `set-timezone-sql` for the time being, so 
 
 # New features
 
-## `:regex`
+## New MBQL functions
 
-TODO -- explain this
+### General utilities
+
+We added `:case` and `:coalesce` expressions. They both follow standard SQL definitions and semantics. 
+
+`:coalesce` needs only be implemented if the driver supports `:expressions` flag.
+
+### String extraction functions
+
+We added the following string functions to custom expressions: `:substring`, `:trim`, `:rtrim`, `:ltrim`, `:upper`, `:lower`, `:replace`, `:concat`, `:length`, and `:regex-match-first`. They all follow standard SQL definitions and semantics. `:trim`, `:rtrim`, `:ltrim` only come in 1-airity. 
+
+These only need to be implemented if the driver supports `:expressions` flag. If the driver does not support regular expressions, you can set the new flag `:regex` to `false`.
+
+### Math functions
+
+We added the following math functions to custom expressions: `:round`, `:ceil`, `:floor`, `:abs`, `:power`, `:sqrt`, `:log`, and `:exp`. They all follow standard SQL definitions and semantics. `:log` is base-10 logarithm.
+
+These only need to be implemented if the driver supports `:expressions` flag. `:power`, `:sqrt`, `:log`, and `:exp` are further governed by `:advanced-math-expressions` flag.
+
+### Aggregations
+
+We added the following aggregations: `:variance`, `:median`, `:percentile`. `:variance` is implemented as population variance. Note that `:median` is just sugar for 0.5 percentile.
+
+`:variance` falls under `:standard-deviation-aggregations` flag. Support for `:median` and `:percentile` is declared by the new `:percentile-aggregations` flag. 
+
+## Changes to existing MBQL functions
+
+* `:stddev` is now implemented as population standard deviation.
+
+* You can now use expressions as arguments to aggregations and filters:
+```
+[:count-where [:between [:- [:round [:power [:field-id (data/id :venues :price)] 2]] 1] 1 5]]
+```
