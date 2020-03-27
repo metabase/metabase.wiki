@@ -9,6 +9,8 @@ Changes are listed below:
 * [Potentially Breaking Changes](#potentially-breaking-changes)
   * [`execute-query` replaced by `execute-query-reducible`](#execute-query-replaced-by-execute-query-reducible)
   * [`metabase.driver/process-query-in-context` removed](#metabasedriverprocess-query-in-context-removed)
+  * [MBQL aggregation `:stddev` is now implemented as population standard deviation](#mbql-aggregation-stddev-is-now-implemented-as-population-standard-deviation)
+  * [MBQL aggregations and filters now take arbitrary expressions as arguments](#mbql-aggregations-and-filters-now-take-arbitrary-expressions-as-arguments)
 * [Deprecated and renamed methods](#deprecatedrenamed-methods)
   * Things you should change in all driver implementations
     * [`metabase.driver.date-add` is deprecated in favor of `metabase.driver.sql.query-processor/add-interval-honeysql-form`](#metabasedriverdate-add-is-deprecated-in-favor-of-metabasedriversqlquery-processoradd-interval-honeysql-form)
@@ -82,6 +84,15 @@ The `:sql-jdbc` driver has a default implementation for `execute-query-reducbile
 
 Because drivers can now hold connections or cursors open as needed in `execute-query-reducible`, `process-query-in-context` is not longer needed and has been removed. Few drivers implemented this method, and those that did should migrate the logic to their implementation of `execute-query-reducible`
 
+## MBQL aggregation `:stddev` is now implemented as population standard deviation
+
+## MBQL aggregations and filters now take arbitrary expressions as arguments
+
+For instance the following is now valid MBQL:
+```
+[:count-where [:between [:- [:round [:power [:field-id (data/id :venues :price)] 2]] 1] 1 5]]
+```
+
 # Deprecated/renamed methods
 
 ## `metabase.driver.date-add` is deprecated in favor of `metabase.driver.sql.query-processor/add-interval-honeysql-form`
@@ -125,12 +136,3 @@ These only need to be implemented if the driver supports `:expressions` flag. `:
 We added the following aggregations: `:variance`, `:median`, `:percentile`. `:variance` is implemented as population variance. Note that `:median` is just sugar for 0.5 percentile.
 
 `:variance` falls under `:standard-deviation-aggregations` flag. Support for `:median` and `:percentile` is declared by the new `:percentile-aggregations` flag. 
-
-## Changes to existing MBQL functions
-
-* `:stddev` is now implemented as population standard deviation.
-
-* You can now use expressions as arguments to aggregations and filters:
-```
-[:count-where [:between [:- [:round [:power [:field-id (data/id :venues :price)] 2]] 1] 1 5]]
-```
