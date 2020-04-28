@@ -38,7 +38,7 @@ Add the `:nrepl` entry below to the Ring config in `project.clj`, and run `lein 
 
 ## The `test-data` Database
 
-The `test-data` Database is used for most of our tests and its definition lives in [`test-data.edn`](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/dataset_definitions/test-data.edn). When running tests, the driver "test extensions" will automatically create this database, load the appropriate data, and sync it, as needed. You can get this Database by calling `(data/db)` or get its ID, or the ID of one of its Tables or Fields, by calling `(data/id)`, `(data/id :table-name)`, or `(data/id :table-name :field-name)`, respectively. You will see these calls throughout the tests.
+The `test-data` Database is used for most of our tests and its definition lives in [`test-data.edn`](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/dataset_definitions/test-data.edn). When running tests, the driver "test extensions" will automatically create this database, load the appropriate data, and sync it, as needed. You can get this Database by calling `(metabase.test/db)` or get its ID, or the ID of one of its Tables or Fields, by calling `(metabase.test/id)`, `(metabase.test/id :table-name)`, or `(metabase.test/id :table-name :field-name)`, respectively. You will see these calls throughout the tests.
 
 ## Running queries against the test DB
 
