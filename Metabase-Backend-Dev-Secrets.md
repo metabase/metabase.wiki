@@ -19,19 +19,14 @@ You just need to set up the app DB.
 ## Starting a server from the REPL
 
 ```clj
-(require 'metabase.core 
-         'metabase.server 
-         'metabase.db 
-         'metabase.handler 
-         'metabase.plugins)
-(metabase.server/start-web-server! #'metabase.handler/app)
-(metabase.db/setup-db!)
-(metabase.plugins/load-plugins!)
-(metabase.core.initialization-status/set-complete!)
+(require 'dev)
+(dev/start!)
 ```
 
 ## Starting a server with nREPL and code reloading
 Add the `:nrepl` entry below to the Ring config in `project.clj`, and run `lein ring server`:
+
+###### IMPORTANT NOTE: `lein ring server` is currently not working correctly -- see https://github.com/metabase/metabase/issues/12181 -- so this won't work until we fix it. (Not super high priority).
 
 ```clj
      :ring
@@ -51,89 +46,83 @@ The `test-data` Database is used for most of our tests and its definition lives 
 
 ## Running queries against the test DB
 
-The definition of MBQL lives in [`metabase.mbql.schema`](https://github.com/metabase/metabase/blob/master/src/metabase/mbql/schema.clj]). To make it easier to run MBQL queries, you can use the `data/mbql-query` macro, which will replace symbols like `$field-name` with the appropriate calls to `data/id` to get the ID of the Field in question. You can `macroexpand-1` the `mbql-query` macro to see the exact MBQL query it generates.
+The definition of MBQL lives in `metabase.mbql.schema`. To make it easier to run MBQL queries, you can use the `metabase.test/mbql-query` macro, which will replace symbols like `$field-name` with the appropriate calls to `data/id` to get the ID of the Field in question. You can `macroexpand-1` the `mbql-query` macro to see the exact MBQL query it generates.
 
 ```clj
 (require '[metabase.query-processor :as qp]
-         '[metabase.test.data :as data])
+         '[metabase.test :as mt])
 
 (qp/process-query
- (data/mbql-query venues
+ (mt/mbql-query venues
    {:aggregation [[:count]]
     :breakout    [$price]}))
 ```
 
 ## Running queries with a different driver
 
-The current driver is a keyword bound to `metabase.driver/*driver*`; macros like `data/mbql-query` will look at this and generate queries with the appropriate database. Use `driver/with-driver` to rebind the dynamic var.
+The current driver is a keyword bound to `metabase.driver/*driver*`; macros like `metabase.test/mbql-query` will look at this and generate queries with the appropriate database. Use `driver/with-driver` to rebind the dynamic var.
 
 ```clj
 (require '[metabase.query-processor :as qp]
-         '[metabase.test.data :as data]
+         '[metabase.test :as mt]
          '[metabase.driver :as driver])
 
 (driver/with-driver :postgres
   (qp/process-query
-   (data/mbql-query venues
+   (mt/mbql-query venues
      {:aggregation [[:count]]
       :breakout    [$price]})))
 ```
 
 ## Running queries with a different dataset
 
-The `test-data` dataset is sufficient for many purposes, but sometimes you need to test against different data. You can easily switch out the dataset used internally by `data/id`, `data/db`, `data/mbql-query`, and the like by using the `data/dataset` macro:
+The `test-data` dataset is sufficient for many purposes, but sometimes you need to test against different data. You can easily switch out the dataset used internally by `metabase.test/id`, `metabase.test/db`, `metabase.test/mbql-query`, and the like by using the `metabase.test/dataset` macro:
 
 ```clj
-(require '[metabase.test.data :as data])
+(require '[metabase.test :as mt])
 
-(data/dataset sad-toucan-incidents
-  (data/mbql-query incidents
+(mt/dataset sad-toucan-incidents
+  (mt/mbql-query incidents
     {:breakout [$timestamp]}))
 ```
 
-`data/dataset` will rebind functions used internally by `data/id` and `data/db`, causing them to create a database and load the data from that dataset for the current driver on-demand the first time one of them is called (whether directly or via something like `data/mbql-query`). The second arg to the macro, the dataset to load, can be one of the following:
+`metabase.test/dataset` will rebind functions used internally by `metabase.test/id` and `metabase.test/db`, causing them to create a database and load the data from that dataset for the current driver on-demand the first time one of them is called (whether directly or via something like `metabase.test/mbql-query`). The second arg to the macro, the dataset to load, can be one of the following:
 
   *  A symbol...
      *  ...naming a dataset definition in either the current namespace, or in `metabase.test.data.dataset-definitions`. 
 
         ```clj
-        (data/dataset sad-toucan-incidents ...)
+        (mt/dataset sad-toucan-incidents ...)
         ```
 
      *  ...qualified by a namespace, naming a dataset definition in that namespace.
 
         ```clj
-        (data/dataset my-namespace/my-dataset-def ...)
+        (mt/dataset my-namespace/my-dataset-def ...)
         ```
 
      *  ...naming a local binding.
 
         ```clj
         (let [my-dataset-def (get-dataset-definition)]
-          (data/dataset my-dataset-def ...)
+          (mt/dataset my-dataset-def ...)
         ```
 
   *  An inline dataset definition:
 
      ```clj
-     (data/dataset (get-dataset-definition) ...)
+     (mt/dataset (get-dataset-definition) ...)
      ```
 
 Most of the datasets you'll see in use in the tests are defined externally in EDN files in the [`dataset_definitions` directory](https://github.com/metabase/metabase/tree/master/test/metabase/test/data/dataset_definitions), or defined as a top-level form the same namespace as the test. It's worth going thru the existing definitions to see if there's already something that will work for the test you want -- with some databases, loading a new dataset can be very slow! See [`metabase.test.data.dataset-definitions`](https://github.com/metabase/metabase/tree/master/test/metabase/test/data) for predefined dataset definitions shared throughout the test codebase, or the [`metabase.test.data.interface` namespace](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/interface.clj) for the schema and functions you can use to create a new dataset.
 
-## Debugging QP Queries
-
-This will print the query out each time QP middleware changes it.
+## Debugging Stuff
 
 ```clj
-(require '[metabase.query-processor :as qp]
-         '[metabase.test.data :as data]
-         '[metabase.driver :as driver])
+(require '[metabase.test :as mt])
 
-(binding [qp/*debug* true]
-  (driver/with-driver :postgres
-    (qp/process-query
-     (data/mbql-query venues
-       {:aggregation [[:count]]
-        :breakout    [$fields]}))))
+(mt/with-log-level :trace
+  (do-something))
 ```
+
+Will increase the log level and print out tons of useful messages for the Query Processor and other code. (In Emacs, this shows up in the `*nrepl-connection*` buffer, rather than the CIDER REPL buffer.)
