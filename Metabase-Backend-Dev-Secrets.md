@@ -70,6 +70,16 @@ The current driver is a keyword bound to `metabase.driver/*driver*`; macros like
       :breakout    [$price]})))
 ```
 
+## Changing the current test drivers
+
+By default, tests run only against H2, or whatever the value of the `DRIVERS` env var is, so they don't take the rest of your life to run. You can change the set of drivers to test against from the REPL:
+
+```clj
+(require '[metabase.test :as mt])
+
+(mt/set-test-drivers! #{:postgres})
+```
+
 ## Running queries with a different dataset
 
 The `test-data` dataset is sufficient for many purposes, but sometimes you need to test against different data. You can easily switch out the dataset used internally by `metabase.test/id`, `metabase.test/db`, `metabase.test/mbql-query`, and the like by using the `metabase.test/dataset` macro:
