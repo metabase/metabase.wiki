@@ -1,3 +1,7 @@
+# IMPORTANT NOTE
+
+This page is a bit out-of-date (04/25/2020) and there are even easier ways to do these things. We need to update this page. Ask @camsaul or @sbelak for updated secret tips in the meantime. 
+
 ## Setting up the app DB.
 
 If you see a message like this:
