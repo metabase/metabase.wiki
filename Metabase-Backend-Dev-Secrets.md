@@ -14,6 +14,8 @@ You just need to set up the app DB.
 
 ## Starting a server from the REPL
 
+This is a really good way to get the server up and running for development with all of the drivers. Start the REPL through your normal means (`clojure-jack-in`, `lein repl`, etc)
+
 ```clj
 (require 'dev)
 (dev/start!)
