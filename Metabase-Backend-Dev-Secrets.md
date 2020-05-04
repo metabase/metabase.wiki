@@ -124,6 +124,22 @@ The `test-data` dataset is sufficient for many purposes, but sometimes you need 
 
 Most of the datasets you'll see in use in the tests are defined externally in EDN files in the [`dataset_definitions` directory](https://github.com/metabase/metabase/tree/master/test/metabase/test/data/dataset_definitions), or defined as a top-level form the same namespace as the test. It's worth going thru the existing definitions to see if there's already something that will work for the test you want -- with some databases, loading a new dataset can be very slow! See [`metabase.test.data.dataset-definitions`](https://github.com/metabase/metabase/tree/master/test/metabase/test/data) for predefined dataset definitions shared throughout the test codebase, or the [`metabase.test.data.interface` namespace](https://github.com/metabase/metabase/blob/master/test/metabase/test/data/interface.clj) for the schema and functions you can use to create a new dataset.
 
+## Using settings in tests
+
+Accessing some settings will require the main Metabase database to be accessible in your test.
+
+Example:
+
+```clj
+(metabase.public-settings/site-uuid)
+```
+
+To set up the main Metabase database for use in your tests, do the following at the top of the test:
+
+```clj
+(use-fixtures :once (fixtures/initialize :db))
+```
+
 ## Debugging Stuff
 
 ```clj
