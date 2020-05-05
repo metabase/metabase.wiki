@@ -11,7 +11,7 @@ You just need to set up the app DB.
 ```clj
 (metabase.db/setup-db!)
 ```
-This process is slightly different in a test. To set up the main Metabase database for use in your tests, do the following at the top of the test:
+This process is slightly different in a test. To set up the app database for use in your tests, do the following at the top of the test:
 
 ```clj
 (use-fixtures :once (fixtures/initialize :db))
