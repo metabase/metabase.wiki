@@ -231,7 +231,7 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
     **Why?** This enhances readability and is nicer to look at.
 
-1. <a name="keep-lines-to-118-chars" />Try to keep lines 118 characters wide or less.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-lines-to-120-chars)]</sup>
+1. <a name="keep-lines-to-118-chars" />Try to keep lines 118 characters wide or less.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-lines-to-118-chars)]</sup>
 
     You can achieve this in Emacs with the following:
 
