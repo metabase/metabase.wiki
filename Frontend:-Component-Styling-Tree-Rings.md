@@ -44,7 +44,7 @@ const Foo = () =>
   <div className={style.primary} />
 ```
 
-## Styled Components
+## [Styled Components](https://styled-components.com/)
 
 ```javascript
 import styled from "styled-components";
@@ -57,7 +57,7 @@ const Bar = ({ color }) =>
   <Foo color={color} />
 ```
 
-## Styled Components + styled-system
+## Styled Components + [styled-system](https://styled-system.com/)
 
 e.x.
 
