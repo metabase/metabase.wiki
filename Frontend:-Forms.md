@@ -72,7 +72,7 @@ Built-in field `type`s are defined in [metabase/components/form/FormWidget](http
 
 ### Validation
 
-You might have noticed the `validate` API above. These are simple chainable validators compatible with this form library, and are provided by [`metabase/lib/validate`](https://github.com/metabase/metabase/blob/master/frontend/src/metabase/lib/validate). You can add additional validators in that file.
+You might have noticed the `validate` API above. These are simple chainable validators compatible with this form library, and are provided by [`metabase/lib/validate`](https://github.com/metabase/metabase/blob/master/frontend/src/metabase/lib/validate.js). You can add additional validators in that file.
 
 Server-side validation and other errors are returned in a standard format understood by `<Form>`.
 
