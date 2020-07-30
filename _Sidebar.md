@@ -1,4 +1,4 @@
-## ![Metabase Logo](https://www.metabase.com/images/logo.svg) Metabase Dev Wiki
+![Metabase Logo](https://www.metabase.com/images/logo.svg)
 
   * Backend
     * [Adding a new model](./Adding-a-new-model)
