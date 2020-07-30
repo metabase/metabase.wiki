@@ -32,5 +32,6 @@
     * [Adding Test Extensions, Tests, and Setting up CI](./Writing-a-Driver%3A-Adding-Test-Extensions,-Tests,-and-Setting-up-CI)
   * Driver Notices
     * [What's new in 0.35.0 for Metabase driver authors](./What's-new-in-0.35.0-for-Metabase-driver-authors)
+    * [0.36 driver changes](./Drivers%3A-0.36-driver-changes)
   * [Writing style guide for documentation and blog posts (WIP)](./Writing-style-guide-for-documentation-and-blog-posts-(WIP))
 
