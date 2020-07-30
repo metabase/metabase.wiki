@@ -1,0 +1,5 @@
+Metabase 0.36 [introduced reorderable table columns in the Data Model](https://www.metabase.com/blog/v36-release-announcement/index.html). As part of this change, we now take into account the order of fields as they exist in the database. For JDBC-based drivers, you probably won't need to change anything.
+
+If you're developing a custom Metabase driver that uses a custom `describe-table-fields` method, you will need to include a new field in the method response ([`database-position`](https://github.com/metabase/metabase/blob/edf1c0366cfa754cb929b20d00256ff4a6a36fa9/src/metabase/driver/sql_jdbc/sync.clj#L199)) that indicates the order of the field in the database.
+
+If your database does not support field ordering, you can set the value to `0` and Metabase will use alphabetical sorting. You can see more details on how we sort database fields in the [`table:update_field_positions!`](https://github.com/metabase/metabase/blob/edf1c0366cfa754cb929b20d00256ff4a6a36fa9/src/metabase/models/table.clj#L81) method.
