@@ -139,3 +139,7 @@ Most of the datasets you'll see in use in the tests are defined externally in ED
 ```
 
 Will increase the log level and print out tons of useful messages for the Query Processor and other code. (In Emacs, this shows up in the `*nrepl-connection*` buffer, rather than the CIDER REPL buffer.)
+
+## Running Various DBs Locally
+
+https://github.com/metabase/dev-scripts has scripts for running Docker images with the appropriate env vars to test against different DBs we support such as MariaDB or Spark SQL.
