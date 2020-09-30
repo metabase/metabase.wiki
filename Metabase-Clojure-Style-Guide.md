@@ -54,6 +54,8 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
     **Why?** This makes reading and editing the `:import` declaration easier and faster for everyone involved, and prevents duplicate imports.
 
+    **Note:** I've changed my mind about this and have converted to the dark side and prefer non-prefix style. Prefix style is just to hard to do manually for people who aren't using `clj-refactor`, and leads to more merge conflicts. But we have a linter for this so we'd have to update most of our ~800 namespaces to switch to non-prefix style. PRs welcome
+
 #### <a name="variable-names-and-metadata" />Variable Names & Metadata
 
 1.  <a name="prefer-more-verbose-names" />Prefer longer, more verbose names for functions and variables; avoid abbreviations unless they are well-known and conventional in the Clojure world. `acc`, `i`, `pred`, `coll`, `n`, `s`, `k`, and `f` are examples of well-known conventions; any Clojure developer has seen them before and can tell you what they mean. Avoid unconventional abbreviations like `tbl` and unclear variable names like `xs'`. A good function or variable name should make its purpose immediately clear. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#prefer-more-verbose-names)]</sup>
