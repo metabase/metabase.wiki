@@ -190,7 +190,7 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
 1.  <a name="break-up-larger-functions" />Break up larger functions (> 10 lines) whenever possible. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#break-up-larger-functions)]</sup>
 
-    **Why?** Small functions are much easier to test, understand, and tweak. Extra credit: there's a good discussion about keeping Clojure functions simple and small [here](https://www.devcycle.co.uk/blog/clojure-is-the-devil/#simple-and-small). 
+    **Why?** Small functions are much easier to test, understand, and tweak. Extra credit: there's a good discussion about keeping Clojure functions simple and small [here](https://www.devcycle.co.uk/clojure-is-the-devil/#simple-and-small). 
 
 1.  <a name="prefer-higher-level-looping-constructs" />*Prefer* higher-level looping constructs like `for` over lower-level functions like `map` and `filter`. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#prefer-higher-level-looping-constructs)]</sup>
 
