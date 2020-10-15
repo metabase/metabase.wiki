@@ -31,7 +31,8 @@
     * [A Sample Driver](./Writing-a-Driver%3A-A-Sample-Driver)
     * [Adding Test Extensions, Tests, and Setting up CI](./Writing-a-Driver%3A-Adding-Test-Extensions,-Tests,-and-Setting-up-CI)
   * Driver Notices
-    * [What's new in 0.35.0 for Metabase driver authors](./What's-new-in-0.35.0-for-Metabase-driver-authors)
+    * [0.35 driver changes](./What's-new-in-0.35.0-for-Metabase-driver-authors)
     * [0.36 driver changes](./Drivers%3A-0.36-driver-changes)
+    * [0.37 driver changes](/What's-new-in-0.37.0-for-Metabase-driver-authors)
   * [Writing style guide for documentation and blog posts (WIP)](./Writing-style-guide-for-documentation-and-blog-posts-(WIP))
 
