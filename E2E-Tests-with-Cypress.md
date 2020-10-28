@@ -12,10 +12,6 @@ To run all Cypress tests programmatically in the terminal:
 ```
 yarn run test-cypress-no-build 
 ```
-To run one or more specific tests, use the `testFiles` argument, e.g.:
-```
-yarn run test-cypress-no-build testFiles frontend/test/metabase/scenarios/admin
-```
 
 Cypress test files are structured like Mocha tests, where `describe` blocks are used to group related tests, and `it` blocks are the tests themselves.
 
