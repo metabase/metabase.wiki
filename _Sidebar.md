@@ -4,7 +4,6 @@
     * [Adding a new model](./Adding-a-new-model)
     * [Metabase Backend Dev Secrets](./Metabase-Backend-Dev-Secrets)
     * [Metabase REST API Patterns](./Metabase-REST-API-Patterns)
-    * [Metabase Data Model](./Metabase-Data-Model)
   * Frontend
     * [Component Styling Tree Rings](./Frontend%3A-Component-Styling-Tree-Rings)
     * [Entity Loaders](./Frontend%3A-Entity-Loaders)
