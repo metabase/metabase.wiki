@@ -4,6 +4,7 @@
     * [Adding a new model](./Adding-a-new-model)
     * [Metabase Backend Dev Secrets](./Metabase-Backend-Dev-Secrets)
     * [Metabase REST API Patterns](./Metabase-REST-API-Patterns)
+    * [Metabase Database Models](./Metabase-Database-Models)
   * Frontend
     * [Component Styling Tree Rings](./Frontend%3A-Component-Styling-Tree-Rings)
     * [Entity Loaders](./Frontend%3A-Entity-Loaders)
@@ -35,4 +36,3 @@
     * [0.36 driver changes](./Drivers%3A-0.36-driver-changes)
     * [0.37 driver changes](./What's-new-in-0.37.0-for-Metabase-driver-authors)
   * [Writing style guide for documentation and blog posts (WIP)](./Writing-style-guide-for-documentation-and-blog-posts-(WIP))
-
