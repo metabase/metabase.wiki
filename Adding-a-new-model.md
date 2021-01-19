@@ -24,7 +24,7 @@ To lessen boilerplate, we have `metabase.models.interface/IModelDefaults`, and `
                                        :breakout_dimensions :json
                                        :dimensions          :json
                                        :type                :keyword})
-          :properties     (constantly {:timestamped? true}) ; don't forget to add CRATED_AT and UPDATED_AT fields when defining the migration (see bellow)
+          :properties     (constantly {:timestamped? true}) ; don't forget to add created_at and updated_at fields when defining the migration (see bellow)
           :pre-update     serialize-dimensions
           :pre-insert     serialize-dimensions
           :post-select    deserialize-dimensions})
