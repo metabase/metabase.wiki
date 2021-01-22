@@ -20,15 +20,10 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
 #### <a name="namespace-declarations" />Namespace Declarations
 
-1.  <a name="keep-requires-ordered" />Keep namespace `:requires` ordered alphabetically, and use "prefix notation": <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-requires-ordered)]</sup>
+1.  <a name="keep-requires-ordered" />Keep namespace `:requires` ordered alphabetically. Don't use prefix notation: <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-requires-ordered)]</sup>
 
-    Actually, you should just use [`clj-refactor`](https://github.com/clojure-emacs/clj-refactor.el) with [CIDER](https://github.com/clojure-emacs/cider) and tell it to favor prefix notation in your `init.el`:
-    
-    ```emacs-lisp
-    (setq cljr-favor-prefix-notation t)
-    ```
 
-    Then you can `M-x cljr-clean-ns` to have clj-refactor put everything in the right place. Don't worry, if you get it wrong, we have a linter that will let you know about it.
+    You can `M-x cljr-clean-ns` to have clj-refactor put everything in the right place. Don't worry, if you get it wrong, we have a linter that will let you know about it.
     
     **Why?** This makes reading and editing the `:require` declaration easier and faster for everyone involved, and prevents duplicate `:requires`.
 
