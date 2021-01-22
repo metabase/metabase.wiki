@@ -129,6 +129,8 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
 1.  <a name="make-things-private" />Make everything `^:private` unless it is used elsewhere. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#make-things-private)]</sup>
 
+    Don't make things public just for the sake of tests. Use the var form (e.g. `#'redshift/execute!`) instead in your tests.
+
     **Why?** It's much easier to read and refactor code when you know its scope is limited to the current namespace.
 
 1.  <a name="tag-variables-with-arglists" />Tag variables with `:arglists` metadata if they are functions but wouldn't otherwise have it, such as when using `def` to define `partial` functions or function compositions. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#tag-variables-with-arglists)]</sup> e.g.
