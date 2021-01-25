@@ -10,6 +10,9 @@ python -m smtpd -n -c DebuggingServer localhost:1025
 
 # If you want it to be bound to port 25 then you need to do so as root
 sudo python -m smtpd -n -c DebuggingServer localhost:25
+
+# If you run the smtpd server in a separate docker/docker-compose,
+# change localhost to 0.0.0.0 to not filter requests by host name
 ```
 
 Then, if you navigate to http://localhost:3000/admin/settings/email you can enter the following info
