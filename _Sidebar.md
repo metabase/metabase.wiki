@@ -35,4 +35,5 @@
     * [0.35 driver changes](./What's-new-in-0.35.0-for-Metabase-driver-authors)
     * [0.36 driver changes](./What's-new-in-0.36.0-for-Metabase-driver-authors)
     * [0.37 driver changes](./What's-new-in-0.37.0-for-Metabase-driver-authors)
+    * [0.38 driver changes](./What's-new-in-0.38.0-for-Metabase-driver-authors)
   * [Writing style guide for documentation and blog posts (WIP)](./Writing-style-guide-for-documentation-and-blog-posts-(WIP))
