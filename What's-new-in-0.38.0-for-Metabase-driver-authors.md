@@ -16,6 +16,6 @@ In 0.38.0:
 * Also of note, there is now support for casting ISO8601 strings as timestamp.
 <br>See https://github.com/metabase/metabase/pull/13860 for more details.
 
-* SQL-based may need to add implementations for new method `metabase.driver.sql.query-processor/cast-temporal-string` to support casting string columns to `DATE`s, `TIME`s, or `TIMESTAMP`s. The default implementations use `CAST(<column> AS <type>)`; provide an implementation if your driver needs to do something different.
+* SQL-based drivers may need to add implementations for the new method `metabase.driver.sql.query-processor/cast-temporal-string` to support casting string columns to `DATE`s, `TIME`s, or `TIMESTAMP`s. The default implementations use `CAST(<column> AS <type>)`; provide an implementation if your driver needs to do something different.
 
 * For convenience, JDBC-based drivers can now implement `metabase.driver.sql-jdbc.sync/db-default-timezone`, which takes a `Connection`, rather than `metabase.driver/db-default-timezone`
