@@ -1,4 +1,4 @@
-In 0.38.0:
+Changes in 0.38.0 mainly relate to the removal of deprecated methods. 
 
 <br>If your driver worked on 0.37.x, but fails on 0.38.0 with an error like `No suitable driver found for ...`, then it's likely because it's implementing  one of the deprecated methods mentioned below that were removed in 0.38.0. 
 
