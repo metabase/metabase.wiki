@@ -1,5 +1,7 @@
 This guide should help answer some FAQs about using the Metabase REST API. Feel free to open an issue if you have any questions about using the REST API that aren't covered by this guide.
 
+See also our Learn article, [Working with the Metabase API](https://www.metabase.com/learn/developing-applications/advanced-metabase/metabase-api.html).
+
 # The Basics
 
 **DISCLAIMER: As Metabase is a pre-1.0 product, the REST API is subject to change between releases. Generally, existing API endpoints are changed infrequently, and removed rarely; you should still however expect things to break occasionally and be prepared to make changes when upgrading to a new version of Metabase.**
