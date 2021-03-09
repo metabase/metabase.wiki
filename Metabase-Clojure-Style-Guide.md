@@ -43,13 +43,11 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
     **Why?** Using an external function without requiring its namespace means it becomes implicitly dependent on some *other* namespace requiring (i.e., loading) it. If *nobody* requires `clojure.pprint`, calls like `clojure.pprint/pprint` will cause an Exception.
 
-1.  <a name="keep-imports-ordered" />Keep namespace `:import`s ordered alphabetically, and use prefix notation: <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-imports-ordered)]</sup>
+1.  <a name="keep-imports-ordered" />Keep namespace `:import`s ordered alphabetically. Don't use prefix notation: <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-imports-ordered)]</sup>
 
     Actually the same advice for keeping namespace `:require`s applies here: let `clj-refactor` handle it for you.
 
     **Why?** This makes reading and editing the `:import` declaration easier and faster for everyone involved, and prevents duplicate imports.
-
-    **Note:** I've changed my mind about this and have converted to the dark side and prefer non-prefix style. Prefix style is just to hard to do manually for people who aren't using `clj-refactor`, and leads to more merge conflicts. But we have a linter for this so we'd have to update most of our ~800 namespaces to switch to non-prefix style. PRs welcome
 
 #### <a name="variable-names-and-metadata" />Variable Names & Metadata
 
