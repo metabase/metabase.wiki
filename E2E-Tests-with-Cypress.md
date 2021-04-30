@@ -75,7 +75,7 @@ Typically, we use the default snapshot by adding `before(restore)` inside the fi
 
 Snapshots are created with a separate set of Cypress tests. These tests start with a blank database and execute specific actions to put the database in predictable state. For example: signup as bob@metabase.com, add a question, turn on setting ABC.
 
-These snapshot-generating tests have the extension `.cy.snap.js`. When these tests run they create db dumps in `frontend/tests/snapshots/*.sql` that should be committed to git. The tests are run with `yarn create-cypress-snapshots`
+These snapshot-generating tests have the extension `.cy.snap.js`. When these tests run they create db dumps in `frontend/tests/snapshots/*.sql`. They are run before the tests begin and don't get committed to git.
 
 ## Running in CI
 Cypress records videos of each test run, which can be helpful in debugging. Additionally, failed tests have higher quality images saved.
