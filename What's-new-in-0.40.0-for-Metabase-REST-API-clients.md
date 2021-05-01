@@ -47,6 +47,3 @@ and not in the PHP way, like,
   models: array, models option passed in, null if not passed in.
 }
 ```
-
-### Nonbreaking Changes
-- `/api/group/` endpoint now is paginated by `limit` and `offset`.
