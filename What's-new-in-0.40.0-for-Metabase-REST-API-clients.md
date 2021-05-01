@@ -5,7 +5,7 @@ We paginated some API endpoints which needed to be paginated in order to support
 
 - - `query: str`. Query to filter on the users. Not a fuzzy search.
 - - `group_id: int`. Group ID to filter on the users.
-- - `status: str`. User status to filter on users. include_deactivated is not deprecated. (We added status so we can get deactivated users only.)
+- - `status: str`. User status to filter on users. `include_deactivated` is not deprecated. (We added `status` so we can get the set of deactivated users only, as opposed to all users.)
 - - `limit: int`. limit for endpoint pagination.
 - - `offset: int`. offset for endpoint pagination.
 
