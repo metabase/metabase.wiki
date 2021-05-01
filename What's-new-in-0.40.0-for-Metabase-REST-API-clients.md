@@ -10,7 +10,7 @@ We paginated some API endpoints which needed to be paginated in order to support
 
 Only limit and offset pagination is supported at this time.
 
-`/api/user` previously returned an array of users. Now it returns an object structured like this:
+- `/api/user` previously returned an array of users. Now it returns an object structured like this:
 ```
 {
   data: array[object], The user data.
@@ -35,7 +35,7 @@ and not in the PHP way, like,
 ```
 /api/search?q=foo&model[]=database&model[]=table
 ```
-`/api/user` previously returned an array of users. Now it returns an object structured like this:
+- `/api/search` previously returned an array of query results. Now it returns an object structured like this:
 
 ```
 {
