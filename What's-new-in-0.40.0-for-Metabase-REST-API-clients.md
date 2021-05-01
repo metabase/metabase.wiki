@@ -1,0 +1,53 @@
+We paginated some API endpoints which needed to be paginated in order to support pagination in the Metabase application. This is a breaking change.
+
+### Breaking Changes
+- `/api/user` endpoint is now paginated. It accepts new parameters:
+```
+query: str, Query to filter on the users. Not a fuzzy search.
+group_id: int, Group ID to filter on the users.
+status: str, User status to filter on users. include_deactivated is not deprecated. We added status so we can get deactivated users only.
+limit: int, limit for endpoint pagination.
+offset: int, offset for endpoint pagination.
+```
+Only limit and offset pagination is supported at this time.
+
+`/api/user` previously returned an array of users. Now it returns an object structured like this:
+```
+{
+  data: array[object], The user data.
+  total: number, The total number of users with respect to the query. So if you query and get 3 results from your set of 8 users, this will be 3.
+  limit: number, limit option passed in. null if limit was not passed in.
+  offset: number, offset option passed in. null if offset was not passed in.
+}
+```
+- `/api/search` endpoint is now paginated and has some new options to support new functionality in Metabase app. It accepts new parameters:
+```
+table_db_id: int. When you are querying tables, limits the tables for search results to the db_id given. So if you pass in 3, you only get tables from db_id 3.
+models: arr. Array of models to limit the query to. This is limited to the searchable-models in metabase.search.config/searchable-models, at time of writing {dashboard metric segment card collection table pulse database}.
+limit: int, limit for endpoint pagination.
+offset: int, limit for endpoint pagination.
+```
+
+Note that passing in an array with the GET verb to the API is done like such:
+```
+/api/search?q=foo&model=database&model=table
+```
+and not in the PHP way, like,
+```
+/api/search?q=foo&model[]=database&model[]=table
+```
+`/api/user` previously returned an array of users. Now it returns an object structured like this:
+
+```
+{
+  data: array[object], Query results.
+  total: number, The total number of query elements returned.
+  limit: number, limit option passed in. null if limit was not passed in.
+  offset: number, offset option passed in. null if offset was not passed in.
+  table_db_id: number, table db id option passed in, null if not passed in.
+  models: array, models option passed in, null if not passed in.
+}
+```
+
+### Nonbreaking Changes
+- `/api/group/` endpoint now is paginated by `limit` and `offset`.
