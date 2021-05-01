@@ -2,11 +2,12 @@ We paginated some API endpoints which needed to be paginated in order to support
 
 ### Breaking Changes
 - `/api/user` endpoint is now paginated. It accepts new parameters:
-`query: str`. Query to filter on the users. Not a fuzzy search.
-`group_id: int`. Group ID to filter on the users.
-`status: str`. User status to filter on users. include_deactivated is not deprecated. (We added status so we can get deactivated users only.)
-`limit: int`. limit for endpoint pagination.
-`offset: int`. offset for endpoint pagination.
+
+- - `query: str`. Query to filter on the users. Not a fuzzy search.
+- - `group_id: int`. Group ID to filter on the users.
+- - `status: str`. User status to filter on users. include_deactivated is not deprecated. (We added status so we can get deactivated users only.)
+- - `limit: int`. limit for endpoint pagination.
+- - `offset: int`. offset for endpoint pagination.
 
 Only limit and offset pagination is supported at this time.
 
@@ -22,10 +23,10 @@ Only limit and offset pagination is supported at this time.
 ```
 - `/api/search` endpoint is now paginated and has some new options to support new functionality in Metabase app. It accepts new parameters:
 
-`table_db_id: int`. When you are querying tables, limits the tables for search results to the db_id given. So if you pass in 3, you only get tables from db_id 3.
-`models: arr`. Array of models to limit the query to. This is limited to the searchable-models in metabase.search.config/searchable-models, at time of writing {dashboard metric segment card collection table pulse database}.
-`limit: int`. limit for endpoint pagination.
-`offset: int`. limit for endpoint pagination.
+- - `table_db_id: int`. When you are querying tables, limits the tables for search results to the db_id given. So if you pass in 3, you only get tables from db_id 3.
+- - `models: arr`. Array of models to limit the query to. This is limited to the searchable-models in metabase.search.config/searchable-models, at time of writing `{dashboard metric segment card collection table pulse database}`.
+- - `limit: int`. limit for endpoint pagination.
+- - `offset: int`. limit for endpoint pagination.
 
 Note that passing in an array with the GET verb to the API is done like such:
 ```
