@@ -49,3 +49,20 @@ and not in the PHP way, like,
 }
 ```
 
+- `/api/collection` endpoint is now paginated. It accepts new parameters, all of them optional:
+
+- - `limit: int`. limit for endpoint pagination.
+- - `offset: int`. offset for endpoint pagination.
+
+Only limit and offset pagination is supported at this time.
+
+- `/api/collection/:id/items` previously returned an array of collection items. Now it returns an object structured like this:
+```
+{
+  data: array[object], The collection item data.
+  total: number, The total number of collection items.
+  limit: number, limit option passed in. null if limit was not passed in.
+  offset: number, offset option passed in. null if offset was not passed in.
+  model: string corresponding to model passed in, null if not passed in.
+}
+```
