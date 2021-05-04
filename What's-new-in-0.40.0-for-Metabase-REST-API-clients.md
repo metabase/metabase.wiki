@@ -1,7 +1,7 @@
 We paginated some API endpoints which needed to be paginated in order to support pagination in the Metabase application. This is a breaking change.
 
 ### Breaking Changes
-- `/api/user` endpoint is now paginated. It accepts new parameters:
+- `/api/user` endpoint is now paginated and it also has search now. It accepts new parameters, all of them optional:
 
 - - `query: str`. Query to filter on the users. Not a fuzzy search.
 - - `group_id: int`. Group ID to filter on the users.
@@ -21,7 +21,7 @@ Only limit and offset pagination is supported at this time.
   offset: number, offset option passed in. null if offset was not passed in.
 }
 ```
-- `/api/search` endpoint is now paginated and has some new options to support new functionality in Metabase app. It accepts new parameters:
+- `/api/search` endpoint is now paginated and has some new options to support new functionality in Metabase app. It accepts new parameters, all of them optional:
 
 - - `table_db_id: int`. When you are querying tables, limits the tables for search results to the db_id given. So if you pass in 3, you only get tables from db_id 3.
 - - `models: arr`. Array of models to limit the query to. This is limited to the `searchable-models` in `metabase.search.config/searchable-models`, at time of writing `{dashboard metric segment card collection table pulse database}`.
@@ -48,3 +48,4 @@ and not in the PHP way, like,
   models: array, models option passed in, null if not passed in.
 }
 ```
+
