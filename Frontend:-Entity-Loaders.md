@@ -20,7 +20,7 @@ There are two ways to use loaders, either as React "render prop" components or a
 
 ## Object loading
 
-In this example we're going to load information for a specific database for a new page.
+In this example we're going to load information about a specific database for a new page.
 
 ```js
 import React from "react"
