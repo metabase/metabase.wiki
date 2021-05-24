@@ -6,13 +6,14 @@
     * [Metabase REST API Patterns](./Metabase-REST-API-Patterns)
     * [Metabase Database Models](./Metabase-Database-Models)
   * Frontend
-    * [Component Styling Tree Rings](./Frontend%3A-Component-Styling-Tree-Rings)
     * [Entity Loaders](./Frontend%3A-Entity-Loaders)
     * [Forms](./Frontend%3A-Forms)
     * [Style Guide](./Frontend%3A-Style-Guide)
     * [Translation Guide](./Frontend%3A-Translation-Guide)
-    * Component Usage and Manual Exploration
-      * [Popover](./Popover-component)
+    * Components
+      * [Styling Tree Rings](./Frontend%3A-Component-Styling-Tree-Rings)
+      * Usage and Manual Exploration
+        * [Popover](./Popover-component)
   * Metabase Developer Reference
     * [Developer Pro Tips](./Developer-Pro-Tips)
     * [Metabase Clojure Style Guide](./Metabase-Clojure-Style-Guide)
