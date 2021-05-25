@@ -13,7 +13,7 @@
     * Components
       * [Styling Tree Rings](./Frontend%3A-Component-Styling-Tree-Rings)
       * Usage and Manual Exploration
-        * [Popover](./Popover-component)
+        * [Popover](./Popover)
   * Metabase Developer Reference
     * [Developer Pro Tips](./Developer-Pro-Tips)
     * [Metabase Clojure Style Guide](./Metabase-Clojure-Style-Guide)
