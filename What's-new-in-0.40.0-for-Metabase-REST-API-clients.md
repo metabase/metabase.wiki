@@ -22,6 +22,13 @@ Only limit and offset pagination is supported at this time.
 }
 ```
 
+- `/api/database` and `/api/database` endpoints are now paginated. They accept new parameters, all of them optional:
+
+- - `limit: int`. limit for endpoint pagination.
+- - `offset: int`. offset for endpoint pagination.
+
+Only limit and offset pagination is supported at this time.
+
 - `/api/database` previously returned an array of databases. Now it returns an object structured like this:
 ```
 {
