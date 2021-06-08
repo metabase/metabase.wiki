@@ -21,6 +21,17 @@ Only limit and offset pagination is supported at this time.
   offset: number, offset option passed in. null if offset was not passed in.
 }
 ```
+
+- `/api/database` previously returned an array of databases. Now it returns an object structured like this:
+```
+{
+  data: array[object], The database data.
+  total: number, The total number of database.
+  limit: number, limit option passed in. null if limit was not passed in.
+  offset: number, offset option passed in. null if offset was not passed in.
+}
+```
+
 - `/api/search` endpoint is now paginated and has some new options to support new functionality in Metabase app. It accepts new parameters, all of them optional:
 
 - - `table_db_id: int`. When you are querying tables, limits the tables for search results to the db_id given. So if you pass in 3, you only get tables from db_id 3.
