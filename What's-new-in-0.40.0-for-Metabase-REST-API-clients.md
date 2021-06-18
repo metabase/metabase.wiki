@@ -81,7 +81,7 @@ Only limit and offset pagination is supported at this time.
   total: number, The total number of collection items.
   limit: number, limit option passed in. null if limit was not passed in.
   offset: number, offset option passed in. null if offset was not passed in.
-  model: string corresponding to model passed in, null if not passed in.
+  models: array[string] corresponding to models passed in, null if not passed in.
 }
 ```
-Again, the possible set of `model` is `{dashboard metric segment card collection table pulse database}`. Default behavior if you pass in no models is equivalent to passing in all models. If you want to explicitly have no models (and want empty results for some reason, as we actually do in one place), passing in `no_models` will have that behavior.
+The possible set of `models` is `{card collection dashboard pulse snippet}`. Default behavior if you pass in no models is equivalent to passing in all models. If you want to explicitly have no models (and want empty results for some reason, as we actually do in one place), passing in `no_models` will have that behavior.
