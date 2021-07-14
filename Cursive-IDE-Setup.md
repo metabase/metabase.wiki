@@ -3,9 +3,13 @@
 
 [Video walkthrough here](https://www.loom.com/share/e32a3c0210e84a11b460c1888151a4fa)
 
+**Note**: this video is slightly outdated and still imports the single top level project, and does not do the Search for projects recursively version outlined below.  But the REPL and debugger setup should still be up-to-date.
+
 ## Project import
 
-Use _File_ / _Open_, and browse to the root source directory (i.e. the one containing the topmost `project.clj`).  Cursive should be able to import the Leiningen project automatically, although there are some quirks with its parsing of the project file (you will see some extraneous "profiles" that it detects, which seem safe to ignore).
+Since we have nested projects (ex: for our built-in drivers), we use [these steps](https://cursive-ide.com/userguide/leiningen.html#working-with-multi-module-projects) when setting up the IntelliJ project.
+
+Use _File_ / _New_ / _Project From Existing Sources_, and browse to the root source directory (i.e. the one containing the topmost `project.clj`).  Make sure the _Search for projects recursively_ option is checked, and choose an OpenJDK 11 SDK (or create one if you don't have it yet).  After that, Cursive should be able to import the Leiningen project(s) automatically.  You may need to use the _Refresh Leiningen Projects_ option once after import for everything to resolve up correctly.
 
 Once imported, in the Leiningen menu, check the `dev` and `test` profiles, and sync the project again.
 
