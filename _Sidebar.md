@@ -23,6 +23,7 @@
     * [Setting up email in development](./Setting-up-email-in-development)
     * [Understanding Timezones in Metabase](./Understanding-Timezones-in-Metabase)
     * [Using the REST API](./Using-the-REST-API)
+    * [Cursive IDE Setup](./Cursive-IDE-Setup)
   * Product Management
     * [Product Process](./Product-Process)
     * [Bug Prioritization](./Bug-Prioritization)
