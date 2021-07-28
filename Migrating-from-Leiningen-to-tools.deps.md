@@ -44,7 +44,7 @@ This table lists the various aliases mean to be composed with other aliases.
 
 | Alias | Purpose |
 | --- | --- |
-| `:dev:` | Includes dependencies used in test code and linters, and OSS test source paths. For REPL-based development. |
+| `:dev` | Includes dependencies used in test code and linters, and OSS test source paths. For REPL-based development. |
 | `:ci` | Adds some CI-specific JVM flags. |
 | `:ee` | Adds the EE namespaces to the classpath (excluding test namespaces). |
 | `:ee-dev` | Adds the EE test namespaces to the classpath. |
