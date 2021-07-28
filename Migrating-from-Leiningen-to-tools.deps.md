@@ -1,0 +1,112 @@
+PR https://github.com/metabase/metabase/pull/16749 migrates from Leiningen as our Clojure deps/build tooling to tools.deps/tools.build/Depstar. This dramatically improves REPL launch time as well as driver and uberjar build time. This page details differences in dev workflow once the PR lands.
+
+# Installing the Latest Clojure CLI Version
+
+You no longer need to install Leiningen to hack on the Metabase backend codebase or build the uberjar. Instead, you must install a newer version of the Clojure CLI. At the time of this writing, `1.10.3.929` is the latest version; you can check what version you have locally by running
+
+```bash
+clojure --help | grep Version
+```
+
+Most of our scripts in `./bin/` (e.g. `./bin/build`) will check this for you and fail if your version isn't current enough. If you don't have at least `1.10.3.905`, you should install the latest version as follows:
+
+```bash
+curl -O https://download.clojure.org/install/linux-install-1.10.3.929.sh
+chmod +x linux-install-1.10.3.929.sh
+sudo ./linux-install-1.10.3.929.sh
+```
+
+Instructions for other operation systems can be found at https://clojure.org/guides/getting_started; note that `1.10.3.929` is not currently mentioned in the instructions because it is a prerelease version, so substitute whatever version they mention on that page with `1.10.3.929` or newer.
+
+# Preparing Dependencies
+
+The Clojure CLI cannot currently automatically run `:java-source-paths` or `:aot` compilation steps for you the way Leiningen can; however the current version can run custom "prep" steps for you with `clojure -X:deps prep`.
+
+Our lone Java depenendency needs to be compiled this way, and two Spark SQL `:gen-class` namespaces need to be AOT compiled; you can do this by running
+
+```bash
+clojure -X:deps prep 
+cd modules/drivers
+clojure -X:deps prep
+```
+
+You must do this before running any other `clojure` commands in the repository, but you only need to do this **once**.
+
+Various scripts in `./bin/` (e.g. `./bin/build`) will do this for you automatically.
+
+# Aliases
+
+Clojure CLI _aliases_ are the equivalent of Leiningen _profiles_. The biggest difference between the two is that `deps.edn` _aliases_ cannot be composed declaratively, e.g. the `:test` alias cannot automatically include the `:dev` alias. This is an open issue in ask.clojure.org; _please_ upvote https://ask.clojure.org/index.php/10564/specify-an-alias-that-is-a-set-of-other-aliases?show=10564.
+
+This table lists the various aliases mean to be composed with other aliases.
+
+| Alias | Purpose |
+| --- | --- |
+| `:dev:` | Includes dependencies used in test code and linters, and OSS test source paths. For REPL-based development. |
+| `:ci` | Adds some CI-specific JVM flags. |
+| `:ee` | Adds the EE namespaces to the classpath (excluding test namespaces). |
+| `:ee-dev` | Adds the EE test namespaces to the classpath. |
+| `:drivers` | Adds sources for drivers in `modules/drivers` to classpath (excluding tests). For local dev without building drivers. |
+| `:drivers-dev` | Adds sources for driver tests in `modules/drivers` to classpath. For running tests against drivers. |
+
+# Running Commands 
+
+Various `lein` commands are replaced with `clojure` equivalents. Refer to the aliases table above to see why things are composed the way they are.
+
+Here is a table of common `lein` commands and Clojure CLI equivalents:
+
+| Description | `lein` command | `clojure` command |
+|---|---|---|
+| Run local dev server (OSS) | `lein run` | `clojure -M:run` |
+| Run local dev server (EE) | `lein with-profile +ee run` | `clojure -M:run:ee` |
+| Run local dev server (OSS + drivers) | `lein with-profile +include-all-drivers run` | `clojure -M:run:drivers` | 
+| Run tests (OSS) | `lein test` | `clojure -X:dev:test` |
+| Run tests (EE) | `lein with-profile +ee test` | `clojure -X:dev:ee:ee-dev:test`
+| Run driver tests (OSS) | `DRIVERS=postgres lein test` | `DRIVERS=postgres clojure -X:dev:drivers:drivers-dev:test` |
+| Run driver tests (EE)  | `DRIVERS=postgres lein with-profile +ee test` | `DRIVERS=postgres clojure -X:dev:ee:ee-dev:drivers:drivers-dev:test` |
+| Start REPL (OSS + tests) | `lein repl` | `clojure -A:dev` |
+| Start REPL (EE + tests) | `lein with-profile +ee repl` | `clojure -A:dev:ee:ee-dev` | 
+| Start REPL (OSS + tests + drivers + driver tests) | `lein with-profile +include-all-drivers repl` | `clojure -A:dev:drivers:drivers-dev` |
+| Run namespace-checker linter | `lein check-namespace-decls` | `clojure -X:dev:ee:ee-dev:drivers:drivers-dev:namespace-checker` |
+| Compile + check all namespaces | `lein check` | `clojure -M:dev:ee:ee-dev:drivers:drivers-dev:check` |
+| Run Eastwood linter | `lein eastwood` | `clojure -X:dev:ee:ee-dev:drivers:drivers-dev:eastwood` |
+| Run Cloverage | `lein cloverage` | `clojure -X:dev:ee:ee-dev:test:cloverage`
+| Build Uberjar (does not build FE/i18n/etc.) (OSS) | `lein uberjar` | `clojure -T:build uberjar` |
+| Build Uberjar (EE) | `lein with-profile +ee uberjar` | `clojure -T:build uberjar :edition :ee`
+| Run H2 shell | `lein h2` | `clojure -M:h2`
+
+# Custom env var values
+
+Instead of `~/.lein/profiles.clj`, you can set equivalent JVM system property flags by adding an alias to `~/.clojure/deps.edn`. Environ will automatically convert JVM properties like `mb.db.host` to equivalent keys like `:mb-db-host` in the `environ.core/env` map. Here is an example `~/.clojure/deps.edn`: 
+
+```clojure
+{:aliases
+ {:user
+  {:jvm-opts
+   ["-Dmb.db.host=localhost"
+    "-Dmb.db.user=cam"
+    "-Dmb.db.dbname=metabase"
+    "-Dmb.db.pass=cam"
+    ;; Postgres
+    "-Dmb.db.type=postgres"
+    "-Dmb.db.port=5432"
+    ;; test DBs
+    "-Dmb.oracle.test.host=<REDACTED>"
+    "-Dmb.oracle.test.password=<REDACTED>"
+    "-Dmb.oracle.test.user=<REDACTED>"
+    "-Dmb.oracle.test.sid=ORCL"]}}}
+```
+
+You must add the `:user` profile to the commands above. I configured the default CIDER command in `.dir-locals.el` to include the `:user` automatically; please feel free to tweak editor config files for other editors to do the same.
+
+Environ will attempt to read the `.lein-env` file (Git-ignored by default) if one is present and prefer its values to the JVM system properties you've specified this way. `lein-environ` plugin will have created this file previously if you've ran with `lein` before. Be sure to delete this file if present so it doesn't ignore the properties you specify.
+
+# CIDER development
+
+The default aliases used for CIDER-based development (specified in `.dir-locals.el`) are `:dev:drivers:drivers-dev:ee:ee-dev:user`, e.g. 
+
+```bash
+clojure -M:dev:drivers:drivers-dev:ee:ee-dev:user:cider/nrepl
+```
+
+Note that this differs from the previous Leiningen defaults in that it includes EE sources by default. You can exclude EE sources by connecting with `C-u M-x cider-jack-in` and removing the `:ee` and `:ee-dev` aliases.
