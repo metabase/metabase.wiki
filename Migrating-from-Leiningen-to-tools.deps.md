@@ -1,5 +1,7 @@
 PR https://github.com/metabase/metabase/pull/16749 migrates from Leiningen as our Clojure deps/build tooling to tools.deps/tools.build/Depstar. This dramatically improves REPL launch time as well as driver and uberjar build time. This page details differences in dev workflow once the PR lands.
 
+**Note for FE people who only run stuff in `./bin` (e.g. `./bin/build`)**: you only need to upgrade your CLI version. The scripts in `./bin` should take care of everything else for you automatically. You can read the next section and skip the rest of this document.
+
 # Installing the Latest Clojure CLI Version
 
 You no longer need to install Leiningen to hack on the Metabase backend codebase or build the uberjar. Instead, you must install a newer version of the Clojure CLI. At the time of this writing, `1.10.3.929` is the latest version; you can check what version you have locally by running
