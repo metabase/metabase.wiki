@@ -30,7 +30,7 @@ cd modules/drivers
 clojure -X:deps prep
 ```
 
-You must do this before running any other `clojure` commands in the repository, but you only need to do this **once**.
+You must do this before running any other `clojure` commands in the repository, but you only need to do this **once**. In the future, it should not be necessary to run the step twice (Alex Miller has said he is working on a fix to let you prepare dependencies for aliases automatically).
 
 Various scripts in `./bin/` (e.g. `./bin/build`) will do this for you automatically.
 
@@ -110,3 +110,8 @@ clojure -M:dev:drivers:drivers-dev:ee:ee-dev:user:cider/nrepl
 ```
 
 Note that this differs from the previous Leiningen defaults in that it includes EE sources by default. You can exclude EE sources by connecting with `C-u M-x cider-jack-in` and removing the `:ee` and `:ee-dev` aliases.
+
+# Known Caveats
+
+- JUnit output in CI is not as detailed as our JUnit output in our old test runner; I'll fix this as a follow-on.
+- The parallel test runner is disabled for now until I work out a few kinks related to data warehouse DB connection pools getting nuked by other threads.
