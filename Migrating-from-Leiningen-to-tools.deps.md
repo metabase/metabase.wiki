@@ -32,7 +32,7 @@ cd modules/drivers
 clojure -X:deps prep
 ```
 
-You must do this before running any other `clojure` commands in the repository, but you only need to do this **once**. In the future, it should not be necessary to run the step twice (Alex Miller has said he is working on a fix to let you prepare dependencies for aliases automatically).
+You must do this before running any other `clojure` commands in the repository, but you only need to do this **once**. In the future, it should not be necessary to run `clojure -X:deps prep` in two different folders (Alex Miller has said he is working on a fix to let you prepare dependencies for aliases automatically). I will update these docs when that lands.
 
 Various scripts in `./bin/` (e.g. `./bin/build`) will do this for you automatically.
 
