@@ -4,21 +4,13 @@ PR https://github.com/metabase/metabase/pull/16749 migrates from Leiningen as ou
 
 # Installing the Latest Clojure CLI Version
 
-You no longer need to install Leiningen to hack on the Metabase backend codebase or build the uberjar. Instead, you must install a newer version of the Clojure CLI. At the time of this writing, `1.10.3.929` is the latest version; you can check what version you have locally by running
+You no longer need to install Leiningen to hack on the Metabase backend codebase or build the uberjar. Instead, you must install a newer version of the Clojure CLI. At the time of this writing, `1.10.3.933` is the latest version; you can check what version you have locally by running
 
 ```bash
 clojure --help | grep Version
 ```
 
-Most of our scripts in `./bin/` (e.g. `./bin/build`) will check this for you and fail if your version isn't current enough. If you don't have at least `1.10.3.905`, you should install the latest version as follows:
-
-```bash
-curl -O https://download.clojure.org/install/linux-install-1.10.3.929.sh
-chmod +x linux-install-1.10.3.929.sh
-sudo ./linux-install-1.10.3.929.sh
-```
-
-Instructions for other operation systems can be found at https://clojure.org/guides/getting_started; note that `1.10.3.929` is not currently mentioned in the instructions because it is a prerelease version, so substitute whatever version they mention on that page with `1.10.3.929` or newer.
+Most of our scripts in `./bin/` (e.g. `./bin/build`) will check this for you and fail if your version isn't current enough. If you don't have at least `1.10.3.905`, you should install the latest version by following the instructions at https://clojure.org/guides/getting_started.
 
 # Preparing Dependencies
 
