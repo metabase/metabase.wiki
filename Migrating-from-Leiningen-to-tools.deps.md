@@ -10,7 +10,7 @@ If you run into failures when running commands (such as "class not found" errors
 for file in `find . -name .cpcache`; do rm -rf "$file"; done
 ```
 
-You can also pass the `-Sforce` command to `clojure` to ignore the cached classpaths; however it's better just to clear them out and have it recalculate the correct ones.
+You can also pass the `-Sforce` command to `clojure` to ignore the cached classpaths; however it's better just to clear them out and have it recalculate the correct ones. The various scripts in `./bin` will do this for you automatically.
 
 # Installing the Latest Clojure CLI Version
 
