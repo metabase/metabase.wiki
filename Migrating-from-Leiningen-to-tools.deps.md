@@ -2,7 +2,9 @@ PR https://github.com/metabase/metabase/pull/16749 migrates from Leiningen as ou
 
 **Note for FE people who only run stuff in `./bin` (e.g. `./bin/build`)**: you only need to upgrade your CLI version. The scripts in `./bin` should take care of everything else for you automatically. You can read the next section and skip the rest of this document.
 
-**Important Debugging Note** If you run into failures when running commands (such as "class not found" errors) you may need to clear the local classpath cache files. You can do this by running
+## Important Debugging Note 
+
+If you run into failures when running commands (such as "class not found" errors) you may need to clear the local classpath cache files. You can do this by running
 
 ```sh
 for file in `find . -name .cpcache`; do rm -rf "$file"; done
