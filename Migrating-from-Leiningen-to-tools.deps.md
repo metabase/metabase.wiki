@@ -107,6 +107,35 @@ You must add the `:user` profile to the commands above. I configured the default
 
 Environ will attempt to read the `.lein-env` file (Git-ignored by default) if one is present and prefer its values to the JVM system properties you've specified this way. `lein-environ` plugin will have created this file previously if you've ran with `lein` before. Be sure to delete this file if present so it doesn't ignore the properties you specify.
 
+**Note** Environ seems to use Java system properties in preference to env var values, e.g. `MB_DB_TYPE=h2 ...` will not override a `-Dmb.db.type=postgres` flag from a `:user` profile. They easy way to fix this is to create another profile specifying alternative values, e.g. 
+
+```clj
+{:aliases
+ {:user
+  {:jvm-opts
+   ["-Dmb.db.host=localhost"
+    "-Dmb.db.user=cam"
+    "-Dmb.db.dbname=metabase"
+    "-Dmb.db.type=postgres"
+    "-Dmb.db.port=5432"
+    ;; ... a bunch of other stuff ....
+   ]}
+
+  :user/h2
+  {:jvm-opts
+   ["-Dmb.db.type=h2"]}}}
+```
+
+then compose profiles when running commands, e.g.
+
+```bash
+# run tests with Postgres
+clojure -X:dev:test:user
+
+# run tests with H2 (override :mb-db-type :postgres)
+clojure -X:dev:test:user:user/h2
+```
+
 # CIDER development
 
 The default aliases used for CIDER-based development (specified in `.dir-locals.el`) are `:dev:drivers:drivers-dev:ee:ee-dev:user`, e.g. 
