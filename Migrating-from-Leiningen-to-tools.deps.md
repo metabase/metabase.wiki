@@ -73,7 +73,7 @@ Here is a table of common `lein` commands and Clojure CLI equivalents:
 | Start REPL (OSS + tests) | `lein repl` | `clojure -A:dev` |
 | Start REPL (EE + tests) | `lein with-profile +ee repl` | `clojure -A:dev:ee:ee-dev` | 
 | Start REPL (OSS + tests + drivers + driver tests) | `lein with-profile +include-all-drivers repl` | `clojure -A:dev:drivers:drivers-dev` |
-| Start nREPL (OSS + tests) | `lein repl` | `clojure -M:dev:nrepl` |
+| [Start nREPL](https://nrepl.org/nrepl/usage/server.html#using-clojure-cli-tools) (OSS + tests) | `lein repl` | `clojure -M:dev:nrepl` |
 | Run namespace-checker linter | `lein check-namespace-decls` | `clojure -X:dev:ee:ee-dev:drivers:drivers-dev:namespace-checker` |
 | Compile + check all namespaces | `lein check` | `clojure -M:dev:ee:ee-dev:drivers:drivers-dev:check` |
 | Run Eastwood linter | `lein eastwood` | `clojure -X:dev:ee:ee-dev:drivers:drivers-dev:eastwood` |
