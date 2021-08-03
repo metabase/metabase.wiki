@@ -137,6 +137,16 @@ clojure -X:dev:test:user
 clojure -X:dev:test:user:user/h2
 ```
 
+# JVM Arguments
+
+To pass JVM arguments (ex: for remote debugging, heap size, etc.), use the `-J` argument to `clojure`, which can be given multiple times for multiple parameters.  Ex:
+
+```bash
+clojure -J-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=15375 -M:<aliases>
+```
+
+See [the official docs](-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=15375) for full details.
+
 # CIDER development
 
 The default aliases used for CIDER-based development (specified in `.dir-locals.el`) are `:dev:drivers:drivers-dev:ee:ee-dev:user`, e.g. 
