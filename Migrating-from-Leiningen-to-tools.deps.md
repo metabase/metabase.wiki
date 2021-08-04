@@ -1,20 +1,12 @@
 PR https://github.com/metabase/metabase/pull/16749 migrates from Leiningen as our Clojure deps/build tooling to tools.deps/tools.build/Depstar. This dramatically improves REPL launch time as well as driver and uberjar build time. This page details differences in dev workflow once the PR lands.
 
-**Note for FE people who only run stuff in `./bin` (e.g. `./bin/build`)**: you only need to [upgrade your CLI version](#installing-the-latest-clojure-cli-version). The scripts in `./bin` should take care of everything else for you automatically. You can read the next section and skip the rest of this document.
+### Note for FE people who only run stuff in `./bin` (e.g. `./bin/build`):
 
-**Note for people who usually just used `lein run`**: you need to [upgrade your CLI version](#installing-the-latest-clojure-cli-version) and [run the prep steps](#preparing-dependencies) to get things ready. After that, you can do `clojure -M:run` (see [Running Commands](#running-commands) for more information).
+You only need to [upgrade your CLI version](#installing-the-latest-clojure-cli-version). The scripts in `./bin` should take care of everything else for you automatically. You can read the next section and skip the rest of this document.
 
-## Important Debugging Note 
+### Note for people who usually just used `lein run`:
 
-If you run into failures when running commands (such as "class not found" errors) you may need to clear the local classpath cache files. You can do this by running
-
-```sh
-for file in `find . -name .cpcache`; do rm -rf "$file"; done
-```
-
-(You can also pass the `-Sforce` command to `clojure` to ignore the cached classpaths; however it's better just to clear them out and have it recalculate the correct ones.)
-
-The various scripts in `./bin` will clear outdated `.cpcache` directories for you automatically.
+You need to [upgrade your CLI version](#installing-the-latest-clojure-cli-version) and [run the prep steps](#preparing-dependencies) to get things ready. After that, you can do `clojure -M:run` (see [Running Commands](#running-commands) for more information).
 
 # Installing the Latest Clojure CLI Version
 
@@ -181,6 +173,18 @@ clojure -M:dev:drivers:drivers-dev:ee:ee-dev:user:cider/nrepl
 ```
 
 Note that this differs from the previous Leiningen defaults in that it includes EE sources by default. You can exclude EE sources by connecting with `C-u M-x cider-jack-in` and removing the `:ee` and `:ee-dev` aliases.
+
+# Important Debugging Note 
+
+If you run into failures when running commands (such as "class not found" errors) you may need to clear the local classpath cache files. You can do this by running
+
+```sh
+for file in `find . -name .cpcache`; do rm -rf "$file"; done
+```
+
+(You can also pass the `-Sforce` command to `clojure` to ignore the cached classpaths; however it's better just to clear them out and have it recalculate the correct ones.)
+
+The various scripts in `./bin` will clear outdated `.cpcache` directories for you automatically.
 
 # Known Caveats
 
