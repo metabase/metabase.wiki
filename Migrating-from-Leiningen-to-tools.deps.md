@@ -154,6 +154,18 @@ Arguments to `clojure -X` are read in as EDN; for things other than plain symbol
 | Run tests in a specific directory (including subdirectories) | `clojure -X:dev:test :only '"test/metabase/api"'` |
 | Run tests in 2 namespaces | `clojure -X:dev:test :only '[my.namespace-test my.other.namespace-test]'` |
 
+### Running Tests from the REPL
+
+You can run tests with out test runner from the REPL by invoking the underlying test runner functions directly:
+
+```clj
+;; Run a specific test
+(metabase.test-runner/run [#'metabase.public-settings-test/site-locale-test] nil)
+
+;; Run tests in a specific namespace (`find-tests` accepts various arg types listed above)
+(metabase.test-runner/run (metabase.test-runner/find-tests 'metabase.public-settings-test) nil)
+```
+
 # JVM Arguments
 
 To pass JVM arguments (ex: for remote debugging, heap size, etc.), use the `-J` argument to `clojure`, which can be given multiple times for multiple parameters.  Ex:
