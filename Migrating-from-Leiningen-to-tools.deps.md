@@ -1,6 +1,8 @@
 PR https://github.com/metabase/metabase/pull/16749 migrates from Leiningen as our Clojure deps/build tooling to tools.deps/tools.build/Depstar. This dramatically improves REPL launch time as well as driver and uberjar build time. This page details differences in dev workflow once the PR lands.
 
-**Note for FE people who only run stuff in `./bin` (e.g. `./bin/build`)**: you only need to upgrade your CLI version. The scripts in `./bin` should take care of everything else for you automatically. You can read the next section and skip the rest of this document.
+**Note for FE people who only run stuff in `./bin` (e.g. `./bin/build`)**: you only need to [upgrade your CLI version](#installing-the-latest-clojure-cli-version). The scripts in `./bin` should take care of everything else for you automatically. You can read the next section and skip the rest of this document.
+
+**Note for people who usually just used `lein run`**: you need to [upgrade your CLI version](#installing-the-latest-clojure-cli-version) and [run the prep steps](#preparing-dependencies) to get things ready. After that, you can do `clojure -M:run` (see [Running Commands](#running-commands) for more information).
 
 ## Important Debugging Note 
 
@@ -34,6 +36,7 @@ Our lone Java depenendency needs to be compiled this way, and two Spark SQL `:ge
 clojure -X:deps prep 
 cd modules/drivers
 clojure -X:deps prep
+cd ../..
 ```
 
 You must do this before running any other `clojure` commands in the repository, but you only need to do this **once**. In the future, it should not be necessary to run `clojure -X:deps prep` in two different folders (Alex Miller has said he is working on a fix to let you prepare dependencies for aliases automatically). I will update these docs when that lands.
@@ -136,6 +139,28 @@ clojure -X:dev:test:user
 # run tests with H2 (override :mb-db-type :postgres)
 clojure -X:dev:test:user:user/h2
 ```
+
+# Running specific tests 
+
+You can run tests against a single namespace or directory, or one test specifically, by passing `:only [argument]`:
+
+Arguments to `clojure -X` are read in as EDN; for things other than plain symbols or numbers you usually need to wrap them in single quotes in your shell. Our test runner uses this argument to determine where to look for tests. Here's how different EDN forms are interpreted as our test runner:
+
+| Arg type | Example | Description |
+| --- | --- | --- |
+| Unqualified Symbol | `my.namespace-test` | Run all tests in this namespace |
+| Qualified Symbol | `my.namespace-test/my-test` | Run one specific test |
+| String | `'"test/metabase/api"'` | Run all tests in test namespaces in this directory (including subdirectories) |
+| Vector of symbols/strings | `'[my.namespace "test/metabase/some_directory"]'` | Union of tests found by the individual items in the vector |
+
+### Example commands:
+
+| Description | Example |
+| --- | --- |
+| Run tests in a specific namespace | `clojure -X:dev:test :only my.namespace-test` |
+| Run a specific test | `clojure -X:dev:test :only my.namespace-test/my-test` |
+| Run tests in a specific directory (including subdirectories) | `clojure -X:dev:test :only '"test/metabase/api"'` |
+| Run tests in 2 namespaces | `clojure -X:dev:test :only '[my.namespace-test my.other.namespace-test]'` |
 
 # JVM Arguments
 
