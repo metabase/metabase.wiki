@@ -3,6 +3,7 @@
   * Backend
     * [Adding a new model](./Adding-a-new-model)
     * [Metabase Backend Dev Secrets](./Metabase-Backend-Dev-Secrets)
+    * [Migrating from Leinigen to tools.deps](./Migrating-from-Leiningen-to-tools.deps)
     * [Metabase REST API Patterns](./Metabase-REST-API-Patterns)
     * [Metabase Database Models](./Metabase-Database-Models)
   * Frontend
