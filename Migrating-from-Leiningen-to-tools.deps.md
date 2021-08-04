@@ -160,10 +160,10 @@ You can run tests with out test runner from the REPL by invoking the underlying 
 
 ```clj
 ;; Run a specific test
-(metabase.test-runner/run [#'metabase.public-settings-test/site-locale-test] nil)
+(metabase.test-runner/run [#'metabase.public-settings-test/site-locale-test])
 
 ;; Run tests in a specific namespace (`find-tests` accepts various arg types listed above)
-(metabase.test-runner/run (metabase.test-runner/find-tests 'metabase.public-settings-test) nil)
+(metabase.test-runner/run (metabase.test-runner/find-tests 'metabase.public-settings-test))
 ```
 
 # JVM Arguments
