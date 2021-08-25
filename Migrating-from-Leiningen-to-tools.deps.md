@@ -200,5 +200,5 @@ The various scripts in `./bin` will clear outdated `.cpcache` directories for yo
 
 # Known Caveats
 
-- JUnit output in CI is not as detailed as our JUnit output in our old test runner; I'll fix this as a follow-on.
+- ~~JUnit output in CI is not as detailed as our JUnit output in our old test runner; I'll fix this as a follow-on.~~ fixed
 - The parallel test runner is disabled for now until I work out a few kinks related to data warehouse DB connection pools getting nuked by other threads.
