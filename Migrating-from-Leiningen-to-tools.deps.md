@@ -159,7 +159,11 @@ Arguments to `clojure -X` are read in as EDN; for things other than plain symbol
 You can run tests with out test runner from the REPL by invoking the underlying test runner functions directly:
 
 ```clj
+;; Load the test runner
+(require 'metabase.test-runner)
+
 ;; Run a specific test
+(require 'metabase.public-settings-test)
 (metabase.test-runner/run [#'metabase.public-settings-test/site-locale-test])
 
 ;; Run tests in a specific namespace (`find-tests` accepts various arg types listed above)
