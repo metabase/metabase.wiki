@@ -72,6 +72,7 @@ Here is a table of common `lein` commands and Clojure CLI equivalents:
 | Run namespace-checker linter | `lein check-namespace-decls` | `clojure -X:dev:ee:ee-dev:drivers:drivers-dev:namespace-checker` |
 | Compile + check all namespaces | `lein check` | `clojure -M:dev:ee:ee-dev:drivers:drivers-dev:check` |
 | Run Eastwood linter | `lein eastwood` | `clojure -X:dev:ee:ee-dev:drivers:drivers-dev:eastwood` |
+| Run whitespace linter | | `clojure -T:whitespace-linter lint` |
 | Run Cloverage | `lein cloverage` | `clojure -X:dev:ee:ee-dev:test:cloverage`
 | Build Uberjar (does not build FE/i18n/etc.) (OSS) | `lein uberjar` | `clojure -T:build uberjar` |
 | Build Uberjar (EE) | `lein with-profile +ee uberjar` | `clojure -T:build uberjar :edition :ee`
