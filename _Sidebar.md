@@ -6,15 +6,6 @@
     * [Migrating from Leinigen to tools.deps](./Migrating-from-Leiningen-to-tools.deps)
     * [Metabase REST API Patterns](./Metabase-REST-API-Patterns)
     * [Metabase Database Models](./Metabase-Database-Models)
-  * Frontend
-    * [Entity Loaders](./Frontend%3A-Entity-Loaders)
-    * [Forms](./Frontend%3A-Forms)
-    * [Style Guide](./Frontend%3A-Style-Guide)
-    * [Translation Guide](./Frontend%3A-Translation-Guide)
-    * Components
-      * [Styling Tree Rings](./Frontend%3A-Component-Styling-Tree-Rings)
-      * Usage and Manual Exploration
-        * [Popover](./Popover)
   * Metabase Developer Reference
     * [Developer Pro Tips](./Developer-Pro-Tips)
     * [Metabase Clojure Style Guide](./Metabase-Clojure-Style-Guide)
@@ -29,7 +20,6 @@
     * [Product Process](./Product-Process)
     * [Bug Prioritization](./Bug-Prioritization)
   * QA and Testing
-    * [E2E Tests with Cypress](./E2E-Tests-with-Cypress)
     * [Setting up Druid for CI on EC2](./Setting-up-Druid-for-CI-on-EC2)
   * [Writing A Driver](./Writing-A-Driver)
     * [The Basics](./Writing-a-Driver%3A-The-Basics)
