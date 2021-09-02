@@ -1,1 +1,1 @@
-This document has been migrated to: https://github.com/metabase/metabase/blob/master/docs/developers-e2e-tests.md
+This document has been migrated to: https://github.com/metabase/metabase/blob/master/docs/developers-guide/e2e-tests.md
