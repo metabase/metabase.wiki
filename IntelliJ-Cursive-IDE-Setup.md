@@ -26,9 +26,13 @@ Follow [these steps](https://cursive-ide.com/userguide/deps.html) to import the 
 
 To Refresh, you can use the _Refresh Clojure Deps Projects_ button in the _Clojure Deps_ tool window.
 
+[[/images/screenshots/cursive/Deps_tool_window.png|Clojure Deps tool window]]
+	
 Once imported, in the _Clojure Deps_ menu, check the desired aliases (ex: `drivers` and `drivers-dev` if doing work on drivers), and sync the project again.
 
 If a module isn't set up (ex: source directory not detected), you can right click the nearest `deps.edn` file in a parent directory (i.e. the containing module), and choose _Add as Clojure Deps Project_.
+
+[[/images/screenshots/cursive/Right_click_add_deps.png|Add deps.edn file as module]]
 
 ## Running the REPL
 
