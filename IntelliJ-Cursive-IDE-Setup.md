@@ -1,5 +1,5 @@
 
-# Setting up Metabase in Cursive IDE
+# Setting up Metabase in IntelliJ/Cursive IDE
 
 [Video walkthrough here](https://www.loom.com/share/e32a3c0210e84a11b460c1888151a4fa)
 
@@ -7,15 +7,32 @@
 
 ## Project import
 
+**NOTE**:
+Metabase used Leiningen through version `x.40`, then switched to `deps.edn` as of `x.41` (see [here](https://github.com/metabase/metabase/wiki/Migrating-from-Leiningen-to-tools.deps)).  If you are working with a branch that is still based on Leiningen, you can follow the steps below.  There will also be a section for `deps.edn` (if working with `0.41` or later).  You can switch between branches/build systems and use the "Refresh" functionality as described below.  You may also find that when doing this, you need to re-add the topmost `project.clj` file or `deps.edn` file for the "root" module.
+
+### Leiningen
+
 Since we have nested projects (ex: for our built-in drivers), we use [these steps](https://cursive-ide.com/userguide/leiningen.html#working-with-multi-module-projects) when setting up the IntelliJ project.
 
 Use _File_ / _New_ / _Project From Existing Sources_, and browse to the root source directory (i.e. the one containing the topmost `project.clj`).  Make sure the _Search for projects recursively_ option is checked, and choose an OpenJDK 11 SDK (or create one if you don't have it yet).  After that, Cursive should be able to import the Leiningen project(s) automatically.  You may need to use the _Refresh Leiningen Projects_ option once after import for everything to resolve up correctly.
 
 Once imported, in the Leiningen menu, check the `dev` and `test` profiles, and sync the project again.
 
+If a module isn't set up (ex: source directory not detected), you can right click the nearest `project.clj` file in a parent directory (i.e. the containing module), and choose _Add as Leiningen Project_.
+
+### `deps.edn`
+
+Follow [these steps](https://cursive-ide.com/userguide/deps.html) to import the top level `deps.edn` project, and make sure to use the _Search for projects recursively_ option.
+
+To Refresh, you can use the _Refresh Clojure Deps Projects_ button in the _Clojure Deps_ tool window.
+
+Once imported, in the _Clojure Deps_ menu, check the desired aliases (ex: `drivers` and `drivers-dev` if doing work on drivers), and sync the project again.
+
+If a module isn't set up (ex: source directory not detected), you can right click the nearest `deps.edn` file in a parent directory (i.e. the containing module), and choose _Add as Clojure Deps Project_.
+
 ## Running the REPL
 
-Cursive supports both "local" and "remote" REPL configuration types.  We make use of both.
+Cursive supports both "local" and "remote" REPL configuration types.  We can make use of both.
 
 ### Local REPL
 
@@ -41,10 +58,12 @@ In Cursive, set up a remote REPL configuration as follows:
 1. Click + (Add New Configuration)
 1. Scroll down to _Clojure REPL_, click _Remote_
 1. Choose _nREPL_ for "Connection type"
-1. Choose _Use port from nREPL file_ for "Connection details"
-1. Choose _Use standard port file_ (this, and the previous, should be the defaults)
+1. Choose _Use port from nREPL file_ for "Connection details" (this should be the default)
+1. Choose _Specify custom port file_ and enter `.nrepl-port` (this is necessary because our frontend "hot build" initiated via `yarn build-watch` starts its own nREPL instance for `shadow-cljs`, and this can confuse IntelliJ here because both nREPL instances will be running; this value ensures that the remote debug config is always connecting to the backend nREPL)
 
 [[/images/screenshots/cursive/Remote_REPL.png|Remote REPL config screenshot]]
+
+Note that if you are using the hot frontend build (i.e. `yarn build-watch`), that process also starts an nREPL as part of the `shadow-cljs` build, and that can confuse Inte
 
 In addition, set up a remote JVM debug configuration if you want to hit breakpoints:
 
@@ -68,9 +87,18 @@ With both of these created, you can proceed to debug the REPL from Cursive.
 
 Note that in this mode, most of the output goes to the terminal, and not to the REPL window in Cursive.
 
+## Frontend Debugging
+
+We can essentially use the standard Node steps as described [here](https://www.jetbrains.com/help/idea/running-and-debugging-node-js.html#node_debugging_running_application).
+
+1. Create a Debug configuration
+1. Choose _Node.js_, and leave the default options under _Configuration_
+1. Select _Browser / Live Edit_ and check _Open browser_, checking _with Javascript debugger_, and enter the URL as `http://localhost:3000` (changing the port number if necessary)
+1. Save this configuration and click `Debug`.  The Node.js debugger should start, and Chrome should launch.  Log in/navigate around and breakpoints set within the `.js` and `.jsx` files should be getting hit.
+
 ## Known Issues
 
-There is a bug in detecting profiles for Metabase in Cursive.  Reported [here](https://github.com/cursive-ide/cursive/issues/2487) (no known negative effects from this as of now).
+None as of now.
 
 ## Code Style and Formatting
 
