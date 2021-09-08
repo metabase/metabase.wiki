@@ -3,7 +3,7 @@
 
 [Video walkthrough here](https://www.loom.com/share/e32a3c0210e84a11b460c1888151a4fa)
 
-**Note**: this video is slightly outdated and still imports the single top level project, and does not do the Search for projects recursively version outlined below.  But the REPL and debugger setup should still be up-to-date.
+**Note**: this video is slightly outdated and still imports the single top level project, and does not do the Search for projects recursively version outlined below, and only uses Leiningen (not `deps.edn`).  But the REPL and debugger setup should still be up-to-date.
 
 ## Project import
 
