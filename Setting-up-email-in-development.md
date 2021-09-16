@@ -28,4 +28,4 @@ Emails sent from Metabase will now appear in the console where you ran the comma
 
 # Option 2
 
-You can clone https://github.com/metabase/dev-scripts and use the `./run-smtp.sh` script. This script runs a Docker image that provides a web interface to view any emails you send via the SMTP server. The benefit of this script over the Python one mentioned above is that HTML emails render in your browser so you can see how the messages look when formatted. The Python script above just dumps raw text into the console.
+You can clone https://github.com/metabase/dev-scripts and use the [`./run-smtp.sh`](https://github.com/metabase/dev-scripts/blob/master/run-smtp.sh) script. This script runs a Docker image that provides a web interface to view any emails you send via the SMTP server. The benefit of this script over the Python one mentioned above is that HTML emails render in your browser so you can see how the messages look when formatted. The Python script above just dumps raw text into the console.
