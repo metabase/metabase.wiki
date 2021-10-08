@@ -11,6 +11,6 @@ New Methods
 
 Deprecated Methods
 
-* `metabase.driver/supports?` is newly deprecated, and will be removed in a future release.  See discussion of `database-supports?` above.
+* [`metabase.driver/supports?`](https://github.com/metabase/metabase/blob/v0.41.0/src/metabase/driver.clj#L401) is newly deprecated, and will be removed in a future release.  See discussion of `database-supports?` above.
 
 * [`metabase.driver.sql.query-processor/field->alias`](https://github.com/metabase/metabase/blob/v0.41.0/src/metabase/driver/sql/query_processor.clj#L198) is newly deprecated, and will be removed in a future release, at which point the new `escape-alias` method (see above) will be called with the field's `:name` as the argument.
