@@ -72,6 +72,7 @@ Here is a table of common `lein` commands and Clojure CLI equivalents:
 | Run namespace-checker linter | `lein check-namespace-decls` | `clojure -X:dev:ee:ee-dev:drivers:drivers-dev:namespace-checker` |
 | Compile + check all namespaces | `lein check` | `clojure -M:dev:ee:ee-dev:drivers:drivers-dev:check` |
 | Run Eastwood linter | `lein eastwood` | `clojure -X:dev:ee:ee-dev:drivers:drivers-dev:eastwood` |
+| Run Eastwood linter on a single namespace | | `clj -X:dev:ee:ee-dev:drivers:drivers-dev:eastwood :namespaces '[metabase.util]'` |
 | Run whitespace linter | | `clojure -T:whitespace-linter lint` |
 | Run `clj-kondo` | | `clj-kondo --parallel --lint src/ shared/src enterprise/backend/src --config lint-config.edn` (if [installed](https://github.com/clj-kondo/clj-kondo/blob/master/doc/install.md)) or `clojure -Sdeps '{:deps {clj-kondo/clj-kondo {:mvn/version "RELEASE"}}}' -m clj-kondo.main --config lint-config.edn --parallel --lint src/ shared/src enterprise/backend/src` (slower; no installation required) |
 | Run Cloverage | `lein cloverage` | `clojure -X:dev:ee:ee-dev:test:cloverage`
