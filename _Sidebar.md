@@ -11,7 +11,6 @@
     * [Metabase Clojure Style Guide](./Metabase-Clojure-Style-Guide)
     * [Metabase Glossary](./Metabase-Glossary)
     * [Metabase Plugin Manifest Reference](./Metabase-Plugin-Manifest-Reference)
-    * [Metabase Repository Branching Strategy](./Metabase-Repository-Branching-Strategy)
     * [Setting up email in development](./Setting-up-email-in-development)
     * [Understanding Timezones in Metabase](./Understanding-Timezones-in-Metabase)
     * [Using the REST API](./Using-the-REST-API)
