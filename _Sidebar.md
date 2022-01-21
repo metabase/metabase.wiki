@@ -31,7 +31,7 @@
     * [0.37 driver changes](./What's-new-in-0.37.0-for-Metabase-driver-authors)
     * [0.38 driver changes](./What's-new-in-0.38.0-for-Metabase-driver-authors)
     * [0.41 driver changes](./What's-new-in-0.41.0-for-Metabase-driver-authors)
-    * [0.42 driver changes](./What's-new-in-0.42.0-for-Metabase-driver-authors)
+    * [0.42 and newer driver changes](./What's-new-in-0.42.0-for-Metabase-driver-authors)
   * REST API Notices
     * [0.40 API changes](./What's-new-in-0.40.0-for-Metabase-REST-API-clients)
   * [Writing style guide for documentation and blog posts (WIP)](./Writing-style-guide-for-documentation-and-blog-posts-(WIP))
