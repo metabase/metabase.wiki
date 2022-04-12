@@ -143,6 +143,38 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
     **Why?** Avoiding `declare` when unnecessary forces us to read and write code in a consistent manner, that is, from top to bottom. When code is written in this consistent order we can safely assume referenced functions sit somewhere above their reference in the namespace; this makes the code easier to navigate.
 
+1.  <a name="using-const" />Only mark constants `^:const` if it needs to be evaluated at compile-time or in situations where performance requires it.<sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#using-const)]</sup> 
+    
+    **What `^:const` does**
+    
+    When something is `^:const`, it will be evaluated at compile time as opposed to launch time. This is handy in some places if we want to say look at directory structure of the source code or do some sort of expensive calculation. When running locally with `clojure`/`clj`, the value will be computed on every launch; when building an uberjar, since everything is AOT-compiled, the `^:const` values will be computed just once during the build process, and people running the JAR will only see the resulting value. 
+
+    **Downsides of `^:const`:**
+
+    - `^:const` variables can't be mocked with `with-redefs` in tests.
+    - Changes to `^:const` variables won't be picked up by things referencing the variables unless their definitions are reloaded as well. This negatively affects the REPL-based development flow.    
+    - A one-off copy of the value will get spliced into every place referencing it. If it's being referenced in multiple places it can result in larger code.
+
+    **When to use `^:const`**
+
+    Use `^:const` only when it's needed for critical performance reasons (for example unboxed numbers in tight loops where var lookup and unboxing would have a significant performance impact) or because something has to be calculated during compile time. Here's an example good usage from [`metabase.util/metabase-namespace-symbols`](https://github.com/metabase/metabase/blob/master/src/metabase/util.clj#L534-L540):
+
+    ```clj
+    ;; This is made `^:const` so it will get calculated when the uberjar is compiled. `find-namespaces` won't work if
+    ;; source is excluded; either way this takes a few seconds, so doing it at compile time speeds up launch as well.
+    (defonce ^:const ^{:doc "Vector of symbols of all Metabase namespaces, excluding test namespaces. This is intended for
+      use by various routines that load related namespaces, such as task and events initialization."}
+      metabase-namespace-symbols
+      (vec (sort (for [ns-symb (ns-find/find-namespaces (classpath/system-classpath))
+                       :when   (and (.startsWith (name ns-symb) "metabase.")
+                                    (not (.contains (name ns-symb) "test")))]
+                   ns-symb))))
+    ```
+
+    **What about existing `^:const` stuff?** 
+
+    We have a lot of stuff incorrectly marked `^:const` in our codebase. Please do not hesitate to fix them if you come across them.
+
 #### <a name="documentation-and-comments" />Documentation & Comments
 
 1.  <a name="public-vars-must-have-a-useful-docstring" />Every public var in Metabase must have a *useful* docstring. A useful docstring should clearly explain the purpose of the function, its inputs and outputs, and anything else that is otherwise not immediately clear. If there are other functions that have similar purposes, explain how the use-cases for this function differ. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#public-vars-must-have-a-useful-docstring)]</sup>
@@ -216,14 +248,14 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
     ```clojure
     ;; good
-    (def ^:private ^:const outer-clause            #"\[\[.*?\]\]")
-    (def ^:private ^:const outer-clause-prefix     #"^\[\[(.*?)\s.*\]\]$")
-    (def ^:private ^:const incomplete-outer-clause #"\[\[.*?\{\{.*?\}\}.*?\]\]")
+    (def ^:private outer-clause            #"\[\[.*?\]\]")
+    (def ^:private outer-clause-prefix     #"^\[\[(.*?)\s.*\]\]$")
+    (def ^:private incomplete-outer-clause #"\[\[.*?\{\{.*?\}\}.*?\]\]")
     
     ;; bad
-    (def ^:private ^:const outer-clause #"\[\[.*?\]\]")
-    (def ^:private ^:const outer-clause-prefix #"^\[\[(.*?)\s.*\]\]$")
-    (def ^:private ^:const incomplete-outer-clause #"\[\[.*?\{\{.*?\}\}.*?\]\]")
+    (def ^:private outer-clause #"\[\[.*?\]\]")
+    (def ^:private outer-clause-prefix #"^\[\[(.*?)\s.*\]\]$")
+    (def ^:private incomplete-outer-clause #"\[\[.*?\{\{.*?\}\}.*?\]\]")
     ```
 
     **Why?** This enhances readability and is nicer to look at.
