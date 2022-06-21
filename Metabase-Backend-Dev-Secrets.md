@@ -143,3 +143,32 @@ Will increase the log level and print out tons of useful messages for the Query 
 ## Running Various DBs Locally
 
 https://github.com/metabase/dev-scripts has scripts for running Docker images with the appropriate env vars to test against different DBs we support such as MariaDB or Spark SQL.
+
+#### Some differences
+Maria and Mysql can have some confusing behavior around boolean columns. They don't have a proper boolean type and just alias bool as tinyint(1) (values 0, 1). This leads to some confusing behavior in `union` clauses. The following is based around a new boolean field on cards called `collection_preview`
+
+```clojure
+;; on Server version: 8.0.28 Homebrew
+collection=> (db/query {:select [:collection_preview]
+                        :from [:report_card]})
+({:collection_preview true})
+collection=> (db/query {:union [{:select [:collection_preview]
+                                 :from [:report_card]}
+                                ;; unioning the nils
+                                {:select [[nil :collection_preview]]
+                                 :from [:report_card]}]})
+({:collection_preview true} {:collection_preview nil})
+
+;; vs the maria from dev-scripts/run-mariadb-latest.sh
+;; Server version: 5.5.5-10.8.3-MariaDB-1:10.8.3+maria~jammy mariadb.org binary distribution
+collection=> (db/query {:select [:collection_preview]
+                        :from [:report_card]})
+({:collection_preview true})
+collection=> (db/query {:union [{:select [:collection_preview]
+                                 :from [:report_card]}
+                                ;; unioning the nils
+                                {:select [[nil :collection_preview]]
+                                 :from [:report_card]}]})
+({:collection_preview 1M} {:collection_preview nil})
+```
+On some versions of Maria, the bool facade is dropped when unioning against nil columns. This happens when we union columns in search results and collection items. Quite bizarre because you might not run into the issue locally.
