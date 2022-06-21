@@ -172,3 +172,15 @@ collection=> (db/query {:union [{:select [:collection_preview]
 ({:collection_preview 1M} {:collection_preview nil})
 ```
 On some versions of Maria, the bool facade is dropped when unioning against nil columns. This happens when we union columns in search results and collection items. Quite bizarre because you might not run into the issue locally.
+
+Example of workaround in `metabase.api.search`
+
+```clojure
+(comp
+ (filter check-permissions-for-model)
+ ;; MySQL returns `:bookmark` and `:archived` as `1` or `0` so convert those to boolean as needed
+ (map #(update % :bookmark bit->boolean))
+ (map #(update % :archived bit->boolean))
+ (map (partial scoring/score-and-result (:search-string search-ctx)))
+ (filter some?))
+```
