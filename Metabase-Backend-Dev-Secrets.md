@@ -176,11 +176,18 @@ On some versions of Maria, the bool facade is dropped when unioning against nil 
 Example of workaround in `metabase.api.search`
 
 ```clojure
-(comp
- (filter check-permissions-for-model)
- ;; MySQL returns `:bookmark` and `:archived` as `1` or `0` so convert those to boolean as needed
- (map #(update % :bookmark bit->boolean))
- (map #(update % :archived bit->boolean))
- (map (partial scoring/score-and-result (:search-string search-ctx)))
- (filter some?))
+(letfn [(bit->boolean [v]
+          (if (number? v)
+            (not (zero? v))
+            v))]
+
+ ...
+
+  (comp
+   (filter check-permissions-for-model)
+   ;; MySQL returns `:bookmark` and `:archived` as `1` or `0` so convert those to boolean as needed
+   (map #(update % :bookmark bit->boolean))
+   (map #(update % :archived bit->boolean))
+   (map (partial scoring/score-and-result (:search-string search-ctx)))
+   (filter some?)))
 ```
