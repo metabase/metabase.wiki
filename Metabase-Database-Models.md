@@ -2,4 +2,4 @@
 
 This is a complete diagram of the DB entities and relations for Metabase v0.43.2:
 
-![image](https://user-images.githubusercontent.com/25661381/173402169-0c859c1c-ad53-48e9-8352-cdead5b85ecd.png)
+![all relationships](https://user-images.githubusercontent.com/25661381/182580626-1fd6cfb3-ade9-41fd-a7e3-0b45b2d6c7f7.svg)
