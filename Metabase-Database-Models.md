@@ -1,7 +1,7 @@
 # Metabase Database Models
 
-This is a complete diagram of the DB entities and relations for Metabase v0.43.2:
+This is a complete diagram of the DB entities and relations for Metabase v0.45.0:
 
-![all relationships](https://user-images.githubusercontent.com/25661381/182580626-1fd6cfb3-ade9-41fd-a7e3-0b45b2d6c7f7.svg)
+![relationships real large](https://user-images.githubusercontent.com/25661381/205235833-c2ef54ce-1f2d-4a17-b4f2-b7dc9313b5b7.svg)
 
-![orphan tables](https://user-images.githubusercontent.com/25661381/182581084-cb493758-26c2-4a1d-ba24-4be95545d3fc.png)
+![orphans table](https://user-images.githubusercontent.com/25661381/205236296-4ed7576c-2f7c-46e8-a619-c8963eecc813.png)
