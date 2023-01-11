@@ -14,7 +14,7 @@
 
 ## In the app
 - `mc/validate`
-- mc/explain`
+- `mc/explain`
 - `me/humanize`
 - `mu/defn`
 
