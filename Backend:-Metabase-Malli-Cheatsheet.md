@@ -13,17 +13,16 @@
 # Metabase Malli Cheatsheet
 
 ## In the app
-- mc/validate
-- mc/explain
-- me/humanize
-- mu/defn
-  - like s/defn but accepts malli schemas
+- `mc/validate`
+- mc/explain`
+- `me/humanize`
+- `mu/defn`
 
 ## dev-time helpers (occasionally used in the app itself)
-- umd/describe
-- mp/provide
-- mg/generate
-- mg/sample
+- `umd/describe`
+- `mp/provide`
+- `mg/generate`
+- `mg/sample`
 
 ```clojure
 (ns malli.cheatsheet
