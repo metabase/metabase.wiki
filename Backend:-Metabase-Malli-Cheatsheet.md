@@ -1,7 +1,7 @@
 # Links
 
 | Summary | link | level |
-| --- | --- | -- | 
+| --- | --- | -- |
 | https://malli.io | Malli Playground | basic |
 | https://github.com/metosin/malli | Malli README | basic |
 | https://github.com/metosin/malli/blob/master/docs/function-schemas.md | Function Schemas Readme | intermediate |
@@ -40,17 +40,15 @@
 ## Mc/Validate - Mc/Validates a value againsta a given schema.
 
 ```clojure
-
 (mc/validate int? 3)
 ;; => true
 
 (mc/validate int? "3")
 ;; => false
-
 ```
 ## Mc/Explain - like spec's mc/explain data. Returns nil when validation passes
-```clojure
 
+```clojure
 (mc/explain int? 3)
 ;; => nil
 
@@ -59,11 +57,11 @@
 
 (mc/explain [:map [:x [:map [:y int?]]]] {:x {}})
 ;; => {:schema [:map [:x [:map [:y int?]]]], :value {:x {}}, :errors ({:path [:x :y], :in [:x :y], :schema [:map [:y int?]], :value nil, :type :malli.core/missing-key})}
-
 ```
-## Me/Humanize - rewrites the output of mc/explain into something that is usually easier to read
-```clojure
 
+## Me/Humanize - rewrites the output of mc/explain into something that is usually easier to read
+
+```clojure
 (me/humanize (mc/explain [:map [:x [:map [:y int?]]]] {:x {}}))
 ;; => {:x {:y ["missing required key"]}}
 
@@ -76,9 +74,9 @@
 
 (me/humanize (mc/explain [:string {:min 3}] ""))
 ;; => ["should be at least 3 characters"]
-
 ```
 malli schemas are extensible:
+
 ```clojure
 (def special-kw [:and
                  keyword?
@@ -91,7 +89,6 @@ malli schemas are extensible:
 
 (me/humanize (mc/explain special-kw :bar))
 ;; => ["kw name must be less than 3 long"]
-
 
 (me/humanize (mc/explain [:map [:record special-kw]] {:record "abc/def"}))
 ;; => {:record ["should be a keyword"
@@ -107,22 +104,20 @@ malli schemas are extensible:
 ```
 -- vs --
 ```clojure
-
-;; (def Address
-;;   [:map
-;;    [:id string?]
-;;    [:tags [:set keyword?]]
-;;    [:address
-;;     [:map
-;;      [:street string?]
-;;      [:city string?]
-;;      [:zip int?]
-;;      [:lonlat [:tuple double? double?]]]]])
+(def Address
+  [:map
+   [:id string?]
+   [:tags [:set keyword?]]
+   [:address
+    [:map
+     [:street string?]
+     [:city string?]
+     [:zip int?]
+     [:lonlat [:tuple double? double?]]]]])
 
 ```
 -- vs --
 ```clojure
-
 (def Address
   [:map
    [:id string?]
@@ -157,7 +152,6 @@ malli schemas are extensible:
                         :zip -11510,
                         :lonlat [-238.79638671875 -0.01470947265625]}}))
 ;; => {:address {:zip ["should be a positive int"]}}
-
 ```
 ## mu/defn - like s/defn for malli, but with better error reporting.
 
@@ -166,7 +160,6 @@ Checks input and output for invalid shapes, and returns high-signal error messag
 ### Invalid _input_
 
 ```clojure
-
 (mu/defn f :- int? [a :- int? b :- [:map [:x int?]]]
   (+ a (:x b)))
 
@@ -215,8 +208,8 @@ Checks input and output for invalid shapes, and returns high-signal error messag
 
 ```
 ## Generate + Sample - show examples that match a schema.
+- generate returns one, and sample returns increasingly complicated examples.
 ```clojure
-;; generate returns one, and sample returns increasingly complicated examples.
 
 (mg/generate [:vector int?])
 ;; => [-5023786 -218]
@@ -235,17 +228,17 @@ Checks input and output for invalid shapes, and returns high-signal error messag
 ;;     :gen #clojure.test.check.generators.Generator{:gen #function[clojure.test.check.generators/such-that/fn--81348]},
 ;;     :max-tries 100}]
 
-;; ### this can be aliveiated:
+```
+this can be aliveiated:
+```clojure`
 (mg/generate [:vector [:and {:gen/elements [3 4]}
                        int?
                        [:or [:= 3] [:= 4]] ;; note: this is better written [:enum 3 4], but that will generate properly
                        ]])
 ;; => [3 4 3]
-
 ```
 -- or --
 ```clojure
-
 (require '[clojure.test.check.generators :as gen])
 
 (mg/generate
@@ -257,5 +250,4 @@ Checks input and output for invalid shapes, and returns high-signal error messag
    [:fn
 
     (fn prime? [x] (#{1 2 3 5 ,,,} x))]]])
-
-```
+    ```
