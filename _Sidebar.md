@@ -6,6 +6,7 @@
     * [Migrating from Leinigen to tools.deps](./Migrating-from-Leiningen-to-tools.deps)
     * [Metabase REST API Patterns](./Metabase-REST-API-Patterns)
     * [Metabase Database Models](./Metabase-Database-Models)
+    * [Metabase Malli Cheatsheet](./Backend:-Metabase-Malli-Cheatsheet)
   * Metabase Developer Reference
     * [Developer Pro Tips](./Developer-Pro-Tips)
     * [Metabase Clojure Style Guide](./Metabase-Clojure-Style-Guide)
