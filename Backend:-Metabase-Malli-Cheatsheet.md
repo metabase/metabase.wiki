@@ -230,7 +230,7 @@ Checks input and output for invalid shapes, and returns high-signal error messag
 
 ```
 this can be aliveiated:
-```clojure`
+```clojure
 (mg/generate [:vector [:and {:gen/elements [3 4]}
                        int?
                        [:or [:= 3] [:= 4]] ;; note: this is better written [:enum 3 4], but that will generate properly
@@ -250,4 +250,4 @@ this can be aliveiated:
    [:fn
 
     (fn prime? [x] (#{1 2 3 5 ,,,} x))]]])
-    ```
+```
