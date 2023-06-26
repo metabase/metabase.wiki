@@ -20,12 +20,26 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
 #### <a name="namespace-declarations" />Namespace Declarations
 
-1.  <a name="keep-requires-ordered" />Keep namespace `:requires` ordered alphabetically. Don't use prefix notation: <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-requires-ordered)]</sup>
+1.  <a name="keep-requires-ordered" />Keep namespace `:requires` ordered alphabetically. Don't use prefix list notation: <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-requires-ordered)]</sup>
 
+    ```clj
+    ; bad
+    (ns metabase.example
+     (:require
+      (clojure.data xml json)))
+
+    ; good
+    (ns metabase.example
+     (:require
+      [clojure.data.json :as json]
+      [clojure.data.xml :as xml]))
+    ```
 
     You can `M-x cljr-clean-ns` to have clj-refactor put everything in the right place. Don't worry, if you get it wrong, we have a linter that will let you know about it.
     
     **Why?** This makes reading and editing the `:require` declaration easier and faster for everyone involved, and prevents duplicate `:requires`.
+
+    See [Stuart Sierra's How to ns](https://stuartsierra.com/2016/clojure-how-to-ns.html#prefix-lists) for more about prefix lists.
 
 1.  <a name="use-existing-alias-and-refer-patterns" />Follow namespace aliasing/refer patterns used elsewhere in the codebase. <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#use-existing-alias-and-refer-patterns)]</sup>
 
@@ -43,11 +57,27 @@ Metabase has very strict code quality standards for the backend codebase; [open-
 
     **Why?** Using an external function without requiring its namespace means it becomes implicitly dependent on some *other* namespace requiring (i.e., loading) it. If *nobody* requires `clojure.pprint`, calls like `clojure.pprint/pprint` will cause an Exception.
 
-1.  <a name="keep-imports-ordered" />Keep namespace `:import`s ordered alphabetically. Use prefix notation: <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-imports-ordered)]</sup>
+1.  <a name="keep-imports-ordered" />Keep namespace `:import`s ordered alphabetically. Use prefix list notation: <sup>[[link](https://github.com/metabase/metabase/wiki/Metabase-Clojure-Style-Guide#keep-imports-ordered)]</sup>
+
+    ```clj
+    ; bad
+    (ns metabase.example
+     (:import
+      java.time.ZonedDateTime
+      java.net.URI))
+
+    ; good
+    (ns metabase.example
+     (:import
+      (java.net URI)
+      (java.time ZonedDateTime)))
+    ```
 
     Actually the same advice for keeping namespace `:require`s applies here: let `clj-refactor` handle it for you.
 
     **Why?** This makes reading and editing the `:import` declaration easier and faster for everyone involved, and prevents duplicate imports.
+
+    See [Stuart Sierra's How to ns](https://stuartsierra.com/2016/clojure-how-to-ns.html#prefix-lists) for more about prefix lists.
 
 #### <a name="variable-names-and-metadata" />Variable Names & Metadata
 
