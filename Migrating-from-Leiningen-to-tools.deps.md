@@ -104,9 +104,9 @@ Instead of `~/.lein/profiles.clj`, you can set equivalent JVM system property fl
 
 You must add the `:user` profile to the commands above. I configured the default CIDER command in `.dir-locals.el` to include the `:user` automatically; please feel free to tweak editor config files for other editors to do the same.
 
-Environ will attempt to read the `.lein-env` file (Git-ignored by default) if one is present and prefer its values to the JVM system properties you've specified this way. `lein-environ` plugin will have created this file previously if you've ran with `lein` before. Be sure to delete this file if present so it doesn't ignore the properties you specify.
+Environ will attempt to read the `.lein-env` file (Git-ignored by default) if one is present. `lein-environ` plugin will have created this file previously if you've ran with `lein` before. Be sure to delete this file if present so it doesn't ignore the properties you specify.
 
-**Note** Environ seems to use Java system properties in preference to env var values, e.g. `MB_DB_TYPE=h2 ...` will not override a `-Dmb.db.type=postgres` flag from a `:user` profile. They easy way to fix this is to create another profile specifying alternative values, e.g. 
+**Note** Environ preference order is `.lein-env`, env variables, system properties. E.g. `MB_DB_TYPE=h2 ...` will not override a `-Dmb.db.type=postgres` flag from a `:user` profile. They easy way to fix this is to create another profile specifying alternative values, e.g. 
 
 ```clj
 {:aliases
