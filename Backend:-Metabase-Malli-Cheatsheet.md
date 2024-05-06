@@ -21,6 +21,17 @@ You can do a lot with Malli, but here are some of the main things:
 - Extend Malli with custom schema types in `metabase.util.malli.schema` and elsewhere
 - Describe schemas in a human-readable way with `umd/describe`
 
+### Handy Requires
+
+I have this snippet, and when it's hands-on time with Malli, it helps a lot:
+
+```clojure
+#_:clj-kondo/ignore ;;nocommit
+(require '[malli.core :as mc] '[malli.error :as me] '[malli.util :as mut] '[metabase.util.malli :as mu]
+         '[metabase.util.malli.describe :as umd] '[malli.provider :as mp] '[malli.generator :as mg]
+         '[malli.transform :as mtx])
+```
+
 ## Schemas
 Schemas are the core of Malli. They define the structure of your data.
 Malli provides a number of built-in schema types, and you can also define your own custom schema types.
@@ -242,6 +253,8 @@ The following code generates model id or ids, that match what is in the database
 ;;   :seed 1711141620793,
 ;;   :shrunk {...}}
 ```
+
+
 
 ---
 
