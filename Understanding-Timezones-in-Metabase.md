@@ -72,25 +72,7 @@ When combining multiple queries in the same card, it's possible that the queries
 
 # Database Support
 
-✅ Supports setting  report timezone
-
-❌ Doesn't support setting report timezone
-
-* H2 ❌
-* SQLite ❌
-* MySQL ✅
-* PostgreSQL ✅
-* Oracle ❌
-* Druid ❌
-* SQL Server ❌
-* Redshift ❌
-* MongoDB ❌
-* BigQuery ❌
-* Vertica ❌
-* Presto ❌
-* Snowflake ❌
-* SparkSQL ❌
-* Google Analytics ❌
+Check at the driver level (modules/drivers)
 
 # Bugs
 
